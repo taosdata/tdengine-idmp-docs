@@ -61,6 +61,7 @@ Across all these components, TDengine has constructed a complete enterprise-grad
 - **[AI Scheduled Tasks](./13-scheduled-tasks.md)** — Create and confirm schedules in chat, run read-only analysis in the background, and retain result conversations
 - **[AI Asset Modeling](./14-ai-modeling.md)** — Build an element tree from a DCS/SCADA screenshot or an asset hierarchy draft, and bind attributes to live TDengine data
 - **[Process Parameter Optimization](./15-process-parameter-optimization.md)** — Rank the process variables that affect a KPI and recommend safe, bounded setpoints from historical data
+- **[QwenWork Integration](./14-qianwen-work.md)** — Connect TDengine MCP inside QwenWork to query device data, create analyses and panels, and run root cause analysis
 
 import DocCardList from '@theme/DocCardList';
 

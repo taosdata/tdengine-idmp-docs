@@ -38,6 +38,8 @@ Easy Import works best when your TSDB supertables already have a tag that encode
 
 A summary at the bottom of the page shows how many tags and metrics are selected for the current supertable, and the total count of supertables selected versus ignored.
 
+Easy Import includes a dedicated task list page showing task status, overall progress, and the item currently being processed. You can open the progress dialog for details or stop an active task.
+
 **Auto-sync:** After the import task runs, IDMP monitors the TSDB for metadata changes. New child tables added to a configured supertable are automatically synced as new elements — no manual intervention required.
 
 **Rebuild:** If new supertables are added to the database, click **Rebuild** to re-open the configuration with existing settings pre-loaded. Add the new supertables and save.
@@ -82,9 +84,9 @@ Import from File is a bulk alternative to Map STable to Element. When you need t
 
 1. Click **Generate Base MD** in the toolbar to generate a base configuration file from your TSDB schema. Select the databases and supertables to include. Optionally check **Include child tables** to generate a fixed-block skeleton per child table — useful when each child table needs a specific element name or path. The generated file is a skeleton to be edited: the `待补充` (to-be-filled) root path must be replaced with your real business path before uploading.
 2. Edit the generated file to fill in element paths, descriptions, attribute mappings, and other settings. A blank reference template in your current UI language is available for download inside the import dialog.
-3. Click **Import** in the toolbar, select one or more completed `.md` files, and submit them together. The import task starts immediately. A multi-file submission creates a single batch task that processes the files serially in upload order.
+3. Click **Import** in the toolbar, select one or more completed `.md` files or `.zip`, `.gz`, `.tgz`, `.tar.gz` archives containing those files, and submit them together. The import task starts immediately. A multi-file submission creates a single batch task that processes the files serially in upload order.
 
-The task history table shows: **Created At**, **Status**, **File Name** (all files of a batch task, each downloadable individually), **Subscription Status**, and **Reason** (on failure, including a per-file failure summary for batch tasks). During import, the progress dialog shows per-file status (pending, running, finished, failed with reason); a single file failure does not affect the other files.
+The task history table shows: **Created At**, **Status**, **File Name** (all files of a batch task, each downloadable individually), **Subscription Status**, and **Reason** (on failure, including a per-file failure summary for batch tasks). During import, the progress dialog shows the overall completion percentage and per-file status (pending, running, finished, failed with reason). Element template creation also contributes to overall progress, and a single file failure does not affect the other files.
 
 **Auto-sync:** After an import task containing batch-expansion blocks completes, IDMP monitors the TSDB for metadata changes. New child tables matching the subtable filter are automatically synced as new elements. The subscription can be started or stopped separately from the task list.
 
@@ -92,11 +94,11 @@ The task history table shows: **Created At**, **Status**, **File Name** (all fil
 
 - A file consists of element blocks; each block starts with the `element:start` comment marker and ends with the `element:end` comment marker (language-neutral reserved words — never translate or modify them). Content outside blocks is ignored; use it for notes.
 - `## Element: <path>` is the only source of the element path and name; segments are separated by an English period `.` and the last segment is the element name. Missing intermediate nodes are created automatically.
-- The first two rows of each table (header and separator) are skipped by position. Data rows must have exactly two columns. Field keys must not repeat within one table. Escape a literal pipe as `\|` and a literal backslash as `\\` in values.
+- The first two rows of each table (header and separator) are skipped by position. Data rows must have exactly two columns. Fixed field keys must not repeat within one table. Dynamic `Additional Property · Property Name` rows may repeat with different names, but duplicate or blank names are rejected. Escape a literal pipe as `\|` and a literal backslash as `\\` in values.
 - An empty cell, whitespace-only cell, or the literals `（空）` / `(空)` are all treated as "not filled in".
-- Field keys are matched against a union of Chinese, English, Korean, and Spanish keys; blank reference templates per language can be downloaded from the import dialog.
+- Field keys are matched against a union of Chinese, English, Korean, Spanish, and German keys; blank reference templates per language can be downloaded from the import dialog.
 - The element template may be left blank (fixed block): no element template is created and the element is created as a template-less free element. For batch blocks, a blank template is auto-created as `<database name>_<supertable name>`.
-- The file must be encoded in **UTF-8** (BOM tolerated; LF or CRLF line endings both accepted).
+- **UTF-8, UTF-16LE, UTF-16BE, GBK, GB18030, Big5, Shift_JIS, EUC-JP, EUC-KR, and windows-1252** encodings are supported, with automatic detection. LF and CRLF line endings are accepted.
 
 **Two block modes:**
 
@@ -107,13 +109,14 @@ The task history table shows: **Created At**, **Status**, **File Name** (all fil
 
 | Field | Description |
 |---|---|
-| Element Template | The target element template. Blank in a fixed block means a template-less free element; blank in a batch block auto-creates one as `<database name>_<supertable name>`; a non-existent name is created automatically from the block's attributes; an existing template only gains missing attributes |
+| Element Template | The target element template. Blank in a fixed block means a template-less free element; blank in a batch block auto-creates one as `<database name>_<supertable name>`; a non-existent name is created automatically from the block's attributes. For an existing template, missing attributes are added, and non-blank values update descriptions, default/display units of measure, and display digits; categories are only added, while blank fields preserve existing values |
 | Sub-table Filter | SQL WHERE-style filter expression (expansion condition of a batch block), e.g. `line_tag is not null` |
 | Location · Altitude (m) | Numeric. Fixed blocks only (optional) |
 | Location · Longitude | Numeric, -180 to 180. Fixed blocks only (optional) |
 | Location · Latitude | Numeric, -90 to 90. Fixed blocks only (optional) |
 | Description | Element description; `${...}` expressions supported in batch blocks (optional) |
 | Categories | Comma-separated category names; expressions supported in batch blocks (optional) |
+| Additional Property · Property Name | Fixed literal-path blocks only. Sets an additional property on the element instance without modifying the shared element template (optional) |
 
 **Attribute fields:**
 
@@ -132,6 +135,9 @@ Each attribute starts with a `#### Attribute N` section heading (N is a readabil
 | Default UOM | May only reference a unit of measure that already exists in the system (matched by name or abbreviation); referencing a missing unit fails the entire file before anything is created, listing all missing units at once (optional) |
 | Display UOM | The unit of measure used for display; same rules as above (optional) |
 | Display Digits | Number of decimal places used for display, a non-negative integer (optional) |
+| Additional Property · Property Name | Fixed literal-path blocks only. Sets an additional property on this attribute instance without modifying the shared attribute template (optional) |
+
+**Reimport and preservation rules:** On subsequent imports, additional properties on elements and attributes are merged by exact name: new names are appended, non-blank values replace matching names, and omitted names or blank values preserve existing values. MD cannot clear or delete existing additional properties, nor does it delete existing elements, attributes, analyses, dashboards, notifications, data references, or other configurations.
 
 **Configuring quality columns:**
 

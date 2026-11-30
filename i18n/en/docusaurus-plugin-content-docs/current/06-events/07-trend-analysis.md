@@ -29,6 +29,8 @@ Multiple events can be added to the same analysis workbench, allowing you to ove
 
 From the analysis workbench view, additional attributes can be added from this element or from other elements in the asset tree, and the time window can be adjusted by zooming or panning.
 
+The toolbar provides an **Export** menu with two export options: **Save as Image** saves the current analysis view as a PNG image, and **Export as PDF** saves the current analysis view (including the chart and time window) as a PDF document via the browser print dialog — useful for archiving analysis reports or sharing them by email.
+
 :::note
 The analysis workbench is a powerful feature with many capabilities. A dedicated section in the **Process Analytics** chapter covers it in full detail.
 :::

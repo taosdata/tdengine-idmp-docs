@@ -151,7 +151,7 @@ Click **+** to add a new OAuth provider. Fill in the following fields:
 | **User Info URL** | Required for non-ADFS | Endpoint used to retrieve the user profile. Leave it empty for `ADFS`. |
 | **Redirect URL** | Yes | Callback URL registered with the provider. In most deployments this should be the IDMP front-end callback page, for example `https://<idmp-host>/login/back`. |
 | **Scope** | No | Requested permission scopes. For `ADFS`, the scope must include `openid`; `openid profile email` is the recommended value. |
-| **Custom Mapping Rules** | Required when `Custom` is selected | JSON object defining JSONPath expressions to extract `name`, `email`, and optional fields. |
+| **Custom Mapping Rules** | Required when `Custom` is selected | JSONPath expressions for the stable identifier `subject` and optional profile fields. |
 | **Roles** | Yes | Roles assigned to users who log in through this OAuth provider. |
 
 ### 14.4.4.2 How Each Provider Type Works
@@ -161,7 +161,7 @@ Click **+** to add a new OAuth provider. Fill in the following fields:
 | **GitHub** | Calls `User Info URL` and parses the response with the built-in GitHub logic. | `User Info URL` is required. |
 | **Lark** | Calls `User Info URL` and parses the response with the built-in Lark logic. | `User Info URL` is required. |
 | **ADFS** | Reads claims from the token response `id_token` and validates it through OIDC discovery and JWKS. | Leave `User Info URL` empty; `Scope` must include `openid`. |
-| **Custom** | Calls `User Info URL` and extracts fields using custom JSONPath rules. | `User Info URL` and `Custom Mapping Rules` are required, and `Custom Mapping Rules` must include `name` and `email`. |
+| **Custom** | Calls `User Info URL` and extracts fields using custom JSONPath rules. | `User Info URL` and `Custom Mapping Rules` are required. The mapping rules must include `subject`. |
 
 ### 14.4.4.3 Custom Mapping Rules
 
@@ -169,6 +169,7 @@ When **User Info Mapping Type** is `Custom`, provide a JSON object mapping field
 
 ```json
 {
+  "subject": "$.sub",
   "name": "$.username",
   "email": "$.email",
   "nickname": "$.display_name",
@@ -177,7 +178,7 @@ When **User Info Mapping Type** is `Custom`, provide a JSON object mapping field
 }
 ```
 
-Supported fields are `name`, `email`, `nickname`, `description`, and `phone`. The `name` and `email` fields are required. All others are optional.
+`subject` is the only required mapping. Its JSONPath must point to the stable, unique identifier the identity provider assigns to the user, such as a Subject or OpenID. The `name`, `email`, `nickname`, `description`, and `phone` mappings are optional.
 
 ### 14.4.4.4 ADFS Configuration Notes
 
@@ -210,9 +211,8 @@ OAuth login works as follows in the current implementation:
 
 - The login page builds the authorization request from `authorize_url`, `client_id`, `redirect_url`, and `scope`.
 - After the provider redirects back to `redirect_url`, the IDMP front end extracts `code` and `state`, then calls the IDMP backend to complete sign-in.
-- The OAuth provider must return a valid `email` and `name`; login fails if either is missing or if the email format is invalid.
-- If an active account with the same email already exists, IDMP reuses that account instead of creating a second user.
-- If no such user exists, IDMP automatically creates an **Active** OAuth user and grants the roles configured on this OAuth provider.
+- IDMP looks up the linked account by OAuth provider and `subject`.
+- If automatic provisioning is allowed for an unlinked identity, IDMP creates an **Active** OAuth user and grants the roles configured for the provider. The new user is prompted to confirm their profile at first login.
 - Deleted or disabled users cannot log in through OAuth.
 
 ### 14.4.4.6 Optional Deployment Settings

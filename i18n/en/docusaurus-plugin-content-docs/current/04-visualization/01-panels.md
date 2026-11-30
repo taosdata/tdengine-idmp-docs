@@ -86,7 +86,7 @@ The following controls appear in the view mode toolbar for every panel type:
 | **Zoom out** | Expand the time range to the next level |
 | **Refresh** | Reload the chart data immediately |
 | **Auto-refresh** | Set an automatic refresh interval (Off, 5s, 10s, 30s, 1m, etc.) |
-| **Save as Image** | Download the current chart as a PNG image |
+| **Export** | Opens the export menu: chart panels lead with **Save as Image** (PNG) and table panels with **Download Data**; both include **Export as PDF**, which saves the current panel view as a PDF document via the browser print dialog. Advanced 2D panels embedded in portals show a standalone **Save as Image** button instead of the export menu |
 | **Share** | Generate a time-limited shareable link to this panel view |
 | **Full Screen** | Expand the panel to fill the browser window |
 | **Open in New Window** | Open this panel in a separate browser window |

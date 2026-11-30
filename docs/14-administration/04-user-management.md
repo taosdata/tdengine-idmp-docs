@@ -151,7 +151,7 @@ IDMP 支持 OAuth 2.0 单点登录。OAuth 配置通过**管理控制台 → 用
 | **用户信息 URL** | 非 ADFS 必填 | 获取用户档案信息的端点。`ADFS` 类型可留空。 |
 | **回调 URL** | 是 | 在 OAuth 提供商处注册的回调 URL，通常配置为 IDMP 前端登录回调页，如 `https://<idmp-host>/login/back`。 |
 | **范围（Scope）** | 否 | 请求的权限范围。`ADFS` 类型必须包含 `openid`，建议使用 `openid profile email`。 |
-| **自定义映射规则** | `Custom` 时必填 | 定义 JSONPath 表达式以提取 `name`、`email` 及可选字段的 JSON 对象。 |
+| **自定义映射规则** | `Custom` 时必填 | 用 JSONPath 提取稳定身份标识 `subject` 和可选的用户资料字段。 |
 | **角色** | 是 | 通过该 OAuth 提供商登录的用户所分配的角色。 |
 
 ### 14.4.4.2 不同类型的处理方式
@@ -161,7 +161,7 @@ IDMP 支持 OAuth 2.0 单点登录。OAuth 配置通过**管理控制台 → 用
 | **GitHub** | 调用 `User Info URL`，再按内置 GitHub 解析逻辑提取用户信息。 | `User Info URL` 必填。 |
 | **Lark** | 调用 `User Info URL`，再按内置 Lark 解析逻辑提取用户信息。 | `User Info URL` 必填。 |
 | **ADFS** | 从 Token 响应中的 `id_token` 读取声明，并通过 OIDC 发现和 JWKS 验签。 | `User Info URL` 留空；`Scope` 必须包含 `openid`。 |
-| **Custom** | 调用 `User Info URL`，再按自定义 JSONPath 规则提取用户信息。 | `User Info URL` 与自定义映射规则必填，且自定义映射规则必须包含 `name` 和 `email`。 |
+| **Custom** | 调用 `User Info URL`，再按自定义 JSONPath 规则提取用户信息。 | `User Info URL` 与自定义映射规则必填。映射规则必须包含 `subject`。 |
 
 ### 14.4.4.3 自定义映射规则
 
@@ -169,6 +169,7 @@ IDMP 支持 OAuth 2.0 单点登录。OAuth 配置通过**管理控制台 → 用
 
 ```json
 {
+  "subject": "$.sub",
   "name": "$.username",
   "email": "$.email",
   "nickname": "$.display_name",
@@ -177,7 +178,7 @@ IDMP 支持 OAuth 2.0 单点登录。OAuth 配置通过**管理控制台 → 用
 }
 ```
 
-支持的字段为 `name`、`email`、`nickname`、`description` 和 `phone`。其中 `name` 与 `email` 为必填项，其余字段为可选项。
+`subject` 为唯一必填的映射字段。其 JSONPath 必须指向身份提供方为该用户分配的固定唯一标识，例如 Subject 或 OpenID。`name`、`email`、`nickname`、`description` 和 `phone` 按需映射。
 
 ### 14.4.4.4 ADFS 配置要点
 
@@ -210,9 +211,8 @@ ADFS 的用户字段映射规则是固定的：
 
 - 登录页使用配置的 `authorize_url`、`client_id`、`redirect_url` 和 `scope` 组装授权请求。
 - OAuth 提供方回调到 `redirect_url` 后，IDMP 前端会提取 `code` 和 `state`，再调用 IDMP 后端完成登录。
-- OAuth 提供方必须返回有效的 `email` 和 `name`；任一缺失或邮箱格式非法，登录都会失败。
-- 如果系统中已存在相同邮箱的可用用户，IDMP 会直接复用该账号，不会再创建新用户。
-- 如果系统中不存在该邮箱，IDMP 会自动创建一个状态为**已激活**的 OAuth 用户，并授予此 OAuth 配置中预先选择的角色。
+- IDMP 根据 OAuth 提供方和 `subject` 查找已绑定的账号。
+- 对于允许自动建号且尚未绑定的身份，IDMP 会创建一个状态为**已激活**的 OAuth 用户，并授予该 OAuth 配置中预先选择的角色。新用户首次登录时会进入资料确认流程。
 - 已删除或已禁用的用户不能通过 OAuth 登录。
 
 ### 14.4.4.6 可选部署配置
