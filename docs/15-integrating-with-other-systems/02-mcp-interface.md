@@ -101,7 +101,18 @@ GitHub Copilot CLI 支持通过交互式命令 `/mcp add` 添加远程 MCP Serve
 }
 ```
 
-### 15.2.3.5 通用表单与 JSON 配置示例
+### 15.2.3.5 豆包工作
+
+在豆包工作平台使用 TDengine 相关插件，并配置连接器，配置信息如下：
+
+| 字段 | 值 |
+|---|---|
+| 服务名称 | `tdengine-idmp` |
+| 传输类型 | `HTTP` |
+| 服务器 URL | `https://<IDMP_HOST>:6034/api/v1/mcp/stream` |
+| 自定义 Headers | `{"Authorization":"Bearer <IDMP_API_KEY>"}` |
+
+### 15.2.3.6 通用表单与 JSON 配置示例
 
 如果 Agent 提供交互式表单，请填写以下字段：
 

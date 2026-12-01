@@ -101,7 +101,18 @@ You can also edit Copilot CLI's configuration file directly at `~/.copilot/mcp-c
 }
 ```
 
-### 15.2.3.5 Generic Form and JSON Examples
+### 15.2.3.5 Doubao Work
+
+To use TDengine plugins on the Doubao Work platform, configure a connector with the following values:
+
+| Field | Value |
+|---|---|
+| Service Name | `tdengine-idmp` |
+| Transport Type | `HTTP` |
+| Server URL | `https://<IDMP_HOST>:6034/api/v1/mcp/stream` |
+| Custom Headers | `{"Authorization":"Bearer <IDMP_API_KEY>"}` |
+
+### 15.2.3.6 Generic Form and JSON Examples
 
 If your agent provides an interactive form, fill it with values like these:
 
