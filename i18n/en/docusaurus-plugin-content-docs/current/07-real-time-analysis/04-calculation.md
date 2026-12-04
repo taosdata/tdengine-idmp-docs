@@ -5,7 +5,7 @@ sidebar_label: Calculation
 
 # 7.4 Calculation
 
-The Calculation section (section 4 of the analysis form) defines what the RT analysis computes and where it stores the results. It contains four parts: **Apply Calculation On**, **Rollup On Window**, **Output Timestamp**, and **Output Attributes**.
+The Calculation section (section 4 of the analysis form) defines what the RT analysis computes and where it stores the results. It contains four parts: **Apply Calculation On**, **Rollup On Window**, **Output Timestamp** and **Output Attributes**. Two configuration modes are available: the default **Visual configuration** fills in an expression for each output attribute, while **Advanced SQL** lets you write the stream computation's SELECT statement directly.
 
 ## 7.4.1 Apply Calculation On
 
@@ -115,3 +115,113 @@ The following validations apply at save time when this option is selected:
 :::info
 This option is available only when the TSDB version is 3.4.3.0 or later; Forecast and SPC analyses do not support it. When the version is not supported, existing analyses that already enable this mode still show the switch so it can be turned off and re-saved with regular outputs.
 :::
+
+## 7.4.8 Advanced SQL
+
+The **configuration mode** switch at the top of the Calculation section chooses between two ways of defining the computation: **Visual configuration** and **Advanced SQL**. After you select **Advanced SQL**, the expression editing area above the output attributes table is replaced by a SQL editor where you write the `SELECT` statement that follows `AS` in the stream computation. Use this mode to bring a complex query that has already been tuned in TDengine (multi-level subqueries, JOIN, CASE, aggregation) into IDMP.
+
+When you switch to **Advanced SQL** while the editor is still empty, IDMP generates a SQL draft from the current visual configuration, with the source table written as the placeholder `${Element#fullVirtualTable}`; window triggers carry the calculation-range condition `ts >= _twstart AND ts <= _twend` by default. If no computation columns have been configured yet, the draft only contains the timestamp column, `FROM` and that condition; you fill in the rest. In Advanced SQL mode the time window aggregation and calculation apply-target options are hidden, and writing to an existing table is not offered (the configuration from before the switch is kept and restored when you switch back to visual mode); the calculation range is written in the SQL directly. The draft is not validated automatically — click the **Validate** icon next to the **Advanced SQL** option once you finish writing (see section 7.4.8.4). If you switch back to **Visual configuration** and then select **Advanced SQL** again, the existing SQL is kept as is and not regenerated.
+
+IDMP and the user split the work as follows. IDMP generates the shell of the stream statement — the stream name, trigger window, trigger source, partition, stream options, notification and output target — while the user supplies only the `SELECT` after `AS`. You therefore neither need to nor may write the stream name, `INTO`, `NOTIFY` or the other shell clauses in the advanced SQL.
+
+The table below lists which settings still take effect after switching to Advanced SQL:
+
+| Setting | Takes effect in Advanced SQL mode | Notes |
+|---|---|---|
+| Trigger, window interval, partition tags | Yes | Same as visual configuration |
+| Output table (auto-created) | Yes | Writing to an existing table is not offered in Advanced SQL mode; switching from visual configuration falls back to auto-create, and the original setting is restored when you switch back |
+| Calculation apply target | Hidden | The option is hidden in Advanced SQL mode; the apply target from before the switch is kept |
+| Output Result Filter | Yes | Wrapped as one extra layer around the advanced SQL; may reference only bound output column aliases |
+| Event, actions | Yes | Same as visual configuration |
+| Output Timestamp | No | The timestamp comes from the first column of the advanced SQL |
+| Source filter | No | Row-level conditions must be written in the advanced SQL |
+| Per-attribute expressions | No | The computation is defined entirely by the advanced SQL |
+| Time window aggregation (enable checkbox, start/end time and offsets, interval) | Hidden | The options are hidden in Advanced SQL mode; the calculation range must be written in the advanced SQL |
+
+Settings that do not take effect are kept in the analysis definition and apply again once you switch back to visual configuration.
+
+When switching back to **Visual configuration**, the system restores the configuration captured before the switch. If output attribute rows were changed in Advanced SQL mode, an SQL output column was re-selected manually, or the output table or output result filter was changed, a confirmation dialog appears first and states that these changes will be discarded; choosing Cancel keeps you in Advanced SQL mode with the changes intact. SQL output columns filled in automatically by attribute name after validation do not count as changes and do not trigger the dialog.
+
+### 7.4.8.1 Syntax rules
+
+The advanced SQL must follow the rules below. Validation and saving fail and point to the offending position when one of them is not met:
+
+- It must be a single complete `SELECT` statement. `WITH` (CTE) is not supported, and multiple statements are rejected.
+- The first column must be a timestamp aliased `output_timestamp`.
+- Every column other than the first must have an alias, and the aliases must be distinct. No other column may use `output_timestamp` or `output_start_timestamp` as its alias.
+- The outermost query may use neither `SELECT *` nor `UNION`, `INTERSECT` or `EXCEPT`; subqueries are not subject to these two restrictions.
+- Stream-level `INTO`, `NOTIFY` and `STREAM_OPTIONS` clauses are not allowed.
+- Size and count limits (defaults; an administrator can change them): the SQL may be at most 64 KB, parentheses may nest at most 32 levels, there may be at most 128 output columns and at most 256 placeholders.
+
+### 7.4.8.2 Placeholders
+
+The advanced SQL references the source table and attributes through placeholders, so physical table names are not needed. The same SQL can be copied to another element or saved as an analysis template without changes.
+
+| Placeholder | Stands for | Notes |
+|---|---|---|
+| `${Element#fullVirtualTable}` | Source table | The trigger source table of the current analysis; it is replaced with the same table as the `FROM` of the visual configuration |
+| `${attributes['name']}` | Attribute | A metric or tag attribute of the element |
+| `'${Element#name}'` | Element name | Must be written as a complete single-quoted string |
+
+:::note
+`${Element#name}` must appear on its own as a complete single-quoted string; it cannot be concatenated into a longer string and cannot use double quotes. Other `${...}` forms, including `${FROM_TIME}` and `${TO_TIME}` used in panels, are not supported in advanced SQL.
+:::
+
+### 7.4.8.3 Binding output columns
+
+Each output column of the advanced SQL must map to exactly one row of the output attributes table. After you switch to Advanced SQL, the **Expression** column of the table is replaced by an **SQL output column** dropdown, and each row selects the SQL output column it maps to.
+
+Binding must meet the following requirements:
+
+- Every bindable output column must be selected by exactly one row. A row is marked with an error when its column is unselected, selected by several rows, or no longer exists.
+- Once an output column is selected, other rows can no longer select the same column.
+- The vertical order of the output attribute rows does not affect the result.
+- When writing into an existing table, **SQL output column** is the alias in the SQL while **Target Column** is the physical column of the existing table; choose the two separately.
+
+### 7.4.8.4 Validation and saving
+
+Click the **Validate** icon next to the **Advanced SQL** option to ask TDengine to preview the query without creating the stream and return the real output columns with their types. The result is one of four outcomes:
+
+| Result | Meaning |
+|---|---|
+| **Validation passed** | The preview succeeded and every output column is bound correctly |
+| **Output columns retrieved; bindings need attention** | The preview succeeded, but some output column is unbound or bound incorrectly; the output columns are still available in the dropdown |
+| **Validation failed** | The statement is malformed, the preview reported an error, or the real output columns differ from the expected ones; the specific reason is shown |
+| **Not validated** | The connected TDengine version does not support stream preview, or only an approximate check was performed |
+
+The validation result is shown by the status icon to the right of the **Advanced SQL** option: **Validation failed** shows an error icon with the reason displayed right after it; **Not validated** (version not supported, or only an approximate check was performed) shows a warning icon with the reason on hover; a passed preview (including bindings pending and approximate validation) shows a check icon.
+
+Changing the SQL, trigger, time alignment switch, owner, partition tags or output table invalidates the previous result and requires validating again; changing only the output bindings, output result filter, name, description or actions does not. **Format** changes the SQL text, so validate again after formatting.
+
+:::warning Saving requires stream preview support in TDengine
+Before the stream of an Advanced SQL analysis is created, TDengine must preview the query and confirm its output columns. When the connected TDengine version does not support stream preview, the result is **Not validated**: the analysis can be edited and validated but cannot be saved.
+:::
+
+### 7.4.8.5 Limitations
+
+- **Permission**: using Advanced SQL requires the Advanced SQL permission (permission group **Edit analysis with advanced SQL**), which is granted to the Super Admin only by default. Users without it can still view existing Advanced SQL analyses but cannot modify them or switch the configuration mode.
+- **Trigger types**: SPC, Forecast and Anomaly Detection do not support Advanced SQL. Switching the trigger to one of these types while in Advanced SQL mode shows a notice and switches back to visual configuration; if the output configuration was changed, a confirmation dialog appears first.
+- **Data access**: a physical table written directly must be qualified with its database, and only databases you are allowed to access on the current analysis connection can be referenced. System databases cannot be accessed and table functions are not supported.
+- **Data scope**: analysis scenarios that require filtering data by element scope (for example, child element aggregation with a filter configured) do not support Advanced SQL yet.
+- **Other**: `WITH` (CTE) is not supported, and cross-connection queries are not supported.
+
+### 7.4.8.6 Example
+
+The following Advanced SQL example contains two levels of subqueries and references two attributes:
+
+```sql
+SELECT
+  _twstart AS output_timestamp,
+  AVG(temp) AS `avg_temp`,
+  SUM(CASE WHEN temp > threshold THEN 1 ELSE 0 END) AS `over_limit_count`
+FROM (
+  SELECT
+    ts,
+    ${attributes['temperature']} AS temp,
+    ${attributes['threshold']} AS threshold
+  FROM ${Element#fullVirtualTable}
+  WHERE ts >= _twstart AND ts <= _twend
+) AS src
+```
+
+After saving, IDMP prepends the shell generated from the trigger, partition, event and output table settings to this `SELECT`, producing the complete stream statement. Open **View Stream SQL** in the analysis details to see the full statement that is actually executed.

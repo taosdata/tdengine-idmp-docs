@@ -1,8 +1,8 @@
 ---
-title: Planning
-sidebar_label: Planning
+title: Deployment Planning
+sidebar_label: Deployment Planning
 ---
-# 14.2 Planning
+# 14.2 Deployment Planning
 
 ## 14.2.1 Hardware Requirements
 

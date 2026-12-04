@@ -251,7 +251,7 @@ When you open an element template, the **General** tab shows:
 
 ### 3.1.6.5 What an Element Template Contains
 
-Once a template is created, its detail page shows the following tabs. Each tab manages one category of sub-template that is automatically instantiated for every element created from this template:
+Once a template is created, its detail page shows the following tabs. Each tab manages one category of sub-template that is applied to elements when they are created:
 
 | Tab | Description |
 |-----|-------------|
@@ -261,13 +261,14 @@ Once a template is created, its detail page shows the following tabs. Each tab m
 | **RT Analysis Template** | Reusable RT analysis rules that run on every element of this type. See [RT Analysis Templates](../07-real-time-analysis/07-analysis-templates.md). |
 | **Dashboard Template** | Standard dashboards auto-associated with each element. See [Panel and Dashboard Templates](../04-visualization/07-panel-dashboard-templates.md). |
 | **Notification Rule Template** | A set of notification rules defined on this template and inherited automatically by every element created from it, including contact points, non-repetition and resend intervals, escalation settings, and message templates; each rule can individually set **Enable notification rules when created from template**. See [Notification Rule Template](../06-events/05-alerts-and-notifications.md#654-notification-rule-template). |
+| **Action Template** | Command actions defined on this template and inherited automatically by every element created from it, used to dispatch commands to devices of the same type in a unified way. See [Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md). |
 
 ### 3.1.6.6 Creating an Element Template
 
 1. Navigate to **Libraries** in the main menu and select **Element Template**.
 2. Click **+** to open the element template creation form.
 3. Enter the template name, configure the key settings, define Keywords if needed, and click **Save**.
-4. From the template detail page, click each tab (**Attribute Template**, **Panel Template**, **RT Analysis Template**, **Dashboard Template**, **Notification Rule Template**) to add the corresponding sub-templates.
+4. From the template detail page, click each tab (**Attribute Template**, **Panel Template**, **RT Analysis Template**, **Dashboard Template**, **Notification Rule Template**, **Action Template**) to add the corresponding sub-templates.
 
 ### 3.1.6.7 Example: Using KEYWORD to Map a TDengine Supertable
 

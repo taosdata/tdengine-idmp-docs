@@ -43,11 +43,11 @@ Every analysis belongs to exactly one element and is configured on that element'
 - **[Browsing and Managing Analyses](./01-browsing-analyses.md)** — The RT analysis list, toolbar controls, and row actions
 - **[Creating an RT Analysis](./02-creating-analysis.md)** — The five-section creation form: General Information, Trigger, Event, Calculation, and Actions
 - **[Trigger Types](./03-trigger-types.md)** — All eight trigger types and their specific parameters
-- **[Calculation](./04-calculation.md)** — Calculation target, window aggregation, output timestamp, and output attributes
+- **[Calculation](./04-calculation.md)** — Calculation target, window aggregation, output timestamp, output attributes, and Advanced SQL
 - **[Generating Events](./05-generating-events.md)** — Configuring an analysis to produce events
 - **[AI-Assisted Analysis](./06-ai-analysis.md)** — Using the built-in AI to create analyses from natural language
 - **[RT Analysis Templates](./07-analysis-templates.md)** — Defining reusable RT analysis rules in element templates
-- **[Configuring Actions](./08-actions.md)** — Referencing action templates in an RT analysis to run actions automatically when conditions are met
+- **[Configuring Actions](./08-actions.md)** — Referencing action templates in an RT analysis to run actions automatically when conditions are met (including Command Action)
 
 import DocCardList from '@theme/DocCardList';
 

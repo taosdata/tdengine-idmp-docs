@@ -7,19 +7,29 @@ sidebar_label: Connecting to LLM
 
 Most AI features in IDMP — panel generation, analysis suggestions, the AI Assistant, root cause analysis — require a connection to an external Large Language Model (LLM). IDMP uses an OpenAI-compatible interface, so any LLM provider or self-hosted model that exposes an OpenAI-compatible API can be used.
 
-## 8.1.1 Built-In Trial Connection
+## 8.1.1 Supplying Your Own AI Connection
 
-IDMP ships with a built-in trial AI connection that is active for 15 days after installation. During the trial period, all LLM-dependent AI features work immediately without any configuration. Once the trial expires, you must configure your own AI connection to continue using these features.
+IDMP does not ship with an AI connection and provides no trial key. To use LLM-dependent features — panel generation, analysis suggestions, the AI Assistant, root cause analysis — you must configure an AI connection of your own.
+
+Because IDMP uses an OpenAI-compatible interface, a wide range of services can be connected:
+
+| Type | Examples |
+|---|---|
+| Public cloud services | OpenAI, DeepSeek, Alibaba Cloud Qwen, Moonshot, Zhipu, and others |
+| Self-hosted models | Locally deployed instances such as Ollama or vLLM |
+| Enterprise gateways | Any other OpenAI-compatible proxy or aggregation gateway |
+
+Without a connection these AI features are unavailable and the interface prompts you to configure one; the rest of the platform is unaffected. You can change the configuration at any time, and keep multiple connections to switch between.
 
 TDgpt-based features (anomaly detection, forecasting, missing data imputation) are independent of the LLM connection. They require the TDgpt module to be installed alongside IDMP.
 
 ## 8.1.2 Configuring an AI Connection
 
-AI connections are managed in the **Connection Management** section of the system settings, alongside TDengine data connections.
+AI connections are managed under **Admin Console → Agentic AI → Connections**.
 
 To add or edit an AI connection:
 
-1. Navigate to **Settings** → **Connection Management**.
+1. Go to **Admin Console** → **Agentic AI** → **Connections**.
 2. Click **+ Add Connection** and select the **AI** connection type.
 3. Fill in the connection fields:
 
@@ -139,7 +149,7 @@ The default vision model is an explicit image-processing channel: whenever one i
 
 ### Configuration
 
-1. Go to **Settings** → **Connection Management**.
+1. Go to **Admin Console** → **Agentic AI** → **Connections**.
 2. Edit an image-capable AI connection, or create a new AI connection.
 3. Turn on **Default vision model** and save.
 

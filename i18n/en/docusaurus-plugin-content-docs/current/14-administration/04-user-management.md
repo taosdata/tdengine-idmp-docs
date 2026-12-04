@@ -5,22 +5,107 @@ sidebar_label: User Management
 
 # 14.4 User Management
 
-User management is accessed from **Admin Console → User Management**. It covers users, roles, and single sign-on (SSO) configuration.
+User management is accessed from **Admin Console → User Management**. It covers users, user groups, roles, single sign-on (OAuth 2.0), LDAP, and third-party platform accounts.
 
 ## 14.4.1 Users
 
-TDengine IDMP uses email addresses as user IDs. The first user to activate or register the system automatically becomes the Super Admin.
+TDengine IDMP assigns each account an internal unique identifier (UID) and keeps accounts separate from sign-in identifiers: one account can bind multiple sign-in identifiers, and any one of them signs in to the same account. Email addresses are no longer the primary key.
 
-### 14.4.1.1 Inviting Users
+| Sign-in identifier | Description |
+|---|---|
+| **Username** | Set when the account is created; used together with a password |
+| **Email** | Bound after verification by email code |
+| **Third-party platform** | WeCom, WeChat, Feishu, DingTalk, Slack, GitHub; sign in by scanning a code or authorizing in the app |
+| **Enterprise SSO** | OAuth 2.0 or LDAP, configured by an administrator; see the single sign-on and LDAP sections of this chapter |
+
+A phone number is not a sign-in method at present. To sign in with a phone number, set the username to that number; the phone number can still be maintained in the user profile and used for verification during password reset.
+
+The first account created automatically becomes the **Super Admin**. Before that first account exists, anyone who can reach the address can create the super administrator account, so create the account immediately and restrict network access to the system until it is created.
+
+### 14.4.1.1 First-Time Use
+
+On the first visit after installation, activate the license and then create the first account from the sign-in page. For the complete procedure, see [section 2.4](../02-get-started/04-activation-and-login.md).
+
+Once the first account is created, the system no longer accepts account creation from the sign-in page. For how the remaining users are created, see [section 14.4.1.2](#14412-sign-in-methods); integration parameters for third-party platforms and enterprise SSO can only be entered from the sign-in page while the system has no account, and later changes are made in the Admin Console.
+
+### 14.4.1.2 Sign-In Methods
+
+The entries shown on the sign-in page depend on the enterprise SSO and third-party platforms configured by the administrator.
+
+| Method | Credentials | Notes |
+|---|---|---|
+| **Username** | Username + password | Set when the account is created; enter the password on every later sign-in |
+| **Email** | Email + password | Email codes are used only for initial binding and password reset |
+| **Third-party platform** | Scan a code or authorize in the app | WeCom, WeChat, Feishu, DingTalk, Slack, GitHub |
+| **Enterprise SSO** | Redirect to OAuth or LDAP | Configured by an administrator; see the single sign-on and LDAP sections of this chapter |
+
+New users come from three sources:
+
+- **Email invitation.** An administrator invites the user in user management and must assign both roles and the accessible element scope; see 14.4.1.4.
+- **Enterprise SSO.** Once LDAP or OAuth is configured, users in the directory can sign in directly. The first sign-in creates the account automatically without any roles.
+- **Third-party platform account.** Once a third-party platform is configured, users on that platform can scan a code or authorize to sign in. The first sign-in creates the account automatically without any roles.
+
+Accounts are provisioned automatically for every third-party platform and OAuth provider. The difference lies in whether the platform enforces enterprise membership: platforms with a boundary only admit members of that enterprise, while platforms without one admit any user on that platform.
+
+| Platform | Enterprise boundary | Notes |
+|---|:---:|---|
+| Feishu (enterprise self-built app) | Yes | Can only be published and used inside one enterprise; other enterprises cannot authorize |
+| WeCom | Yes | Distinguishes enterprise members from non-members |
+| DingTalk | Yes | Application visibility can be scoped |
+| Slack | Yes | Bounded by workspace |
+| WeChat Open Platform (website app) | No | Open to all WeChat users; any WeChat user who scans creates an IDMP account |
+| GitHub | Not verified | IDMP does not check GitHub organization membership; any GitHub user who authorizes creates an IDMP account |
+
+For platforms without an enterprise boundary, newly created accounts carry no roles and can only access personal settings. To control the scope of access, restrict it through roles and element permissions, or use such a platform only for binding existing accounts.
+
+An account with no roles assigned can sign in but cannot access anything: it can open the system and personal settings, its asset tree is empty, and pages prompt it to contact an administrator for permissions. Administrators assign roles in user management.
+
+Day-to-day sign-in uses a password. Verification codes appear only in two situations: binding an identity for the first time, and resetting a password. The sending interval for the same phone number is 10 minutes.
+
+The sign-in page provides a **Remember me** option at the bottom.
+
+The sign-in page provides a **Configure mail server** entry; clicking it opens a configuration dialog. Once configured, verification codes and welcome emails are sent from that server's mailbox; if not configured, they are sent through the mail service provided by TDengine. For SMTP fields, see [section 14.5.4](05-system-configuration.md#1454-email-server-configuration).
+
+### 14.4.1.3 Binding and Unbinding Sign-In Identifiers
+
+Sign-in identifiers are bound and unbound in **Personal Settings** (User Profile).
+
+Binding an email address or phone number requires second-factor verification: the system sends a code to the address or number being bound, and the binding completes only after the code is verified. Changing an already bound email address or phone number likewise requires re-verification.
+
+Email addresses and phone numbers returned by third-party platforms and enterprise SSO are always treated as unverified information. They are not written into the account directly and cannot be used for password reset. Only an email address or phone number that has passed code verification can be used to reset a password.
+
+An account created through a third-party platform or OAuth can set a username and password in personal settings and bind verified email addresses and phone numbers. Once that is done, the account can sign in either through the original platform or with the username or email plus password, and a forgotten password can be reset through the verified contact. This step is optional, but without it the account has no local sign-in method, and it becomes inaccessible if the original platform is unavailable.
+
+LDAP accounts have no local password. Their passwords are managed by the enterprise directory; IDMP neither stores nor changes them, and no password-related entries appear in personal settings.
+
+The system enforces uniqueness on external identities: one external ID can bind to only one internal UID, and the same external ID cannot appear on two accounts.
+
+An existing account can bind a third-party platform identity in personal settings, after which that platform can be used to sign in quickly by scanning a code. A platform identity that has never been bound cannot sign in, nor does it create a new account by itself.
+
+The system does not allow unbinding an account's only sign-in method: when a method is the last one remaining, the unbind action is disabled and the page shows **Your only sign-in method**. To unbind, bind another sign-in method first.
+
+When the account has other sign-in methods, a platform binding can be removed. Unbinding clears the association between that platform identity and the account, and the account remains usable through its other methods. If the same platform is authorized again later, the system treats it as a new user and creates a new empty account; the original account's profile and permissions are not restored.
+
+### 14.4.1.4 Inviting Users
 
 To add a new user, go to **Admin Console → User Management → Users** and click **+** in the top-right corner. Fill in the following fields:
 
 | Field | Description |
 |---|---|
-| **Email** | The new user's email address (used as their login ID) |
-| **Roles** | One or more roles to assign, each with a configurable set of accessible elements |
+| **Email** | The new user's email address |
+| **Roles** | One or more roles to assign, each with a configurable set of accessible elements. Required — an account without roles cannot access any resource after signing in |
 
-The invited user receives an email with a link to set their personal information and password. IDMP first creates the account in the **Invited** state. The account becomes **Active** only after the user completes activation.
+The invited user receives an email with a link to set their personal information and password. The invitation link is valid for 24 hours from the time it is sent. IDMP first creates the account in the **Invited** state. The account becomes **Active** only after the user completes activation.
+
+A deleted account can be invited again with the same email address; re-inviting clears the previous name, position, avatar, and other profile data and activates the account as a new user.
+
+Apart from LDAP/OAuth directory users and accounts provisioned automatically by third-party platforms, this is the only way to create an account. Self-registration is not available.
+
+:::note
+Invitation emails are sent through the mail service provided by TDengine by default, which requires the environment hosting IDMP to have internet access. If the deployment is offline, or you want to send mail through your own mail server, configure the mail server first; see [section 14.5.4](05-system-configuration.md#1454-email-server-configuration). Without that configuration and without internet access, invited users will not receive the invitation email.
+:::
+
+### 14.4.1.5 User List
 
 The users list shows:
 
@@ -29,12 +114,16 @@ The users list shows:
 | **First Name** | User's first name |
 | **Last Name** | User's last name |
 | **Phone Number** | Optional phone number |
-| **Email** | Email address (used as the user ID) |
+| **Email** | Email address, usable as a sign-in identifier. For an account without a bound email address, this column shows its login name; a system-generated SSO identifier is truncated when too long |
 | **Status** | Account status (e.g., Active, Invited) |
 | **Roles** | Assigned roles |
 | **Description** | Optional description |
 
-### 14.4.1.2 Controlling Element Access per Role Assignment
+Account status is either **Active** or **Invited**. Deleted accounts are not shown in the list by default.
+
+Deletion does not physically erase the record: the profile is retained, but the account can no longer sign in, and its existing sessions and API keys are invalidated. An administrator can unbind or otherwise handle a deleted account afterwards, and can invite the same email address again.
+
+### 14.4.1.6 Controlling Element Access per Role Assignment
 
 When assigning a role to a user, you can also restrict which elements that user can access under that role. This is done through the **Resource Configuration** dialog, opened by clicking the **Elements Allowed to Access** column for a role row.
 
@@ -59,13 +148,15 @@ Built-in roles available for assignment:
 | **Process Engineers** | Process optimization and analysis |
 | **Super Admin** | Full system administration |
 
-### 14.4.1.3 Password Reset
+### 14.4.1.7 Password Reset and Change
 
-Any user can reset their own password from the login page by clicking **Forgot Password**. A reset link is sent by email. Only **Active** users can receive password-reset emails. For security reasons, the Super Admin cannot directly reset another user's password.
+Invited users set their own password during the first sign-in through the invitation link.
 
-:::note
-Ensure `tda.server-url` in your deployment configuration is set to an externally accessible URL or IP address. If it is not configured correctly, invited users will not be able to follow the email link to access IDMP.
-:::
+If you forget your password, click **Forgot Password** on the sign-in page and reset it after receiving a verification code at your verified email address or phone number. The passwords of LDAP accounts are managed by the enterprise directory and cannot be reset within IDMP; contact the directory administrator.
+
+A signed-in user can change the password under **Personal Settings → Profile** by entering the current password and a new one. See [section 14.8.2.2](08-profile-settings.md#14822-password-changes).
+
+The Admin Console does not provide an entry to reset another user's password. A password can only be reset by the user through the **Forgot Password** flow on the sign-in page.
 
 ## 14.4.2 User Groups
 
@@ -159,7 +250,7 @@ Click **+** to add a new OAuth provider. Fill in the following fields:
 | Type | Source of user information | Special requirements |
 |---|---|---|
 | **GitHub** | Calls `User Info URL` and parses the response with the built-in GitHub logic. | `User Info URL` is required. |
-| **Lark** | Calls `User Info URL` and parses the response with the built-in Lark logic. | `User Info URL` is required. |
+| **Lark** | Calls `User Info URL` and parses the response with the built-in Lark logic. | `User Info URL` is required. When the token URL uses Feishu's newer endpoint (`.../authen/v2/oauth/token`), the response is parsed according to the newer protocol. |
 | **ADFS** | Reads claims from the token response `id_token` and validates it through OIDC discovery and JWKS. | Leave `User Info URL` empty; `Scope` must include `openid`. |
 | **Custom** | Calls `User Info URL` and extracts fields using custom JSONPath rules. | `User Info URL` and `Custom Mapping Rules` are required. The mapping rules must include `subject`. |
 
@@ -251,32 +342,44 @@ quarkus:
    - `ADFS`: leave `User Info URL` empty and make sure `Scope` contains `openid`
    - `Custom`: fill in both `User Info URL` and `Custom Mapping Rules`
 5. Upload an icon, assign roles, and save the configuration.
-6. Sign out and verify that the new login option appears on the login page, and that the first OAuth login either reuses an existing email-matched account or auto-creates a new one.
+6. Sign out and verify that the new login option appears on the login page, and that the first OAuth login creates the account as expected with the configured roles.
 
-## 14.4.4 LDAP
+## 14.4.5 LDAP
 
-IDMP supports integrating with enterprise directory services (such as Active Directory or OpenLDAP) through the LDAP protocol for user synchronization and unified authentication. LDAP configuration is managed under **Admin Console → User Management → LDAP**.
+IDMP supports integrating with enterprise directory services (such as Active Directory or OpenLDAP) through the LDAP protocol for user import and unified authentication. LDAP configuration is managed under **Admin Console → User Management → LDAP**, which has two sub-pages: **Configuration** and **Import**. Establish the connection on the Configuration page, import directory accounts on the Import page, and those accounts can then sign in with their directory passwords.
 
-### 14.4.4.1 Configuring the LDAP Connection
+### 14.4.5.1 Configuring the LDAP Connection
 
 On the LDAP page, click the edit button and fill in the following fields:
 
 | Field | Required | Description |
 |---|:---:|---|
-| **Enabled** | — | Turns LDAP authentication on or off. When disabled, both LDAP user sync and LDAP login are unavailable. |
+| **Enabled** | — | Turns LDAP authentication on or off. When disabled, both LDAP user import and LDAP login are unavailable. |
 | **URL** | Yes | LDAP server address, for example `ldap://localhost:389` or `ldaps://localhost:636`. |
 | **Bind DN** | No | LDAP bind account DN used to search for users, for example `cn=admin,dc=taosdata,dc=com`. Leave empty if the LDAP server allows anonymous search. |
 | **Password** | No | Password for the Bind DN account. The password is stored encrypted in the database and displayed as a masked value when editing. |
 | **Search Base DN** | Yes | The starting node for user search, for example `dc=taosdata,dc=com`. |
 | **Login Attribute** | Yes | The LDAP attribute used for login. Defaults to `uid`. If set to `mail`, users can log in directly with their email address. |
 | **Search Filter** | Yes | Additional LDAP search criteria, for example `(objectClass=inetOrgPerson)`. |
-| **Roles** | Yes | Default roles automatically assigned to synchronized users. Each role can have its own configurable set of accessible elements. |
 
 Click save after completing the configuration. If the password field displays a masked value (`********`), the existing password is retained. Clear the field to remove the password.
 
-### 14.4.4.2 Synchronizing Users
+:::note
+Roles are not set on the connection configuration page. When importing accounts, assign a default role in the import step; see [section 14.4.5.2](#14452-importing-accounts).
+:::
 
-Click **Sync All Users** to have IDMP connect to the LDAP server using the configured Bind DN, search for all user entries under the Search Base DN and Search Filter, and synchronize them into IDMP.
+### 14.4.5.2 Importing Accounts
+
+Use the **Import** sub-page of the LDAP page to bring directory accounts into IDMP. Enable and save the LDAP connection on the **Configuration** sub-page first; otherwise the import page reports that LDAP is not enabled.
+
+1. Choose the import mode. By default only users are imported; select **Also import user groups and their members** to import by group, creating group members along with the group.
+2. Enter a keyword and click **Search**, then select the users or groups to import in the results table. A single search returns at most 200 entries; the page prompts you to narrow the search when the limit is reached.
+3. Assign roles to the accounts being imported. In user mode, choose default roles or place the users in a group that already carries roles; in group mode, configure roles and accessible elements for each selected group.
+4. Click the import button to submit. The import runs asynchronously; progress and results are available in **Import History** in the upper-right corner.
+
+:::note
+Users without roles are not imported. In user mode, the import is rejected when neither default roles are selected nor the user is placed in a group that carries roles.
+:::
 
 **LDAP attribute to IDMP user field mapping:**
 
@@ -289,15 +392,14 @@ Click **Sync All Users** to have IDMP connect to the LDAP server using the confi
 | `mobile`, `Telephone`, or `telephoneNumber` | Phone | Tried in order |
 | Distinguished Name (DN) | Description | The user's full DN in the LDAP directory |
 
-**Sync logic:**
+**Import rules:**
 
-- If a user with the same login name already exists in IDMP with login type LDAP, the user's information is updated.
-- If a user with the same login name exists but with login type Local, the LDAP user is skipped (local accounts are never overwritten).
-- If no matching user exists in IDMP, a new LDAP user is created and assigned the configured default roles.
-- If no matching login name is found but a user with the same email and login type LDAP exists, the match is made and the user is updated.
-- Users removed from LDAP are not automatically deleted from IDMP during sync.
+- Entries without an email address are skipped.
+- Entries whose login name already exists in IDMP are skipped; existing accounts are never overwritten.
+- After a successful import, the entry is shown as **Imported** in the status column and is recognized on the next search.
+- Users removed from LDAP are not automatically deleted from IDMP and must be handled separately.
 
-### 14.4.4.3 LDAP User Login
+### 14.4.5.3 LDAP User Login
 
 LDAP users enter their login name (or email) and password on the login page. IDMP handles the login as follows:
 
@@ -307,3 +409,45 @@ LDAP users enter their login name (or email) and password on the login page. IDM
 4. If LDAP authentication succeeds, IDMP issues a JWT token to complete the login.
 
 LDAP user passwords are stored on the LDAP server; IDMP does not store LDAP user passwords.
+
+## 14.4.6 Third-Party Platform Accounts
+
+Third-party platform accounts let users sign in to IDMP with an existing social or workplace identity. Configuration is under **Admin Console → User Management → OAuth**, sharing the same form as 14.4.4; the difference is that **Type** selects a specific platform instead of `ADFS` or `Custom`.
+
+Supported platforms and the required application type:
+
+| Platform | Application type | Notes |
+|---|---|---|
+| **WeCom** | Internal enterprise application | Create the app in the WeCom admin console and obtain the Corp ID and application secret |
+| **WeChat** | WeChat Open Platform website app | Requires enterprise qualification, and the callback domain must match the authorization callback domain registered on the open platform |
+| **Feishu** | Enterprise self-built app | The token URL uses Feishu's newer endpoint `.../authen/v2/oauth/token` |
+| **DingTalk** | Internal enterprise application | Application visibility can be scoped |
+| **Slack** | Slack App | Bounded by workspace |
+| **GitHub** | GitHub OAuth App | IDMP does not check organization membership; any GitHub user who authorizes creates an account |
+
+### 14.4.6.1 Configuration Notes
+
+1. Create an application in the platform's developer console and obtain the client ID and client secret.
+2. Register the callback URL on the platform, with the value `https://<idmp-host>/login/back`. It must exactly match the **Redirect URL** entered in IDMP, including protocol, port, and path, with no trailing slash.
+3. In IDMP, click **+**, choose the platform as **Type**, and fill in the client ID, secret, authorize URL, token URL, and user info URL.
+4. To scope the permissions of new accounts, select roles under **Roles**. When left empty, accounts created automatically carry no roles.
+5. Save the configuration, sign out, and confirm on the sign-in page that the platform entry appears.
+
+The authorization and user info URLs are fixed by each platform; refer to the platform documentation. For Feishu, the authorization URL is `https://accounts.feishu.cn/open-apis/authen/v1/authorize` and the user info URL is `https://open.feishu.cn/open-apis/authen/v1/user_info`.
+
+### 14.4.6.2 Automatic Provisioning and Enterprise Boundaries
+
+On the first sign-in through a third-party platform, IDMP automatically creates an **Active** account with no roles; permissions are assigned later by an administrator. This behavior applies to every third-party platform and there is no per-platform switch.
+
+The difference lies in whether the platform enforces enterprise membership — platforms with a boundary only admit members of that enterprise, while platforms without one admit any user on that platform:
+
+- **With an enterprise boundary:** Feishu enterprise self-built apps, WeCom, DingTalk, and Slack. The authorization scope is determined by the app's publication scope or the workspace membership on the platform side.
+- **Without an enterprise boundary:** WeChat Open Platform is open to all WeChat users; GitHub is the same — IDMP reads only the user ID, login name, and primary email, and does not check organization membership. Once such a platform is configured and enabled, any user on that platform can authorize and create an IDMP account.
+
+Accounts created by platforms without a boundary carry no roles and can only access personal settings, with no assets visible, until an administrator assigns roles and element permissions. When configuring such a platform, plan the roles and permissions in advance, or use it only for binding existing accounts — that is, have an administrator create the account first and let the user bind the platform identity in personal settings.
+
+### 14.4.6.3 Binding and Unbinding
+
+An existing account can bind a third-party platform identity in **Personal Settings**, after which that platform can be used to sign in quickly by scanning a code. A platform identity that has never been bound cannot sign in, nor does it create a new account by itself.
+
+The system does not allow unbinding an account's only sign-in method. For the impact of unbinding, see [section 14.4.1.3](#14413-binding-and-unbinding-sign-in-identifiers).

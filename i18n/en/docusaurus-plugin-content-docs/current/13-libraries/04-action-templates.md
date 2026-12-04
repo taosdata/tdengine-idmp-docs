@@ -5,9 +5,9 @@ sidebar_label: Action Templates
 
 # 13.4 Action Templates
 
-An **action template** defines a reusable automated action that [real-time analyses](../07-real-time-analysis/index.md) invoke when a trigger condition is met. For example, when a distribution transformer's analysis outputs an average voltage above a threshold, it can automatically send an alert notification to the operations group. By capturing actions as templates, multiple analyses can reference the same template and adjust its runtime parameters locally within each analysis, without affecting the template itself.
+An **action template** defines a reusable automated action invoked by [real-time analyses](../07-real-time-analysis/index.md) and [element actions](../15-integrating-with-other-systems/08-command-dispatch.md). For example, when a distribution transformer's analysis outputs an average voltage above a threshold, it can automatically send an alert notification to the operations group. By capturing actions as templates, multiple analyses can reference the same template and adjust its runtime parameters locally within each analysis, without affecting the template itself.
 
-The system provides one action template per action type, four in total:
+The system provides one action template per action type, five in total:
 
 | Action template | Action type | Purpose |
 |---|---|---|
@@ -15,11 +15,12 @@ The system provides one action template per action type, four in total:
 | **Feishu Task** | Feishu (FEISHU) | Create a task in Feishu and assign it to handlers |
 | **IDMP Task** | IDMP (IDMP) | Append a comment to an element / event |
 | **Agent Task** | Agent (AGENT) | Invoke an AI Function for intelligent diagnosis or handling |
+| **Command Action** | Command Action (COMMAND_ACTION) | Dispatch a command to an external system (Connector) |
 
 Action templates are managed in **Libraries → Action Templates**.
 
 :::note
-The system provides one action template per action type. You can **view and edit** each template's configuration fields in the list (the action type and template name are defined by the system).
+The system provides one default action template per action type, and you can also create templates and name them by purpose. A Command Action can be referenced only after a connection and command are selected and saved, so it is recommended to create a separate Command Action template for each purpose.
 :::
 
 ## 13.4.1 Action Template List
@@ -40,15 +41,15 @@ Click a template name (or **View / Edit** in the **⋮** menu on a row) to view 
 
 ## 13.4.2 Action Template Configuration
 
-On a template's edit page, you first fill in the **general information** shared by all types, then edit the configuration fields specific to that template's action type. These values serve as the **defaults** used by analyses that reference the template.
+On a template's edit page, you first fill in the **general information** shared by all types, then edit the configuration fields specific to that template's action type. These values serve as the **defaults** used by analyses or element actions that reference the template.
 
 ### General Information Fields
 
 | Field | Description |
 |---|---|
-| **Name** | The action template name (system-defined, read-only). |
+| **Name** | The action template name; cannot be changed after creation. |
 | **Categories** | Optional category tags to organize and filter templates. You can create new tags inline. The category type is **Action Template**. |
-| **Description** | Optional free-text description of the action's purpose. When a template is selected in an analysis, the description is shown as a tip next to the selector. |
+| **Description** | Optional free-text description of the action's purpose. When a template is selected, the description is shown as a tip next to the selector. |
 
 ### Notification Configuration
 
@@ -98,6 +99,21 @@ The specific target object is selected on the analysis side when the template is
 When an agent task runs, it invokes an AI Function. The system automatically creates an API Key for this task to authenticate. Do not delete it from the API Key list, or agent tasks will no longer be able to call the AI service.
 :::
 
+### Command Action Configuration
+
+A command action dispatches a command to an external system. Configuration includes:
+
+| Field | Description |
+|---|---|
+| **Connection** | The Connector instance that executes the command, selected from ready Connector connections. |
+| **Command** | A command provided by the connection, listed in the order declared by the Connector. |
+| **Input parameters** | Generated from the command's parameter definitions. Each parameter accepts a fixed value, or an **attribute reference** to an element attribute; the current value is read at execution time. |
+| **Output parameters** | Read-only; describes the fields included in the command execution result. |
+
+:::note
+Saving a Command Action template does not dispatch anything to the target system; the actual dispatch happens when an element action or RT analysis runs. Switching the connection clears the selected command and parameters; switching the command re-initializes the input parameters for the new command.
+:::
+
 ## 13.4.3 Text Placeholders
 
 Two kinds of text in action templates support placeholders, with different syntaxes — do not mix them:
@@ -114,6 +130,8 @@ Two kinds of text in action templates support placeholders, with different synta
 **The agent task's command** uses `${...}` syntax (the same as the attribute reference in trigger condition expressions), substituted at runtime with element context, e.g., `${elementName}`.
 
 Unresolved placeholders are left unchanged in the final text.
+
+Command Action input parameters do **not** use either placeholder syntax above; to reference element data, select the **attribute reference** value mode on the parameter, and the selected attribute's current value is read at execution time.
 
 A **default notification title** (per UI language) looks like:
 
@@ -135,10 +153,10 @@ An analysis's **trigger condition** expression references output attributes usin
 
 ## 13.4.4 Editing an Action Template
 
-To edit an action template, click its name in the list, then click **Edit**, modify the configuration fields, and save. Changes affect only the **defaults used by analyses that reference this template thereafter**; the runtime parameters of already-saved analyses are determined by their own snapshots and configuration overrides and are not retroactively modified (see [13.4.5](#1345-using-action-templates-in-an-analysis)).
+To edit an action template, click its name in the list, then click **Edit**, modify the configuration fields, and save. Changes affect only the **defaults used by RT analyses or element actions that reference this template thereafter**; the runtime parameters of already-saved analyses or element actions are determined by their own snapshots and configuration overrides and are not retroactively modified (see [13.4.5](#1345-using-action-templates-in-an-analysis)).
 
 :::note
-Action templates are system-provided; their action type and name are defined by the system.
+For a system-provided template, the action type and name are defined by the system.
 :::
 
 ## 13.4.5 Using Action Templates in an Analysis
@@ -149,5 +167,6 @@ Once configured, an action template is referenced in the **Actions** section (se
 - **Feishu Task**: modify the App ID / App Secret, handlers, title, content, and action body.
 - **IDMP Task**: reselect the object type, specify the target object, and edit the comment.
 - **Agent Task**: reselect the AI Function and edit the command.
+- **Command Action**: reselect the connection and command, and adjust the input parameters.
 
-For full details on the analysis-side configuration and runtime behavior, see [Configuring Actions](../07-real-time-analysis/08-actions.md).
+For full details on the analysis-side configuration and runtime behavior, see [Configuring Actions](../07-real-time-analysis/08-actions.md). Command Action templates can also be referenced in element actions; see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md) for configuration and dispatch.

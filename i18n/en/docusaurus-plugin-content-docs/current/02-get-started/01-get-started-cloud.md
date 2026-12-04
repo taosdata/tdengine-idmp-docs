@@ -43,4 +43,4 @@ TDengine Cloud is a fully managed cloud service for industrial big data. It deli
 
 ## 2.1.4 Activate and Initialize the System
 
-On TDengine Cloud, activation is handled automatically during account creation. Once your instances are running, continue to [Section 2.4](./04-experiencing-idmp.md) to explore IDMP features.
+On TDengine Cloud, activation is handled automatically during account creation. Once your instances are running, continue to [Section 2.5](./05-experiencing-idmp.md) to explore IDMP features.

@@ -256,6 +256,9 @@ The **⋮** menu in the attributes list also provides the following operations:
 | **Add Data Entry** | An operation exclusive to Metric attributes. Manually enter a data point; the entered data will be inserted into the TSDB table referenced by the attribute. |
 | **Add to trend** | Quickly add this attribute to a new Trend Chart panel |
 | **History Value** | View the historical time-series values for this attribute |
+| **Associated RT Analysis** | When this attribute is an output attribute of one or more RT analyses, each of them is listed here by name (with a link icon); click one to jump directly to its RT analysis detail view |
+
+The **Associated RT Analysis** row in the attribute detail view serves the same purpose as the menu entries above: it lists every RT analysis that outputs this attribute, and clicking a name jumps to the corresponding RT analysis detail view. For an element attribute it lists the RT analyses on the element; for an attribute template it lists the RT analysis templates in Libraries.
 
 ## 3.2.9 Child Attributes
 

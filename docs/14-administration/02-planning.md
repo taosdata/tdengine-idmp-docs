@@ -1,8 +1,8 @@
 ---
-title: 规划
-sidebar_label: 规划
+title: 部署规划
+sidebar_label: 部署规划
 ---
-# 14.2 规划
+# 14.2 部署规划
 
 ## 14.2.1 硬件要求
 

@@ -49,6 +49,7 @@ Hover over any RT analysis row and click the **⋮** (more) menu on the right to
 | **Copy** | Copy this RT analysis so it can be pasted onto another element |
 | **Convert to Template** | Save this RT analysis as a reusable RT analysis template in Libraries |
 | **Trend Chart Analysis** | Open a trend chart for the element, useful for inspecting RT analysis output |
+| **View output table history** | Page through the data in the RT analysis output table; available only for RT analyses that produce an output table, see [7.1.5 Viewing output table history](#715-viewing-output-table-history) |
 | **Fill History** | Re-run the RT analysis over historical data to backfill output attributes |
 | **Pause** | Pause the RT analysis — stops execution without deleting it (shows **Resume** when paused) |
 | **Delete** | Delete the RT analysis and optionally delete the output data it produced |
@@ -63,3 +64,25 @@ Each RT analysis has a definitive execution status indicating whether it is curr
 | **Paused** | The RT analysis has been manually paused — no new computations run until resumed |
 
 When deleting an analysis, a confirmation dialog asks whether to also delete the output data previously written by the analysis.
+
+## 7.1.5 Viewing output table history
+
+Every time an RT analysis fires, the results are written to its output table. The **Output table history** dialog pages through the data in that table and reads every data column, including columns that are not bound to any output attribute. RT analyses configured for event notification only do not produce an output table, so the entry is not offered for them.
+
+The output table history can be opened from:
+
+- The **⋮** menu of a row in the RT analysis list → **View output table history**.
+- The history icon button at the top of the RT analysis detail view (tooltip: **View output table history**).
+
+The dialog provides the following controls:
+
+| Control | Description |
+|---|---|
+| **Time range** | Defaults to the last hour; adjust it to query a different period |
+| **Auto refresh** | Re-queries the latest data at the configured interval, or refresh manually |
+| **Pagination** | Pages through the data in descending time order; column headers show the column name and data type |
+| **Export CSV** | Exports the query result as a CSV file |
+
+:::note
+This feature requires the view permission of the RT analysis detail. RT analysis templates under an element template support it as well; the entry is in the RT analysis list of that element template in Libraries.
+:::

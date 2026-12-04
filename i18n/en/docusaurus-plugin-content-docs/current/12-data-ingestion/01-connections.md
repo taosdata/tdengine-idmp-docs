@@ -5,10 +5,10 @@ sidebar_label: Connections
 
 # 12.1 Connections
 
-A **connection** tells IDMP how to reach an external system. Connections are configured in **Admin Console → Connections** and are referenced by data ingestion tasks and asset model imports.
+A **connection** tells IDMP how to reach an external system. Connections are configured in **Admin Console → Connections** and are referenced by data ingestion tasks, asset model imports, and command dispatch.
 
 :::note
-Supported connection types include TDengine TSDB, MySQL, PostgreSQL, SQL Server, InfluxDB, and Oracle. TDengine connections manage business data. The other connection types provide external metrics and tags.
+Supported connection types include TDengine TSDB, MySQL, PostgreSQL, SQL Server, InfluxDB, Oracle, and Connector. TDengine connections manage business data. The other data source types provide external metrics and tags. Connector connections dispatch commands to external systems; see [12.1.3](#1213-external-system-connections).
 :::
 
 The connection list shows all configured connections with the following columns:
@@ -18,6 +18,7 @@ The connection list shows all configured connections with the following columns:
 | **Name** | Connection name |
 | **Type** | Connection type (e.g., TDengine TSDB) |
 | **Connection Status** | Whether the connection is currently in use |
+| **Running Status** | Process state and startup errors of a Connector connection; TDengine connections show their subscription status; other connection types show `-` for now |
 | **URL** | The endpoint address |
 | **Auth Type** | Authentication method used |
 
@@ -182,4 +183,37 @@ Completely blank rows are omitted. Each parameter requires a name and a valid va
 
 :::note
 Attributes can only select external connections created and managed in IDMP. External data sources created directly in TDengine do not automatically appear in the IDMP connection list.
+:::
+
+## 12.1.3 External System Connections
+
+An external system connection (type **Connector**) dispatches IDMP commands to external industrial or business systems. The Connector handles the actual target-system connection and protocol translation; IDMP only stores the connection's management state and capability description. For the complete command dispatch workflow, see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md).
+
+Before creating an external system connection, operations staff must place the Connector package in IDMP's scan root directory and fill in the target system parameters (endpoint address, username and password, certificate paths, etc.) in the Connector's own configuration file.
+
+1. Go to **Admin Console → Connections** and click **+**.
+2. Select **Connector** as the **Type**.
+3. Click **Scan**; IDMP scans the local Connector directory and refreshes the drop-down list.
+4. Select the Connector package from the drop-down list.
+5. Enter a **Name** and click **Save**.
+
+After saving, IDMP automatically creates, enables, and starts the Connector instance. The startup result is tracked in the background; if startup fails, the connection is retained and you can view the reason, disable it, or delete it.
+
+| Field | Description |
+|---|---|
+| **Name** | A unique connection name, such as `opcua-line1`. |
+| **Type** | Fixed to **Connector**. |
+| **Connector** | Select a registered Connector package after scanning; once selected, the provider, version, and platform are shown. |
+
+In the connection list, a Connector connection shows **Connection Status** (In use / Disabled) like any other connection, plus a separate **Running Status** (Connector process state, desired state, and startup errors). When a process exit is unconfirmed, the status is shown as disconnected or unknown, not as stopped.
+
+The connection detail page shows general information (name, type, provider, version, platform) and the following two parts:
+
+| Area | Content |
+|---|---|
+| **Connection properties** | Connection information reported by the Connector, read-only; sensitive items are masked. |
+| **Command List** | Commands the connection can execute, read-only, in the order declared by the Connector. |
+
+:::note
+Connection parameters are maintained in the Connector's own configuration file; IDMP does not provide an editor for them. The Connector and IDMP are deployed on the same server.
 :::

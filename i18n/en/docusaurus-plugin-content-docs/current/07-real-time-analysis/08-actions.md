@@ -7,7 +7,7 @@ sidebar_label: Configuring Actions
 
 The Actions section (section 5 of the analysis form) lets an RT analysis automatically run predefined actions each time it fires and a specified condition is met. Actions are configured by referencing an [action template](../13-libraries/04-action-templates.md): the template defines *what* to do, while the action rule on the RT analysis side defines *when* to do it, along with local parameter adjustments that apply to this analysis only.
 
-The system provides four action types, each corresponding to a system-provided [action template](../13-libraries/04-action-templates.md):
+The system provides five action types, each corresponding to a system-provided [action template](../13-libraries/04-action-templates.md):
 
 | Action type | Purpose |
 |---|---|
@@ -15,8 +15,13 @@ The system provides four action types, each corresponding to a system-provided [
 | **Feishu Task** (FEISHU) | Create a task in Feishu and assign it to handlers |
 | **IDMP Task** (IDMP) | Append a comment to an element / event in this system |
 | **Agent Task** (AGENT) | Invoke an AI Function to diagnose or handle an issue using element context |
+| **Command Action** (COMMAND_ACTION) | Dispatch a command to an external system (Connector), such as adjusting a setpoint, delivering process parameters, or creating work tasks |
+
+Before referencing a Command Action, configure the connection and command in [Action Templates](../13-libraries/04-action-templates.md) first.
 
 **Typical scenario:** An RT analysis on a distribution transformer element outputs an average voltage `avg_voltage` every 5 minutes. You want to automatically send an alert notification to the operations group whenever `avg_voltage` exceeds 235. Simply add one action rule in section 5 of the analysis that references the "Notification" template, and set the trigger condition to `attributes['avg_voltage'] > 235`.
+
+When you need to deliver process parameters or operation commands to an external system, reference the "Command Action" template: for example, when an analysis output temperature exceeds a threshold, automatically dispatch a cooling setpoint to the target system. See [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md).
 
 ## 7.8.1 Action Rules
 
@@ -101,9 +106,24 @@ An IDMP task **appends a comment** to the selected target object. The supported 
 When an agent task runs, it invokes the selected AI Function. The system automatically creates an API Key for this task to authenticate. Do not delete it from the API Key list, or agent tasks will no longer be able to call the AI service.
 :::
 
+### 7.8.3.5 Command Action
+
+A command action dispatches a command to an external system. After referencing a Command Action template, you can adjust the connection, command, and parameters used by this analysis:
+
+| Field | Description |
+|---|---|
+| **Connection** | The Connector instance that executes the command (a Connector connection in the Admin Console); can be reselected here. |
+| **Command** | A command provided by the connection, listed in the order declared by the Connector; can be reselected here. |
+| **Input parameters** | Generated from the command's parameter definitions. Each parameter accepts a fixed value, or an **attribute reference** to an element attribute whose current value is read at execution time. |
+| **Output parameters** | Read-only; describes the fields included in the command execution result. |
+
+:::note
+Switching the connection clears the selected command and parameters; switching the command re-initializes the input parameters for the new command. When the RT analysis is saved, the connection, command, and parameters used by this run are saved as a snapshot; later template changes do not affect the saved analysis.
+:::
+
 ## 7.8.4 Snapshots and Configuration Override
 
-When the RT analysis is saved, the system reads the template by the referenced template ID and saves the template's **name, action type, description, and categories** as a snapshot in the action rule. These general fields are backfilled from the template's current values and the submitted form values are not trusted. Local adjustments to individual fields (such as reselecting the contact point, editing the Feishu task title, or rewriting the agent command) are saved together with the analysis as a **configuration override**.
+When the RT analysis is saved, the system reads the template by the referenced template ID and saves the template's **name, action type, description, and categories** as a snapshot in the action rule. These general fields are backfilled from the template's current values and the submitted form values are not trusted. Local adjustments to individual fields (such as reselecting the contact point, editing the Feishu task title, rewriting the agent command, or adjusting the Command Action's connection/command/parameters) are saved together with the analysis as a **configuration override**.
 
 As a result:
 
@@ -120,6 +140,7 @@ Each time the RT analysis fires and produces output, the system runs the actions
    - **Feishu Task**: uses the App ID / App Secret to obtain a Feishu access token, resolves handler emails to `open_id`, and creates a Feishu task with the handlers assigned.
    - **IDMP Task**: appends a comment to the target object.
    - **Agent Task**: substitutes `${...}` placeholders in the command and invokes the selected AI Function's execute endpoint in a session, passing the element context (element name, attribute values, the owning analysis, etc.). The call is triggered asynchronously and does not block the analysis's main flow.
+   - **Command Action**: resolves the input parameters (attribute references read the current value), submits the command to the IDMP command dispatch service, and the corresponding Connector executes it. Submission is accepted asynchronously; the actual execution state can be viewed in the execution records.
 
 **Failure isolation.** Each action runs independently. A failure in a single action (e.g., contact point not found, invalid Feishu credentials, AI Function call failure) is only logged; it does not affect the other actions of the same analysis, nor the analysis's own computation and output writing.
 

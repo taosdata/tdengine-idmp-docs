@@ -9,6 +9,14 @@
 # or in part, by any medium, is strictly prohibited.
 
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # 2026-12-02: CVE-2026-137199 is patched in 7.1.0 (published 2026-11-28).
+  # The 7-day gate blocks docs-build until 2026-12-06 02:48 UTC+8. Remove after that.
+  - "cross-spawn@7.1.0"
+  # 2026-12-03: CVE-2026-140000 / GHSA-j7r2-xppq-m353 is patched in
+  # websocket-driver 0.8.2 (published 2026-11-28T17:13Z). The 7-day gate blocks
+  # docs-build until 2026-12-05 17:13 UTC (2026-12-06 01:13 UTC+8). Remove after that.
+  - "websocket-driver@0.8.2"
 
 blockExoticSubdeps: true
 
@@ -48,11 +56,27 @@ trustPolicyExclude:
 # batch); version selectors (`pkg@from`) only replace the vulnerable version,
 # leaving other major lines (e.g. uuid 14 via mermaid, qs 6.16.2 via
 # body-parser) untouched.
+# 2026-12-02 security batch (vg-local-20261202-01-1): cross-spawn is a
+# transitive dependency of execa@5.1.1 (declares ^7.0.3); CVE-2026-137199 is
+# patched in 7.1.0.
+# 2026-12-03 security batch (vg-local-20261203-02-2): four transitive
+# dependencies pinned to the upgrade_plan targets. websocket-driver is declared
+# by sockjs ^0.7.4 and faye-websocket >=0.5.1, so the vulnerable 0.7.5 line is
+# replaced with 0.8.1. http-proxy-middleware is declared by webpack-dev-server
+# ^2.0.9; its existing override target moves from 2.0.10 to 2.0.12. ws is a
+# bare override because both vulnerable lines (7.5.11 via
+# webpack-bundle-analyzer ^7.3.1, 8.21.0 via jsdom/webpack-dev-server ^8.x)
+# must resolve to 8.23.0. terser (html-minifier-terser, terser-webpack-plugin,
+# both ^5.x) is pinned to 5.51.3.
+# 2026-12-03 security batch (vg-local-20261203-04-4): websocket-driver 0.8.1
+# (CVE-2026-140000, GHSA-j7r2-xppq-m353) is patched in 0.8.2, so the existing
+# selector target moves from 0.8.1 to 0.8.2.
 overrides:
   tinypool: "2.1.2"
   body-parser: "1.20.9"
   browserslist: "4.28.7"
   compression: "1.8.2"
+  "cross-spawn@^7.0.3": "7.1.0"
   dompurify: "3.4.17"
   fast-uri: "3.1.9"
   follow-redirects: "1.16.2"
@@ -65,10 +89,13 @@ overrides:
   postcss: "8.5.23"
   serialize-javascript: "7.0.5"
   svgo: "3.3.5"
+  terser: "5.51.3"
   webpack-dev-middleware: "7.4.6"
+  "websocket-driver@0.7.5": "0.8.2"
+  ws: "8.23.0"
   "@swc/html@1.15.33": "1.15.47-nightly-20260729.1"
   "colord@2.9.3": "2.9.4"
-  "http-proxy-middleware@2.0.9": "2.0.10"
+  "http-proxy-middleware@2.0.9": "2.0.12"
   "mermaid@11.15.0": "11.16.1"
   "postcss-selector-parser@6.1.2": "7.1.6"
   "postcss-selector-parser@7.1.1": "7.1.6"

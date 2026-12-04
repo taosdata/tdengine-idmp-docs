@@ -43,4 +43,4 @@ TDengine Cloud 是面向工业大数据的全托管云服务，基于 Amazon Web
 
 ## 2.1.4 激活与初始化系统
 
-在 TDengine Cloud 上，激活在账户创建过程中自动完成。实例运行后，请继续阅读[第 2.4 节](./04-experiencing-idmp.md)，探索 IDMP 功能。
+在 TDengine Cloud 上，激活在账户创建过程中自动完成。实例运行后，请继续阅读[第 2.5 节](./05-experiencing-idmp.md)，探索 IDMP 功能。

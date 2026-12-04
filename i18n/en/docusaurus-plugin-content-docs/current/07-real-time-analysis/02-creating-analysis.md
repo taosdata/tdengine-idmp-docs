@@ -60,3 +60,17 @@ Click **Discard** to cancel. If there are unsaved changes, a confirmation dialog
 :::tip
 The form includes a collapsible **User Guide** panel on the right side that explains each field as you fill it in.
 :::
+
+## 7.2.7 Updating an RT analysis
+
+When editing an existing RT analysis and clicking **Save**, a confirmation dialog appears. Once confirmed, the RT analysis is recreated (the stream is rebuilt and the output table is rebuilt with it). The dialog offers the following options:
+
+| Option | Default | Description |
+|---|---|---|
+| **Delete original output attributes** | Checked | Determines what happens to the original output attributes that are no longer output after the update. When checked, these attributes are deleted together with the update. When unchecked, the attributes themselves are kept, but the table and column in their data reference setting are cleared, so the attributes still exist but no longer point to any output data |
+| **Delete original output table** | Checked | Deletes the old output table generated before the update, together with its data |
+| **Keep output table name** | Unchecked | When checked, the output table keeps its name and the old data is deleted after the update; column names and types still change with this update |
+
+:::note
+**Delete original output attributes** is shown only when the RT analysis produces an output table. For an RT analysis configured for event notification only, the existing output data cleanup convention applies and the dialog does not offer this option.
+:::
