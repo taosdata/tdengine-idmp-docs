@@ -33,16 +33,61 @@ To add or edit an AI connection:
 2. Click **+ Add Connection** and select the **AI** connection type.
 3. Fill in the connection fields:
 
-| Field | Description |
-|---|---|
-| **Connection Name** | A unique name to identify this AI connection |
-| **API Endpoint** | The base URL of the OpenAI-compatible API (e.g., `https://api.openai.com/v1`) |
-| **API Key** | The authentication key for the API. Leave blank for local deployments that do not require authentication. |
-| **Q&A Model** | The model used for standard natural language queries and panel/analysis generation (e.g., `gpt-4o`) |
-| **Deep Thinking Model** | The model used for complex analytical tasks that require extended reasoning, such as root cause analysis (e.g., `o1` or `o3`) |
+| Field                                 | Required | Description                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Provider**                          | Yes      | The model provider. Choose **Custom Provider** for providers not in the list.                                                                                                                                                                                                                                                               |
+| **Connection Name**                   | Yes      | A unique name to identify this AI connection                                                                                                                                                                                                                                                                                                |
+| **API URL (OpenAI compatible)**       | Yes      | The base URL of the OpenAI-compatible API (e.g., `https://api.openai.com/v1`)                                                                                                                                                                                                                                                               |
+| **Anthropic API URL**                 | No       | The Anthropic-compatible endpoint. Left blank, it is discovered automatically.                                                                                                                                                                                                                                                              |
+| **API Key**                           | No       | The authentication key for the API, encrypted at rest. Leave blank for local deployments that do not require authentication.                                                                                                                                                                                                                |
+| **Microsoft Entra ID Authentication** | No       | When enabled, an Entra service principal acquires access tokens. See [Authenticating with Microsoft Entra ID](#8121-authenticating-with-microsoft-entra-id).                                                                                                                                                                                |
+| **Default vision model**              | No       | When the main model cannot parse images, this connection describes them. See [Default Vision Model](#817-default-vision-model). The switch maps to the **Vision** role in the model list: turning it on assigns that role to the Primary model (or the first model when none is Primary); turning it off removes the role from every model. |
+| **Additional Headers**                | No       | Custom HTTP headers, one per line, in `Name: Value` format.                                                                                                                                                                                                                                                                                 |
+| **Status**                            | No       | Whether this connection is enabled. Only one AI connection can be enabled at a time; enabling a connection disables the others.                                                                                                                                                                                                             |
 
-1. Click **Test Connection** to verify the endpoint and credentials.
-2. Click **Save**.
+4. Register at least one model under **Add model** and assign roles to it:
+
+| Field            | Required | Description                                                                                                                                                           |
+| ---------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Model name**   | Yes      | Select or type the model name                                                                                                                                         |
+| **Display name** | No       | The name shown in lists. Defaults to the model name                                                                                                                   |
+| **Roles**        | No       | Primary, Thinking, or Vision. Each role can be assigned to at most one model. See [Two Model Configuration](#813-two-model-configuration) for how roles map to usage. |
+| **Max tokens**   | No       | The output limit of the model                                                                                                                                         |
+
+5. Click **Test Connection** to verify the endpoint and credentials.
+6. Click **Save**.
+
+:::note
+Switching the provider clears the registered models. Choose the provider first.
+:::
+
+#### 8.1.2.1 Authenticating with Microsoft Entra ID
+
+When your model service is hosted on Microsoft Azure and secured by Microsoft Entra ID (formerly Azure Active Directory), enable **Microsoft Entra ID Authentication**. IDMP then acquires an access token with service principal credentials and sends it as a bearer token to the API endpoint, so no API key is needed.
+
+After turning on the switch, fill in the following fields:
+
+| Field                       | Required                          | Description                                                                                                                                                                                                                                      |
+| --------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Tenant ID**               | Yes                               | The Microsoft Entra tenant (directory) ID, shown as **Directory (tenant) ID** on the app registration overview page                                                                                                                              |
+| **Client ID**               | Yes                               | The client ID (application ID) of the application (service principal), shown as **Application (client) ID** on the app registration overview page                                                                                                |
+| **Scope**                   | Yes                               | The scope parameter for token requests. For direct access to Azure OpenAI, use `https://cognitiveservices.azure.com/.default`. For an internal LLM proxy, use the audience registered for that proxy (its resource URI followed by `/.default`). |
+| **Client Secret**           | Either/or                         | The client secret of the service principal, encrypted at rest                                                                                                                                                                                    |
+| **Certificate**             | Either/or                         | The PEM content of the service principal certificate (public part), starting with `-----BEGIN CERTIFICATE-----`                                                                                                                                  |
+| **Certificate Private Key** | Required when using a certificate | The PEM private key paired with the certificate, encrypted at rest. When authenticating with a certificate, it must be entered together with the certificate.                                                                                    |
+| **Token Endpoint**          | No                                | The Entra token issuing endpoint. When left blank, `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token` is used. Replace it for sovereign clouds such as Microsoft Azure operated by 21Vianet.                                         |
+
+Credential rules:
+
+- You must provide either a **Client Secret** or a **Certificate** together with its **Certificate Private Key**. A token cannot be obtained when both are blank.
+- When both are provided, the certificate is used and the client secret is ignored. Enter only the one you intend to use.
+- The private key must match the certificate, otherwise the token request fails.
+- The client secret and the private key are sensitive values. They are encrypted at rest and no longer shown in plain text after saving.
+- Click **Test Connection** to verify the credentials. When no API key is entered, the test acquires a token first and then checks endpoint connectivity and the model list.
+
+:::note
+The Entra token endpoint must belong to the same cloud as the tenant. For Microsoft Azure operated by 21Vianet, set **Token Endpoint** to `https://login.partner.microsoftonline.cn/{tenant}/oauth2/v2.0/token`.
+:::
 
 ## 8.1.3 Two Model Configuration
 
@@ -75,10 +120,10 @@ When the AI server uses a self-signed certificate or a certificate issued by a p
 
 ### Environment Variables
 
-| Variable | Description | Default |
-|---|---|---|
-| `IDMP_TLS_CA_BUNDLE` | Custom CA certificate paths. Supports multi-paths (using system path separator — `:` on Linux/macOS, `;` on Windows), directory scanning, and mixed file+directory mode. | Empty (uses system default trust store) |
-| `IDMP_TLS_SKIP_VERIFY` | Set to `true` to skip TLS certificate verification (development/test only) | Empty (no skip) |
+| Variable               | Description                                                                                                                                                              | Default                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| `IDMP_TLS_CA_BUNDLE`   | Custom CA certificate paths. Supports multi-paths (using system path separator — `:` on Linux/macOS, `;` on Windows), directory scanning, and mixed file+directory mode. | Empty (uses system default trust store) |
+| `IDMP_TLS_SKIP_VERIFY` | Set to `true` to skip TLS certificate verification (development/test only)                                                                                               | Empty (no skip)                         |
 
 Both variables also fall back to the Java system property of the same name.
 
