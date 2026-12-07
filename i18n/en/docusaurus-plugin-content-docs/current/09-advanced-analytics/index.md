@@ -25,6 +25,7 @@ Process analytics, real-time analytics, and AI-powered insights share the same d
 - **[Marker Analysis](./08-marker-analysis.md)** — Place two reference marker lines on the chart to compare attribute differences between two points in time
 - **[Profile Search](./09-profile-search.md)** — Search for time segments in historical data that match a target waveform
 - **[Model Development and Management](./10-model-development.md)** — Train, deploy, and manage machine-learning models inside IDMP
+- **[Diagnosis Analysis](./11-diagnosis-analysis.md)** — Batch-score the anomaly level of multiple time-series attributes and rank them to single out the most anomalous series
 
 import DocCardList from '@theme/DocCardList';
 
