@@ -38,6 +38,7 @@ AI 连接在**管理后台 → Agentic AI → 连接**中管理。
 | **Provider**                | 是   | 模型服务商。列表中未包含的服务商可选择**自定义 Provider**。                                                                                                                                                         |
 | **连接名称**                | 是   | 用于标识此 AI 连接的唯一名称                                                                                                                                                                                        |
 | **API URL (OpenAI 兼容)**   | 是   | OpenAI 兼容 API 的基础 URL（例如 `https://api.openai.com/v1`）                                                                                                                                                      |
+| **API 版本**                | 否   | Azure OpenAI 风格端点的 `api-version`（例如 `2025-04-01-preview`）。填写后请求走 Azure 部署路径（`{API URL}/openai/deployments/{模型}/chat/completions?api-version=...`）；标准 OpenAI 兼容端点请留空。 |
 | **Anthropic API URL**       | 否   | Anthropic 兼容端点。留空则自动发现。                                                                                                                                                                                |
 | **API 密钥**                | 否   | API 的身份验证密钥，加密存储。对于不需要身份验证的本地部署，留空即可。                                                                                                                                              |
 | **Microsoft Entra ID 认证** | 否   | 开启后使用 Entra 服务主体获取访问令牌，详见[使用 Microsoft Entra ID 认证](#8121-使用-microsoft-entra-id-认证)。                                                                                                     |
@@ -87,6 +88,16 @@ AI 连接在**管理后台 → Agentic AI → 连接**中管理。
 
 :::note
 Entra 令牌端点必须与租户所在的云环境一致。由世纪互联运营的 Microsoft Azure 请将**令牌端点**设置为 `https://login.partner.microsoftonline.cn/{tenant}/oauth2/v2.0/token`。
+:::
+
+:::tip Azure OpenAI 风格端点
+直连 Azure OpenAI 或对接 Azure API Management 的 GenAI 网关时，除了 Entra 凭据，还需要填写 **API 版本**：
+
+- **API URL** 填到网关基址为止，例如 `https://<resource>.openai.azure.com` 或 `https://<gateway>/genai-proxy/v1`；
+- **API 版本** 填该网关要求的 `api-version`，例如 `2025-04-01-preview`；
+- **模型名称** 必须是部署名（deployment name），它会原样出现在请求路径中。
+
+填写后 IDMP 会把请求发往 `{API URL}/openai/deployments/{模型}/chat/completions?api-version={API 版本}`。标准 OpenAI 兼容端点不要填写 **API 版本**。
 :::
 
 ## 8.1.3 双模型配置

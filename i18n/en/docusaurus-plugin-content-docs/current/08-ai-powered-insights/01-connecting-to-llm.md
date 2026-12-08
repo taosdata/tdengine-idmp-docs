@@ -38,6 +38,7 @@ To add or edit an AI connection:
 | **Provider**                          | Yes      | The model provider. Choose **Custom Provider** for providers not in the list.                                                                                                                                                                                                                                                               |
 | **Connection Name**                   | Yes      | A unique name to identify this AI connection                                                                                                                                                                                                                                                                                                |
 | **API URL (OpenAI compatible)**       | Yes      | The base URL of the OpenAI-compatible API (e.g., `https://api.openai.com/v1`)                                                                                                                                                                                                                                                               |
+| **API Version**                       | No       | The `api-version` for Azure OpenAI-style endpoints (e.g., `2025-04-01-preview`). When set, requests use the Azure deployment path (`{API URL}/openai/deployments/{model}/chat/completions?api-version=...`); leave blank for standard OpenAI-compatible endpoints.                                                                         |
 | **Anthropic API URL**                 | No       | The Anthropic-compatible endpoint. Left blank, it is discovered automatically.                                                                                                                                                                                                                                                              |
 | **API Key**                           | No       | The authentication key for the API, encrypted at rest. Leave blank for local deployments that do not require authentication.                                                                                                                                                                                                                |
 | **Microsoft Entra ID Authentication** | No       | When enabled, an Entra service principal acquires access tokens. See [Authenticating with Microsoft Entra ID](#8121-authenticating-with-microsoft-entra-id).                                                                                                                                                                                |
@@ -87,6 +88,16 @@ Credential rules:
 
 :::note
 The Entra token endpoint must belong to the same cloud as the tenant. For Microsoft Azure operated by 21Vianet, set **Token Endpoint** to `https://login.partner.microsoftonline.cn/{tenant}/oauth2/v2.0/token`.
+:::
+
+:::tip Azure OpenAI-style endpoints
+When connecting directly to Azure OpenAI or to an Azure API Management GenAI gateway, fill in **API Version** in addition to the Entra credentials:
+
+- Set **API URL** to the gateway base, for example `https://<resource>.openai.azure.com` or `https://<gateway>/genai-proxy/v1`.
+- Set **API Version** to the `api-version` the gateway requires, for example `2025-04-01-preview`.
+- The model name must be the deployment name; it is used verbatim in the request path.
+
+IDMP then sends requests to `{API URL}/openai/deployments/{model}/chat/completions?api-version={API Version}`. Leave **API Version** blank for standard OpenAI-compatible endpoints.
 :::
 
 ## 8.1.3 Two Model Configuration
