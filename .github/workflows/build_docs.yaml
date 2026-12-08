@@ -35,6 +35,9 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          # showLastUpdateTime 需要完整 Git 历史以恢复各页真实修改日期
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4

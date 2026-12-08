@@ -10,10 +10,11 @@
  * or in part, by any medium, is strictly prohibited.
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useLocation } from '@docusaurus/router';
 import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { buildSiteJsonLd } from '@site/src/seo/jsonld';
 
 const TOC_LINK_SELECTOR = '.table-of-contents__link';
 const ANCHOR_LINK_SELECTOR = 'a[href^="#"]';
@@ -74,16 +75,29 @@ export default function Root({ children }) {
     };
   }, [location.pathname]);
 
-  const {i18n} = useDocusaurusContext();
+  const {i18n, siteConfig} = useDocusaurusContext();
   const locale = i18n?.currentLocale || i18n?.defaultLocale || 'zh-Hans';
+  // Site-level JSON-LD via Head children (script body). Prefer this over
+  // docusaurus.config headTags.innerHTML, which can serialize as an attribute.
+  // Docs: https://docusaurus.io/docs/seo
+  const siteJsonLd = useMemo(
+    () =>
+      buildSiteJsonLd({
+        locale,
+        siteUrl: siteConfig.url,
+        siteName: siteConfig.title,
+      }),
+    [locale, siteConfig.url, siteConfig.title],
+  );
 
   return (
     <>
-      {locale === 'zh-Hans' && (
-        <Head>
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(siteJsonLd)}</script>
+        {locale === 'zh-Hans' && (
           <script async src="https://hm.baidu.com/hm.js?36af43fc308ee9444604d82ec053c128"></script>
-        </Head>
-      )}
+        )}
+      </Head>
       {children}
     </>
   );

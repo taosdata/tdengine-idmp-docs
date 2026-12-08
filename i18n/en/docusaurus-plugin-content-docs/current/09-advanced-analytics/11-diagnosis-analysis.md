@@ -66,6 +66,8 @@ Steps:
 3. On the **Configuration** tab, select a diagnosis algorithm, configure the analysis parameters, check the series to diagnose, adjust the time range of each series, and click the **Calculate** button.
 4. When the calculation completes, the results are displayed in the **Result in Graph** tab; switch to the **Result in Table** tab for the detailed list.
 
+![diagnosis-ui](./images/diagnosis-01.png)
+
 ### Configuration Parameters
 
 The configuration tab contains the following settings:
@@ -83,11 +85,17 @@ The series list supports two row operations:
 - **Copy:** Inserts a row for the same attribute after the current row, with the new row's start time equal to the current row's end time and the same duration, making it easy to split one attribute into consecutive time slices for separate diagnosis
 - **Delete:** Removes the row; a deleted attribute stays deleted the next time the dialog opens, while attributes newly added to the Analysis Workbench are appended to the end of the list automatically
 
+![diagnosis-ui](./images/diagnosis-02.png)
+
 ### Result Display
 
 The **Result in Graph** tab presents the anomaly scores of all series as a horizontal bar chart, sorted from highest to lowest score. Higher scores appear in warmer colors (red for high scores, blue for low scores). When the same attribute participates with multiple time slices, the axis labels include the time range to tell them apart.
 
+![diagnosis-ui](./images/diagnosis-03.png)
+
 The **Result in Table** tab lists the rank, attribute name, time range, raw point count, and anomaly score of every series, supports searching by attribute name, and allows exporting the results to a CSV file.
+
+![diagnosis-ui](./images/diagnosis-04.png)
 
 :::note
 

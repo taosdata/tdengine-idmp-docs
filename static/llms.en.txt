@@ -1,0 +1,126 @@
+# TDengine IDMP Documentation
+
+> TDengine IDMP (Industrial Data Management Platform) is an AI-native industrial data management platform designed to manage, analyze, and extract business insights from industrial operational data. It works in tandem with TDengine TSDB (a high-performance time-series database) to provide asset modeling, data contextualization, real-time analytics, visualization, event management, and AI-powered insights.
+
+## Getting Started
+
+- [Introduction](https://idmpdocs.tdengine.com/introduction/): Product overview, architecture, core concepts (Elements, Attributes, Events, Panels, Dashboards, Insights, Templates), and comparison with traditional historians like PI System.
+- [Quick Start (Cloud)](https://idmpdocs.tdengine.com/get-started/get-started-cloud/): Get started with TDengine IDMP on the cloud.
+- [Quick Start (Docker)](https://idmpdocs.tdengine.com/get-started/get-started-docker/): Deploy TDengine IDMP using Docker.
+- [Quick Start (Installer)](https://idmpdocs.tdengine.com/get-started/get-started-installer/): Install TDengine IDMP using the installer package.
+- [Experiencing IDMP](https://idmpdocs.tdengine.com/get-started/experiencing-idmp/): Walkthrough of key features after installation.
+
+## Data Modeling
+
+- [Elements](https://idmpdocs.tdengine.com/data-modeling/elements/): The fundamental unit of the asset model — how to create and organize elements in a hierarchical tree structure.
+- [Attributes](https://idmpdocs.tdengine.com/data-modeling/attributes/): Define data dimensions on elements, including static values, dynamic time-series references, and derived attributes.
+- [Data Contextualization](https://idmpdocs.tdengine.com/data-modeling/data-contextualization/): Attach metadata and business context to raw sensor data.
+- [Data Standardization](https://idmpdocs.tdengine.com/data-modeling/data-standardization/): Normalize data across systems using engineering units, enumeration sets, and templates.
+- [Finding Elements](https://idmpdocs.tdengine.com/data-modeling/finding-elements/): Search and navigate the asset tree.
+
+## Visualization
+
+- [Panels](https://idmpdocs.tdengine.com/visualization/panels/): Create trend charts, gauges, tables, status timelines, maps, and other visualization components.
+- [Chart Types](https://idmpdocs.tdengine.com/visualization/chart-types/): Reference for all supported chart and panel types.
+- [Panel Insights](https://idmpdocs.tdengine.com/visualization/panel-insights/): AI-generated interpretations attached to individual panels.
+- [Dashboards](https://idmpdocs.tdengine.com/visualization/dashboards/): Compose multiple panels into cohesive operational views per element.
+- [Sharing](https://idmpdocs.tdengine.com/visualization/sharing/): Share dashboards with team members or embed them externally.
+- [Scheduled Reports](https://idmpdocs.tdengine.com/visualization/scheduled-reports/): Automatically export and distribute dashboards on a schedule.
+- [Panel & Dashboard Templates](https://idmpdocs.tdengine.com/visualization/panel-dashboard-templates/): Reusable visualization structures for consistent asset monitoring.
+
+## Canvas Panels
+
+- [Canvas Panels](https://idmpdocs.tdengine.com/canvas/): Build custom interactive schematic diagrams with live data overlays.
+
+## Events
+
+- [Event Templates](https://idmpdocs.tdengine.com/events/event-templates/): Define reusable event structures for operational occurrences.
+- [Browsing Events](https://idmpdocs.tdengine.com/events/browsing-events/): Navigate and filter event history across elements.
+- [Event Detail](https://idmpdocs.tdengine.com/events/event-detail/): Inspect individual event records with associated data snapshots.
+- [Alerts and Notifications](https://idmpdocs.tdengine.com/events/alerts-and-notifications/): Configure alert rules and notification routing.
+- [Acknowledgment](https://idmpdocs.tdengine.com/events/acknowledgment/): Acknowledge events and track operational responses.
+- [Trend Analysis](https://idmpdocs.tdengine.com/events/trend-analysis/): Analyze time-series trends correlated with events.
+- [Root Cause Analysis](https://idmpdocs.tdengine.com/events/root-cause-analysis/): Investigate contributing factors to operational events.
+
+## Real-Time Analysis
+
+- [Browsing Analyses](https://idmpdocs.tdengine.com/real-time-analysis/browsing-analyses/): View configured real-time analyses for elements.
+- [Creating Analysis](https://idmpdocs.tdengine.com/real-time-analysis/creating-analysis/): Define real-time analytics rules on element attributes.
+- [Trigger Types](https://idmpdocs.tdengine.com/real-time-analysis/trigger-types/): Configure periodic, event-driven, or threshold-based analysis triggers.
+- [Calculation](https://idmpdocs.tdengine.com/real-time-analysis/calculation/): Define formulas and expressions for derived metrics.
+- [Generating Events](https://idmpdocs.tdengine.com/real-time-analysis/generating-events/): Automatically create event records from analysis conditions.
+- [AI Analysis](https://idmpdocs.tdengine.com/real-time-analysis/ai-analysis/): Use AI to automatically generate analysis rules from data patterns.
+- [Analysis Templates](https://idmpdocs.tdengine.com/real-time-analysis/analysis-templates/): Reusable analysis configurations for standardized monitoring.
+
+## AI-Powered Insights
+
+- [Connecting to LLM](https://idmpdocs.tdengine.com/ai-powered-insights/connecting-to-llm/): Configure the connection to a large language model provider.
+- [AI-Generated Panels](https://idmpdocs.tdengine.com/ai-powered-insights/ai-generated-panels/): Automatically generate relevant panels based on element data and context (Proactive Push).
+- [AI Panel Insights](https://idmpdocs.tdengine.com/ai-powered-insights/ai-panel-insights/): AI-generated narratives and interpretations for individual panels.
+- [AI-Generated Analyses](https://idmpdocs.tdengine.com/ai-powered-insights/ai-generated-analyses/): Automatically create real-time analysis rules using AI.
+- [AI Composite Metrics](https://idmpdocs.tdengine.com/ai-powered-insights/ai-composite-metrics/): AI-derived aggregated KPIs across multiple attributes.
+- [Natural Language Queries](https://idmpdocs.tdengine.com/ai-powered-insights/natural-language-queries/): Ask questions about operational data in plain language (AI Q&A / Smart Data Query).
+- [Anomaly Detection](https://idmpdocs.tdengine.com/ai-powered-insights/anomaly-detection/): Automatically identify abnormal patterns in time-series data.
+- [Forecasting](https://idmpdocs.tdengine.com/ai-powered-insights/forecasting/): Predict future values and trends based on historical data.
+- [Missing Data Imputation](https://idmpdocs.tdengine.com/ai-powered-insights/missing-data-imputation/): Fill gaps in time-series data using intelligent interpolation.
+- [Root Cause Analysis](https://idmpdocs.tdengine.com/ai-powered-insights/root-cause-analysis/): AI-assisted investigation of anomalies and failures.
+
+## Advanced Analytics
+
+- [Advanced Analytics](https://idmpdocs.tdengine.com/advanced-analytics/): Batch analysis, trend comparison, clustering, regression, and other statistical methods.
+
+## Excel Add-in
+
+- [Excel Add-in](https://idmpdocs.tdengine.com/excel-add-in/): Access and analyze IDMP data directly within Microsoft Excel.
+
+## Collaboration
+
+- [Collaboration](https://idmpdocs.tdengine.com/collaboration/): Team-based workflows, access control, and shared workspaces.
+
+## Data Ingestion
+
+- [Connections](https://idmpdocs.tdengine.com/data-ingestion/connections/): Configure connections to TDengine TSDB and other time-series data sources.
+- [Data In](https://idmpdocs.tdengine.com/data-ingestion/data-in/): Ingest data into IDMP from various sources.
+- [Building Data Models from TSDB](https://idmpdocs.tdengine.com/data-ingestion/building-data-models-from-tsdb/): Automatically synchronize asset topology from TDengine TSDB.
+
+## Libraries
+
+- [Libraries](https://idmpdocs.tdengine.com/libraries/): Manage engineering unit sets, enumeration sets, and other shared reference data.
+
+## Administration
+
+- [Deployment Architecture](https://idmpdocs.tdengine.com/administration/deployment-architecture/): Understand IDMP deployment topologies and component relationships.
+- [Planning](https://idmpdocs.tdengine.com/administration/planning/): Capacity planning and pre-installation checklist.
+- [Installation](https://idmpdocs.tdengine.com/administration/installation/): Install and configure TDengine IDMP in various environments.
+- [User Management](https://idmpdocs.tdengine.com/administration/user-management/): Create and manage users, roles, and permissions.
+- [System Configuration](https://idmpdocs.tdengine.com/administration/system-configuration/): Configure system-level settings and preferences.
+- [Backup & Restore](https://idmpdocs.tdengine.com/administration/backup-restore/): Back up and restore IDMP configuration and data.
+- [Sample Data](https://idmpdocs.tdengine.com/administration/sample-data/): Load sample datasets for testing and demonstration.
+
+## Integration
+
+- [Client SDKs](https://idmpdocs.tdengine.com/integrating-with-other-systems/client-sdk/): Java, Python, and other client SDKs for programmatic access to IDMP.
+- [MCP Interface](https://idmpdocs.tdengine.com/integrating-with-other-systems/mcp-interface/): Model Context Protocol interface for AI agent access to industrial data.
+- [Embedding Panels](https://idmpdocs.tdengine.com/integrating-with-other-systems/embedding-panels/): Embed IDMP panels and dashboards into external web applications.
+
+## Best Practices
+
+- [Best Practices](https://idmpdocs.tdengine.com/best-practices/): Recommended patterns for data modeling, analysis configuration, and large-scale deployments.
+
+## Tutorials
+
+- [Tutorials](https://idmpdocs.tdengine.com/tutorials/): Step-by-step guides for common workflows and use cases.
+
+## Troubleshooting
+
+- [Troubleshooting](https://idmpdocs.tdengine.com/troubleshooting/): Diagnose and resolve common issues with installation, connectivity, and performance.
+
+## Reference
+
+- [Glossary](https://idmpdocs.tdengine.com/glossary/): Definitions of key terms and concepts used throughout IDMP.
+- [Roadmap](https://idmpdocs.tdengine.com/roadmap/): Planned features and future development directions.
+- [Release History](https://idmpdocs.tdengine.com/release-history/): Changelog and version history for TDengine IDMP.
+
+## English Documentation
+
+- [English Documentation Home](https://idmpdocs.tdengine.com/): Full documentation in English covering all the same topics listed above, accessible with the `/en/` prefix.

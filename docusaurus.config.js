@@ -24,25 +24,32 @@ const docsBaseUrl = (process.env.DOCS_BASE_URL || '/').replace(/\/+$/, '/');
 // 官方文档站独立构建（just build / pnpm build）不设该变量，仍全量构建归档版本。
 const onlyCurrentVersion = process.env.DOCS_ONLY_CURRENT === 'true';
 
+const getLocale = () => process.env.DOCUSAURUS_CURRENT_LOCALE || 'zh-Hans';
+
+const getSiteUrl = () => {
+  // 英文站独立构建时必须使用英文域名，否则 canonical / sitemap 会全部落到中文域。
+  if (getLocale() === 'en') {
+    return 'https://idmpdocs.tdengine.com';
+  }
+  return 'https://idmpdocs.taosdata.com';
+};
+
 const getTitle = () => {
-  const locale = process.env.DOCUSAURUS_CURRENT_LOCALE || 'zh-Hans';
-  if (locale === 'en') {
+  if (getLocale() === 'en') {
     return 'TDengine IDMP Documentation | TDengine';
   }
   return 'TDengine IDMP 文档 | 涛思数据';
 };
 
 const getGTMID = () => {
-  const locale = process.env.DOCUSAURUS_CURRENT_LOCALE || 'zh-Hans';
-  if (locale === 'en') {
+  if (getLocale() === 'en') {
     return 'GTM-TFHMZLS3';
   }
   return 'GTM-MLW247PH';
 };
 
 const getMenu = () => {
-  const locale = process.env.DOCUSAURUS_CURRENT_LOCALE || 'zh-Hans';
-  if (locale === 'en') {
+  if (getLocale() === 'en') {
     return [
       {
         label: 'TSDB Docs',
@@ -75,28 +82,28 @@ const getMenu = () => {
   return [
     {
       label: 'AI 问答',
-      to: '/redirect?target=chat',
+      to: 'https://chat.taosdata.com/',
       position: 'right',
       target: '_blank',
       rel: 'noopener noreferrer',
     },
     {
       label: 'TSDB 文档',
-      to: '/redirect?target=tsdb',
+      to: 'https://docs.taosdata.com/',
       position: 'right',
       target: '_blank',
       rel: 'noopener noreferrer',
     },
     {
       label: 'Cloud',
-      to: '/redirect?target=cloud',
+      to: 'https://cloud.taosdata.com/',
       position: 'right',
       target: '_blank',
       rel: 'noopener noreferrer',
     },
     {
       label: '联系我们',
-      to: '/redirect?target=contactus',
+      to: 'https://www.taosdata.com/contactus',
       position: 'right',
       target: '_blank',
       rel: 'noopener noreferrer',
@@ -118,7 +125,7 @@ const config = {
     v4: true,
     experimental_faster: true
   },
-  url: 'https://idmpdocs.taosdata.com',
+  url: getSiteUrl(),
   trailingSlash: true,
   baseUrl: docsBaseUrl,
   onBrokenLinks: 'throw',
@@ -136,13 +143,14 @@ const config = {
     localeConfigs: {
       'en': {
         label: 'English',
-        htmlLang: 'en-US',
+        // GEO：hreflang 使用 en / zh-Hans，与双站域名对应。
+        htmlLang: 'en',
         // baseUrl: '/',
         url: 'https://idmpdocs.tdengine.com'
       },
       'zh-Hans': {
         label: '简体中文',
-        htmlLang: 'zh-CN',
+        htmlLang: 'zh-Hans',
         // baseUrl: '/',
         url: 'https://idmpdocs.taosdata.com'
       },
@@ -159,6 +167,8 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           sidebarItemsGenerator: customSidebarItemsGenerator,
           versions: buildDocsVersions(versions),
+          // 配合 CI checkout fetch-depth: 0 / GIT_DEPTH: 0 输出真实 Git 修改日期。
+          showLastUpdateTime: true,
           ...(process.env.PDF_BUILD === 'true'
             ? { exclude: ['**/21-release-history/**'] }
             : {}),
@@ -171,8 +181,19 @@ const config = {
         },
         sitemap: {
           lastmod: 'datetime',
-          changefreq: null,
-          priority: null
+          changefreq: 'weekly',
+          priority: null,
+          // 归档版、标签页与中转页不进入 sitemap；归档页靠 noindex 告知爬虫。
+          ignorePatterns: [
+            '/2.0.3/**',
+            '/2.0.2/**',
+            '/2.0.1/**',
+            '/2.0.0/**',
+            '/1.0.*/**',
+            '/tags/**',
+            '/redirect/**',
+            '/blog-redirect/**',
+          ],
         },
         blog: false,
         theme: {

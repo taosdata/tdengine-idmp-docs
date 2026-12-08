@@ -201,7 +201,7 @@ class TopRight extends React.Component {
                 <div className={styles.marginTop10}>
                   <div className={styles.headlineText}><a href="https://www.taosdata.com/about-tdengine">关于我们</a></div>
                   <div className={styles.headlineText}><a href="https://www.taosdata.com/support">技术支持</a></div>
-                  <div className={styles.headlineText}><a href="https://www.taosdata.com/media">新闻动态</a></div>
+                  <div className={styles.headlineText}><a href="https://www.taosdata.com/news">新闻动态</a></div>
                   <div className={styles.headlineText}><a href="https://www.taosdata.com/security-at-tdengine">安全性</a></div>
                   <div className={styles.headlineText}><a href="https://www.taosdata.com/contactus">联系我们</a></div>
                   <div className={styles.headlineText}><a href="https://www.taosdata.com/careers">招贤纳士</a></div>
@@ -225,7 +225,7 @@ class TopRight extends React.Component {
                     <div className={styles.headlineText}><a href="https://www.taosdata.com/finance">金融</a></div>
                   </div>
                   <div style={{ paddingTop: '10px' }}>
-                    <a className={styles.gbButton} href="https://tdengine.com/" rel="nofollow">EN</a>
+                    <a className={styles.gbButton} href="https://idmpdocs.tdengine.com/" rel="nofollow">EN</a>
                   </div>
                 </div>
               </div>
