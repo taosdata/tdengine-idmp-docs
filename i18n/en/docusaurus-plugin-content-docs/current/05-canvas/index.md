@@ -28,7 +28,7 @@ The entire editing screen consists of several major parts:
 
 This document only provides a brief introduction to the basic concepts and basic operations. More details need to be discovered through extensive use.
 
-Besides building screens by hand, AI can generate a canvas from a natural language description, or replicate an existing canvas screen or a screenshot of another platform's dashboard into an editable canvas. See [5.9 AI-Generated Canvas](./09-ai-generate.md) and [5.10 Replicating a Canvas Screen](./10-ai-replicate.md).
+Besides building screens by hand, AI can generate a canvas from a natural language description, or replicate an existing canvas screen or a screenshot of another platform's dashboard into an editable canvas. See [5.9 AI-Generated Canvas](./09-ai-generate.md) and [5.10 Replicating a Canvas Screen](./10-ai-replicate.md). To edit an existing canvas in place, see [5.12 AI Editing a Canvas](./12-ai-edit.md).
 
 import DocCardList from '@theme/DocCardList';
 
