@@ -31,7 +31,7 @@ Canvas screens created by AI generation or screenshot replication do not contain
 | At-a-glance overview of equipment and process status following the plant layout — SCADA-style screens where running/stopped/alarm states switch automatically with data, driven by animations | Canvas |
 | Viewing live charts of selected attributes within a process screen | Canvas + panel symbols |
 
-**Panels and dashboards are both reusable as templates.** Any panel or dashboard can be converted into a template, bound to an element template, and applied in bulk to assets of the same type — new assets automatically receive their standard panels, and updating a template propagates the change across the entire fleet. See [4.7 Panel and Dashboard Templates](./07-panel-dashboard-templates.md).
+**Panels and dashboards are both reusable as templates.** Any panel or standard dashboard can be converted into a template (canvases cannot), bound to an element template, and applied in bulk to assets of the same type — new assets automatically receive their standard panels, and updating a template propagates the change across the entire fleet. See [4.7 Panel and Dashboard Templates](./07-panel-dashboard-templates.md).
 
 The diagram below summarizes how these concepts relate:
 

@@ -35,8 +35,14 @@ The element list shows all elements on the canvas, grouped by layer with the lay
 Each element row provides two switches:
 
 - **Visibility**: click the eye icon to hide or show the element.
-- **Lock state**: click the lock icon to cycle through the following four states:
+- **Lock state**: click the lock icon to cycle through the following four states. The hover tooltip shows the current state and the state it switches to on click:
   1. **Editable**: The default state. The element's properties and events can be edited freely.
-  2. **Read-only**: Not editable, but interactions and events still work.
-  3. **Disable move**: The element's position is fixed and cannot be dragged.
-  4. **Disable all events**: Cannot be selected and triggers no events; can be used as a background image.
+  2. **Read-only**: Interactions and events still work; scaling, rotation, text editing, anchor deletion, and deletion are not available.
+  3. **Disable move**: The element's position is fixed and cannot be dragged; it can still be clicked (not included in box selection), and interactions and events still work.
+  4. **Disable all events**: Cannot be clicked and does not respond to canvas interactions (data-bound display refresh is unaffected); can be used as a background image.
+
+  Lock state changes are recorded in the undo history: use **Ctrl/Cmd+Z** to undo and **Shift+Z** to redo.
+
+  Layer operations (bring to top / bottom / up / down) can still change the stacking order of locked elements.
+
+  The lock item in the right-click menu of selected elements offers a shortcut: when none of the selected elements is locked, the menu item is **Disable move**, and clicking it sets all of them to Disable move; when any element is locked, the menu item is **Restore editable**, and clicking it restores all of them to Editable.

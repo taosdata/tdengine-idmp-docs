@@ -165,13 +165,26 @@ Forces a refresh of the live data on the canvas — fetches the latest data from
 Toggles the canvas lock state, cycling through three states:
 
 1. **Edit**: The default state. All symbols can be freely edited.
-2. **Preview**: Symbols cannot be edited, but interactions such as click events and animations remain active. Useful for previewing the runtime behavior.
-3. **Lock**: Symbols cannot be edited or moved; the canvas is read-only.
+2. **Preview**: Symbols cannot be edited or moved, but interactions such as click events and animations remain active — useful for previewing the runtime behavior. Dragging empty canvas areas still pans the view.
+3. **Lock**: Builds on Preview; left-dragging empty areas no longer pans the view (right-dragging and the wheel still pan), and the entire canvas is read-only.
 
 :::note
 Interactions configured on a symbol (events, animations, and so on) run in the **Preview** and **Lock** states. In Edit mode, clicking a symbol selects and edits it and does not trigger interactions — this is expected behavior.
 
 The double-click trend dialog, the right-click menu, and **Open Link** navigation **take effect only on the canvas preview page**; neither the Preview nor the Lock state inside the editor triggers them. Inside the editor, the hover value tooltip is shown only in the **Preview** state. See [5.8.8 Preview Mode Function](./08-function-points/08-view-mode.md).
+:::
+
+In the **Preview** and **Lock** states, the following editing entry points are unavailable and are restored automatically after switching back to **Edit**:
+
+- The toolbar **Import** button, line drawing (pen), pencil, and the format painter, as well as the line start-point / end-point / line type / line width settings.
+- Keyboard cut (Ctrl/Cmd+X) and delete (Delete, Backspace): have no effect.
+- The canvas right-click menu: the editing menu no longer opens.
+- The properties panel on the right: read-only, showing a hint for the current mode.
+
+Viewing operations — returning to the list, exporting, time range and refresh, view zoom, and help tips — remain available. In these states, **Ctrl/Cmd+S** saves the screen (when the focus is in an input box, the shortcut is left to the browser); in Edit mode the shortcut is handled by the canvas engine and will not save twice.
+
+:::note
+When the window is narrow, the actions in the middle of the toolbar (time range, default config, lock, and so on) collapse automatically into the popover behind the **⋯** button. Click **⋯** to expand it; the lock button is there and works the same as it does in its original position.
 :::
 
 ## 5.4.20 Default Config

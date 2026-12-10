@@ -16,6 +16,14 @@ IDMP provides four approaches, all accessible from the TDengine connection detai
 | **Import from File** | Bulk configuration via Markdown files, with multi-file upload and batch expansion — suited for large-scale modeling |
 | **Import from OPC** | OPC-structured data already in TSDB |
 
+:::note
+
+If a source database has a `WAL_RETENTION_PERIOD` of 0 and the import listener cannot create its subscription, IDMP attempts to set the value to 3600 seconds (one hour) and retries subscription creation. The import task's progress dialog lists the databases IDMP changed. Retaining WAL files for longer can increase disk usage on the source database. The setting persists after the listener stops.
+
+If the automatic change fails, for example because the connection account lacks permission to alter the database, have the source database administrator set the value to a positive number. Then select **Start Listener** on the import task.
+
+:::
+
 ## 12.3.1 Easy Import
 
 Easy Import works best when your TSDB supertables already have a tag that encodes the asset hierarchy — for example, a `location` tag whose value is a dot-separated path like `Plant.Line1.Machine3`. IDMP maps each supertable to an element template and each child table to an element instance.
