@@ -69,6 +69,8 @@ TDengine IDMP 中的事件始终由与元素关联的实时分析规则自动生
 - **[根因分析](./08-root-cause-analysis.md)** — 基于事件展开的根因分析
 - **[批次分析工作台](./09-batch-analysis.md)** — 配置工艺配方、按配方导入事件并对比多个批次的工艺指标
 
+本章讲事件的产生与管理；事件和多批次的分析方法——多事件对比、时间对齐、时长归一化、包络线，以及批次分析工作台的用法——见 [9.6 事件、批次分析](../09-advanced-analytics/06-batch-event-analysis.md)。
+
 import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

@@ -69,6 +69,8 @@ This chapter covers the complete event management workflow, from template defini
 - **[Root Cause Analysis](./08-root-cause-analysis.md)** — Root cause analysis based on events
 - **[Batch Analysis Workbench](./09-batch-analysis.md)** — Configure process recipes, import recipe-based events, and compare process metrics across batches
 
+This chapter covers how events are produced and managed. For the analysis methods — multi-event comparison, start-time alignment, duration normalization, envelopes, and how to use the Batch Analysis Workbench — see [9.6 Event and Batch Analysis](../09-advanced-analytics/06-batch-event-analysis.md).
+
 import DocCardList from '@theme/DocCardList';
 
 <DocCardList />

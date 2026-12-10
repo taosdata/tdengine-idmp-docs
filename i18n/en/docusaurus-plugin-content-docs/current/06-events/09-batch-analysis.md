@@ -29,7 +29,7 @@ Save a batch analysis panel for later restoration and continued analysis
 
 A process recipe can define levels such as **Order → Batch → Unit → Operation → Phase**. During import, the system validates event templates and level attributes against the recipe. The Batch Analysis Workbench then organizes events by recipe level and compares metric curves from different batches by process stage.
 
-For general event comparison, duration normalization, and envelope analysis, see [Event and Batch Analysis](../09-advanced-analytics/06-batch-event-analysis.md).
+For general event comparison, start-time alignment, duration normalization, and envelope analysis, see [9.6.7 Analyzing Events in the Analysis Workbench](../09-advanced-analytics/06-batch-event-analysis.md#967-analyzing-events-in-the-analysis-workbench); for worked examples, see [9.6.10 Examples](../09-advanced-analytics/06-batch-event-analysis.md#9610-examples).
 
 ## 6.9.2 Prerequisites
 

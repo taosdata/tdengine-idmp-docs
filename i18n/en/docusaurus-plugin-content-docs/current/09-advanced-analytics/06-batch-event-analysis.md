@@ -4,204 +4,316 @@ sidebar_label: Event and Batch Analysis
 ---
 # 9.6 Event and Batch Analysis
 
-Batch analysis is a critical method for analyzing discrete production processes in industrial data science. **IDMP defines product batches as a specialized type of event** — discrete operational records with explicit start times, end times, and durations. Rather than providing a standalone batch-analysis module, IDMP treats batches as a special event type and uses its flexible event analysis capabilities to manage the full batch lifecycle and perform in-depth analysis.
+Event and batch analysis is the primary method for analyzing discrete production processes in industrial process data. IDMP treats a time-bounded production, reaction, or processing run as an event, and organizes events into batches by level through **process recipes**. This lets users compare full-cycle data across batches produced under the same conditions and locate where processes differ, providing a data foundation for process optimization and quality control.
 
-Through event analysis, IDMP enables systematic comparison of full-cycle data across batch production, chemical reactions, and manufacturing processes — helping users identify the key process factors that affect product quality, discover patterns and anomalies across batches, and provide a data foundation for process optimization and quality control.
+IDMP provides two analysis paths. The **Analysis Workbench** works in units of events and overlays them along a time axis for detailed comparison of one event or a few events. The **Batch Analysis Workbench** works in units of batches, placing process stages side by side for stage-level comparison across batches of the same recipe. Both paths share the same data foundation — elements, attributes, time-series data, and event records. They differ in analysis unit, view, and the questions they answer.
 
-**The Analysis Workbench is the primary entry point for event and batch analysis.** It is the only analysis workspace in IDMP that runs as an independent window, where users can perform window analysis, event comparison, correlation analysis, and other process-analytics workflows. The event analysis and exploration capabilities described in this section are all carried out from the Analysis Workbench while in view mode.
+Configuration tasks such as building a recipe or importing events are not repeated here; see [6.9 Batch Analysis Workbench](../06-events/09-batch-analysis.md) and [6.3.3 Importing Events](../06-events/03-browsing-events.md#633-importing-events).
 
-## 9.6.1 Principles of Event and Batch Analysis
+## 9.6.1 Three Analysis Objects: Events, Child Events, and Batches
 
-The core concept of event and batch analysis is: **treat each time-bounded production, reaction, or processing run as an independent analysis unit (i.e., an event/batch), then compare, aggregate, and trace full-cycle data across multiple events to discover patterns, identify differences, and detect anomalies.**
+IDMP has three objects relevant to event and batch analysis: events, child events, and batches.
 
-Unlike continuous production analysis, event/batch analysis focuses on the complete lifecycle of each batch from start to finish — including process parameter trends throughout the batch, statistical summaries of key metrics, and cross-batch comparisons. A well-executed batch typically exhibits stable process parameters, key metrics within target ranges, and curves that closely match historical successful batches. Problematic batches may show parameter drift during certain phases, anomalous spikes, or clear divergence from standard curves.
+**Event** — a discrete operational record with an explicit start time, end time, and duration, and optionally custom attributes. It is the default unit of analysis: a reaction, a machining run, or a downtime period can each be an event.
 
-Event and batch analysis typically serves the following objectives:
+**Child Event** — a record graded by severity within a single event window. The parent event acts as the skeleton of the whole run, while child events record each change of level; both share the same time axis. The current version supports only one level of parent-child relationships. For how they are produced, named, and acknowledged, see [6.2 Child Events](../06-events/02-child-events.md).
 
-- **Batch comparison:** Overlay current batches against historical batches, golden batches, or standard batches to visualize process parameter consistency and identify deviation points
-- **Quality traceability:** Group and compare batches by quality outcome (pass vs. fail) to identify process parameter differences correlated with quality results and pinpoint root causes
-- **Anomalous batch identification:** Screen large volumes of historical batches to identify those where process parameters deviated from normal ranges, supporting quality control and process audits
-- **Trend monitoring:** Track long-term trends in key batch metrics (such as yield, cycle time, energy consumption) to detect process drift or equipment aging signals
+**Batch** — an object modeled by a **process recipe**, not an event. It has its own levels — order, batch, unit, operation, phase — defined by the recipe, and events are mapped onto those levels by attribute value. The granularity of batch analysis, the number of columns, and how deep you can expand all depend on the recipe. For recipe structure and configuration, see [6.9.3](../06-events/09-batch-analysis.md#693-configuring-a-process-recipe).
 
-## 9.6.2 Application Scenarios
+The three are not substitutes for one another but different granularities: an event covers a single run, child events cover graded records inside that run, and a batch covers differences between several batches of the same recipe.
 
-Event and batch analysis has broad applications across discrete manufacturing and process industries:
+## 9.6.2 Two Analysis Paths
 
-**Pharmaceutical and Biopharmaceutical**
+| | Analysis Workbench | Batch Analysis Workbench |
+| --- | --- | --- |
+| Analysis unit | Events (including child events) | Batches |
+| View | Time-axis overlay; all events drawn on one chart | Stage columns, batch lines; one set of parameter charts per column |
+| Questions answered | Details and differences of one event or a few events | Stage-level differences across batches of the same recipe |
+| Entry point | **Add to Analysis Workbench** in the event row menu | Batch row in recipe grouping mode → **Add to Batch Analysis Workbench** |
+| Prerequisite | Any event | A process recipe, with events imported by recipe |
+| Time handling | Start-time alignment, duration normalization | Aligned at stage start; expandable level by level down to equipment |
 
-- Compare full-cycle data across fermentation, crystallization, and purification batches to identify key process parameters affecting yield and purity
-- Archive complete process data for each batch as electronic batch records to support GMP compliance audits and deviation investigations
+The two paths can be used in sequence. After locating a stage in the Batch Analysis Workbench, you can return to the event list and open the event details for that stage — operation records, cause codes, and acknowledgment status all live in the event. Conversely, if the Analysis Workbench reveals an anomaly, you can add that event as a batch to the Batch Analysis Workbench and compare it with other batches of the same recipe.
 
-**Chemical and Fine Chemical**
+## 9.6.3 Principles of Event and Batch Analysis
 
-- Aggregate and compare parameters for synthesis reactions, polymerization, and distillation batches to optimize reaction conditions and feed ratios
-- Track batch-to-batch trends in yield and product quality metrics to detect impacts from raw material changes or catalyst deactivation
+The core idea of event and batch analysis is to **treat each time-bounded run as an independent analysis unit, then compare, aggregate, and trace full-cycle data across units to discover patterns, locate differences, and find anomalies.**
 
-**Semiconductor and Electronics Manufacturing**
+Unlike continuous-process analysis, this kind of analysis focuses on the complete lifecycle of each unit from start to finish: how process parameters trend throughout the batch, statistical summaries of key metrics, and cross-batch comparison.
 
-- Compare chamber parameters across etching, deposition, and diffusion process batches to identify key process variables affecting yield
-- Monitor equipment state drift through batch-to-batch parameter consistency analysis to support preventive maintenance decisions
+It usually serves four objectives:
 
-**Injection Molding and Forming**
+- **Batch comparison:** overlay the current batch with historical batches, a golden batch, or a standard batch to see parameter consistency and where they diverge
+- **Quality traceability:** group and compare by quality outcome to identify process parameters related to the result
+- **Anomalous batch identification:** screen historical batches for parameters that fall outside the normal range
+- **Trend monitoring:** track key batch metrics over time to detect process drift or equipment aging
 
-- Aggregate statistics on injection temperature, hold pressure, and cooling rate across molding cycles or batches to establish process window baselines
-- Compare process data from defective batches against conforming batches to quickly pinpoint parameter anomaly phases
+## 9.6.4 Where It Applies
 
-## 9.6.3 Event Definition and Implementation
+Event and batch analysis applies to both discrete manufacturing and process industries:
 
-An **Event** in IDMP is a discrete operational record with an explicit start time, end time, and duration. Each event records its time boundaries and can carry custom attributes (such as batch ID, product type, operator, quality conclusion, etc.). Events are associated with elements and their time-series attributes, making it possible to extract and analyze complete process data for any batch time range.
+**Pharmaceutical and biopharmaceutical**
 
-Event time boundaries can be defined in two ways:
+- Compare full-cycle data for fermentation, crystallization, and purification batches to identify the parameters that drive yield and purity
+- Archive each batch's full process data as an electronic batch record for GMP audits and deviation investigations
 
-**Manual marking:** Operators manually create events in the event management interface after production ends, entering start and end times. This suits scenarios where production rhythm is irregular or batch boundaries require human judgment.
+**Chemical and fine chemical**
 
-**Automatic generation (recommended):** Add a **batch number** field to equipment attributes — the equipment's time-series data outputs the currently active batch number. Whenever the batch number changes (i.e., a new batch starts), IDMP's **State Window** trigger automatically detects the state transition, aggregates the previous batch's statistics, and generates the corresponding batch event record. The system maintains a complete, accurate, real-time record of every batch without requiring manual operator marking.
+- Summarize parameters and compare batches for synthesis, polymerization, and distillation to optimize reaction conditions and charge ratios
+- Track yield and quality metrics across batches to catch raw-material changes or catalyst deactivation
 
-### Event Configuration and Automatic Generation
+**Iron, steel, and metallurgy**
 
-Event automatic generation can be implemented through the State Window trigger in element analysis. Configuration steps:
+- A cast sequence, a heat, and a rolling route form a multi-stage batch, where stages are sequential in part and parallel in part
+- Compare temperature, pressure, and speed curves by stage after stage-start alignment
 
-1. **Prepare batch number attribute:** Ensure the equipment attributes include a **batch number** field (integer attribute), and that the batch number updates when each new batch starts.
-2. **Create analysis:** Navigate to the element's **RT analysis** tab, click **+** to create a new analysis, and enter an analysis name (such as "Batch Process Summary").
-3. **Configure trigger:** In the **Trigger** step, select **State Window** as the trigger type and set the **State** attribute to the batch number field.
-4. **Define summary metrics:** In the **Calculation** step, configure batch statistics to aggregate (such as average temperature, peak pressure, total duration, yield, etc.) and write calculation results to corresponding output attributes.
-5. **Enable event generation:** In the **Event** step, enable event generation, select the **event template** corresponding to the batch, and configure naming rules and custom attributes (such as batch ID, product type, etc.).
-6. **Save and run:** Click **Save** and the analysis begins continuous operation.
+**Semiconductor and electronics**
 
-Once configured, whenever the batch number changes, the system automatically completes data aggregation for the previous batch and generates an event record. This automated approach ensures real-time accuracy of batch events without manual intervention.
+- Compare chamber parameters for etch, deposition, and diffusion batches to identify the variables that affect yield
+- Monitor equipment drift through parameter consistency across batches to support preventive maintenance
+
+**Injection molding and forming**
+
+- Summarize injection temperature, hold pressure, and cooling rate per shot or per batch to establish a process window baseline
+- Compare defective batches with conforming batches to locate the stage where parameters deviate
+
+## 9.6.5 Event Sources
+
+IDMP has two kinds of events: **ordinary events** attached to an element, and **batch events** mapped onto recipe levels. Their sources are broadly the same; the difference is whether a recipe and batch attributes are involved.
+
+### Generated Automatically
+
+Events can be created automatically by **real-time analysis**. Create an analysis on the element's analysis tab, choose a trigger type (sliding window, anomaly detection, timed window, state window, event window, session window, and others; see [7.3 Trigger Types](../07-real-time-analysis/03-trigger-types.md)), then enable event generation in the event step and select an event template. When the trigger condition fires, the system generates an event from the template and writes it to the event list. Events produced this way are attached to the element; to produce batch events, batch information must also be obtainable from the time-series data, as described next.
+
+For the generated events to be **batch events**, batch information must be available in the time-series data — every row must carry the current batch number. The usual approach is to add a **batch number** attribute to the equipment, written by an upstream system during production; a change of batch number means the previous batch ended and a new one began. Choose the **state window** trigger and set **State** to the batch number attribute (integer, boolean, or string). Each change of value closes a window, and the system aggregates the data in that window and generates one batch event.
+
+Configuration steps (full details in [7.3.5 State Window](../07-real-time-analysis/03-trigger-types.md#735-state-window)): create an analysis on the element's analysis tab, choose the **state window** trigger, and set the state attribute to the batch number; configure the metrics to aggregate in the calculation step; enable event generation in the event step and select an event template.
+
+If the equipment stops reporting data when a batch ends, the batch boundary can also be defined by that data gap; in that case choose the **session window** trigger, see [7.3.7 Session Window](../07-real-time-analysis/03-trigger-types.md#737-session-window).
+
+When an **event window** trigger has more than one sub-expression configured, it produces parent and child events, see [6.2](../06-events/02-child-events.md).
+
+### CSV Import
+
+CSV import supports both kinds of events, distinguished by two options in the import dialog:
+
+- **Select a process recipe:** the file is imported by recipe, events are mapped onto recipe levels by attribute value, and become batch events.
+- **Select an event template:** the file is imported with a single template, events are attached to the element, and become ordinary events.
+
+The two options are mutually exclusive; selecting one clears and disables the other. If neither is selected and the template column in the CSV is empty, that row uses the built-in `Imported-Event-Template`.
+
+For the full import reference (template columns, time formats, validation rules), see [6.3.3 Importing Events](../06-events/03-browsing-events.md#633-importing-events); for the recipe-based flow, see [6.9.4](../06-events/09-batch-analysis.md#694-importing-events-based-on-a-process-recipe).
 
 :::note
-The batch number attribute type should be integer so that the IDMP State Window trigger can recognize batch transitions. Each new batch can increment the batch number, or use other integer encoding methods to distinguish different batches.
-
-For scenarios where batch boundaries are naturally defined by data silence gaps (such as equipment stopping data reporting after completing a batch), you can also use the **Session Window** trigger to automatically complete batch aggregation after data stream interruption.
+The import interface interprets time strings without a time zone according to the server's time zone. When importing across time zones, write ISO-8601 timestamps with an offset; otherwise times shift when the deployment environment changes.
 :::
 
-### Ad Hoc Events
+### Temporary Events
 
-Beyond system-generated or manually entered events, IDMP also allows users to create **ad hoc events** directly — no template or trigger rule required. Users can combine time ranges and attribute conditions on demand to define the events they want to analyze. On the element’s event list page, click **+** and configure the desired rule set in the **Generate Test Event Data** dialog.
+Temporary events are ordinary events. No template or trigger rule is needed: on the element's event list page, click **+**, combine a time range with attribute conditions in the **Generate Test Event Data** dialog, and create an event on the spot.
 
-![Ad hoc event generation](./images/event-batch-03.png)
+![Creating a temporary event](./images/event-batch-03.png)
 
-Ad hoc events participate in analysis just like formal events and can be overlaid with existing system events in the same chart for comparison. This is particularly useful for:
+Temporary events take part in analysis like regular events and can be overlaid with existing events on the same chart. They suit three situations:
 
-- **Exploratory analysis:** Quickly define time periods of interest before establishing a complete batch management system
-- **Supplementary comparison:** Precisely target an anomalous period and compare it side-by-side with normal or golden batches
-- **Hypothesis validation:** Define post-adjustment time periods as ad hoc events and compare with pre-adjustment batches to validate improvements
+- **Exploratory analysis:** before a batch system exists, circle the time ranges you care about and compare them
+- **Supplementary comparison:** when a run looks anomalous, pin down that period and place it next to nearby normal batches
+- **Hypothesis testing:** after changing process parameters, compare the period after the change with batches before it
 
-## 9.6.4 Adding Events to the Analysis Workbench
+### Written Through the API
 
-Once events have been generated, they need to be added to the Analysis Workbench before in-depth comparison and analysis can begin. IDMP provides two methods.
+External systems (MES, batch analysis systems, historians) can write events through the import API. The format matches CSV import, and imported events behave exactly like manually imported ones. The API supports both push and scheduled pull; see [6.3.3.5](../06-events/03-browsing-events.md#6335-importing-through-the-api).
 
-### Method 1: From the Event List
+## 9.6.6 Adding Events to the Analysis Workbench
 
-IDMP provides powerful event search and filtering capabilities to help users quickly locate events and add them directly to the Analysis Workbench. Batch events, as a special event type, can leverage the full suite of search capabilities.
+Events must be added to a workbench before they can be compared. The event list offers two add actions, one for the Analysis Workbench and one for the Batch Analysis Workbench; this section covers the event path, and the batch path (**Add to Batch Analysis Workbench**) is covered in 9.6.9.
 
-**Search Entry**
+### Adding from the Event List
 
-Click **Events** in the top navigation bar, or switch to the **Events** tab on an element details page to enter the event list view. Click the search icon (magnifying glass) to open the search dialog.
+Click **Events** in the top navigation, or switch to the **Events** tab on an element detail page. For the search, filter, and grouping entry points in the event list, see [6.3.1](../06-events/03-browsing-events.md#631-the-global-events-view); only the analysis-related parts are repeated here.
 
-**Basic Search**
-
-Enter keywords in the search box (such as batch ID, product type, operator name, etc.), then press Enter or click **Search**. The system searches within event names, descriptions, and custom attributes, and returns a list of matching batch events.
-
-**Advanced Filtering**
-
-Click **Advanced** to expand additional filter criteria. You can precisely filter batch events by the following dimensions:
-
-- **Time range:** Filter by batch start or end time to quickly locate batches within specific time periods
-- **Event template:** Filter by batch event template to distinguish batches from different product lines or process types
-- **Element path:** Limit search scope to batches under specific equipment or production lines
-- **Custom attributes:** Filter by batch custom attributes (such as quality grade, shift, product specification, etc.)
-- **Severity:** If batch events have severity configured, filter for anomalous or critical batches
+Click the search icon in the toolbar to open the search dialog. You can filter events by name, description, template, severity, acknowledgment status, cause code, creation and update time ranges, maximum number of results, sort order, and element root path.
 
 ![Event search](./images/event-batch-01.png)
 
-**Save Filters**
+Once you find the target events, there are three ways to add them to the Analysis Workbench:
 
-For frequently used filter criteria (such as "defective batches in last 30 days," "all batches for product line A," etc.), click **Save As** to save filter conditions as a named filter. Saved filters appear in the sidebar's **Element Filters** list for quick re-execution with a click.
+- Open the **more actions** menu (⋮) at the end of an event row and choose **Add to Analysis Workbench**
+- Select several events and add them in one batch operation
+- Open an event's detail page and jump to the workbench from there
 
-**Adding to the Analysis Workbench**
+### Saved Filters and Event Groups
 
-After locating target events in the event list, you can add them to the Analysis Workbench in the following ways:
+To reuse a common set of conditions, click **Save As** in the search result toolbar to store them as a named filter. Saved filters appear under **Event Filters** in the left sidebar; click one to run the same query again.
 
-- Click the **more actions** menu (⋮) at the end of an event row and select **Add to Analysis Workbench**
-- Select multiple events and use the batch action to add them all to the Analysis Workbench at once
-- Click an event to open its details page, then jump directly into the Analysis Workbench from there
+To keep a set of events together over time, use **event groups**: choose **Add to Group** in the event row's ⋮ menu. An event can belong to several groups; a group supports batch acknowledgment, adding to a trend chart, and batch deletion. Deleting a group does not delete the events themselves.
 
-Through flexible search and filtering, users can quickly locate key events of interest from massive historical data and add them to the Analysis Workbench for comparative analysis, quality traceability, and process optimization.
+The difference: a filter stores query conditions and runs again each time you click it, while a group stores specific events and does not change with conditions. For details, see [6.3.4 Event Groups and Saved Filters](../06-events/03-browsing-events.md#634-event-groups-and-saved-filters).
 
-### Method 2: Ad-Hoc Window Analysis
+### The Two Add Actions
 
-The Analysis Workbench integrates window analysis capabilities, enabling users to launch an ad-hoc window search directly from the chart to discover time segments of interest in historical data. Click the **Window Analysis** icon in the toolbar, select a window type and configure parameters, and the system scans data within the current time range, displaying matching segments as highlighted windows on the chart. For details on window analysis principles, window types, and usage, see [Window Analysis](./05-window-analysis.md).
+The event row menu has two add actions with different effects:
 
-Once events have been added to the Analysis Workbench, the following display and comparison features help users quickly grasp the overall picture:
+| Menu item | When it appears | What opens | Best for |
+| --- | --- | --- | --- |
+| **Add to Analysis Workbench** | Any event row | Analysis Workbench, events overlaid on a time axis | Detail comparison of one or a few events |
+| **Add to Batch Analysis Workbench** | Only on **batch rows** in recipe grouping mode | Batch Analysis Workbench, stage columns and batch lines | Stage comparison across batches of the same recipe |
 
-### Trend Overlay Comparison
+If **Add to Batch Analysis Workbench** is missing, the list is not in recipe grouping mode: select a recipe from the **Process Recipe** drop-down in the toolbar first.
 
-In the Analysis Workbench, overlay event time ranges onto process parameter curves to visually present how each parameter evolved during the event. After selecting multiple events, overlay their curves in the same chart for comparison, quickly identifying process differences, parameter drift, and anomalous fluctuations between events.
+### Ad-hoc Window Analysis
 
-![Multi-event curve overlay comparison](./images/event-batch-04.png)
+The Analysis Workbench includes window analysis. Click the **Window Analysis** icon in the operation bar, choose a window type, and configure the parameters; the system scans the current time range and highlights matching periods on the chart. For principles and usage, see [9.5 Window Analysis](./05-window-analysis.md).
 
-The figure above shows multi-event curve overlay comparison. By plotting complete process curves from different events on the same timeline, you can clearly see parameter performance during each event and identify events that deviate from the normal range.
+## 9.6.7 Analyzing Events in the Analysis Workbench
 
-### Event Line Display Mode
-
-When a large number of events are loaded into the Analysis Workbench, the default overlay style — which renders events as shaded regions behind the trend curves — can make the chart difficult to read. In this situation, click **Enable Event Line Mode** in the toolbar. Events then appear as colored lines above the attribute trend chart; hovering over a line reveals the key details of the corresponding event. This display mode keeps the chart legible at high event density and makes it easier to spot distribution patterns across events.
-
-![Event line display mode](./images/event-batch-line.png)
-
-## 9.6.5 Event Analysis and Exploration
-
-Once events have been added to the Analysis Workbench, IDMP provides multiple comparison and visualization methods to help users understand differences and patterns across events from various perspectives.
+After events are added to the workbench, the following capabilities can be combined to look at differences from several angles.
 
 ### Event and Attribute List
 
-Click the **Event and Attribute List** icon in the Analysis Workbench toolbar to open a summary window that presents the event list, the attribute list, and key statistics for the current analysis scope — such as event count, duration statistics, and attribute means or extrema. This gives users a quick operational overview before moving into detailed analysis.
+Click the **event and attribute list** icon in the operation bar to open a summary dialog with the event list, attribute list, and key statistics for the current analysis scope (event count, duration statistics, attribute mean and extremes). Use it to confirm data coverage and scale before starting the analysis.
 
 ![Event and attribute list](./images/event-batch-02.png)
 
-### Start Time Alignment
+### Trend Overlay Comparison
 
-Start time alignment aligns the start points of multiple events to the same moment (such as t=0), enabling direct comparison of process parameters at the same relative time points across different events. This eliminates the effect of actual event occurrence time differences, focusing on the internal process itself. Time alignment is particularly suited for analyzing parameter performance during relative time periods such as "first 2 hours from start" or "mid-reaction phase."
+Overlay event time ranges on process parameter curves to see how each parameter changes during that period. With several events selected, their curves are drawn on the same chart, so differences and offsets appear in one coordinate system.
 
-![Time alignment analysis](./images/event-batch-05.png)
+![Overlaying multiple batch curves](./images/event-batch-04.png)
 
-As shown, all event start points are aligned to t=0, with the horizontal axis representing relative time since event start. This enables clear comparison of parameter performance at the same relative time points across events, identifying process execution consistency.
+### Event Line Mode
 
-### Event Duration Time Normalization
+When many events overlap, the default background shading makes charts hard to read. Click **Enable Event Line Mode** in the operation bar; events are drawn as colored lines above the trend chart, and hovering shows key details. This keeps charts legible at high event density.
 
-Event duration time normalization maps events of different durations to a unified time scale (such as 0% to 100%), enabling comparison of events with varying lengths in the same coordinate system. After normalization, the horizontal axis no longer represents absolute or relative time, but rather event completion percentage. This method is particularly suitable for comparing events with significantly different cycle times (such as 6-hour vs. 8-hour batches), focusing on relative performance at each process stage rather than absolute duration.
+![Event line mode](./images/event-batch-line.png)
 
-![Time normalization analysis](./images/event-batch-06.png)
+### Start-Time Alignment
 
-In this view, all event timelines are compressed or stretched to a unified 0%–100% scale, with the horizontal axis representing event completion progress. Through normalization, you can compare process parameters at relative progress points such as "first 25%," "mid 50%," or "final stage" across events of different durations, revealing differences in process execution rhythm.
+Align the start of several events to the same instant (t = 0) to remove differences in when they actually happened and compare the process itself. This suits relative periods such as "the first two hours after start" or "mid-reaction".
+
+![Start-time alignment](./images/event-batch-05.png)
+
+### Duration Normalization
+
+Stretch or compress events of different lengths onto a common 0%–100% progress axis. This suits cases with large duration differences (a 6-hour batch versus an 8-hour batch), where the relative behavior of each stage matters more than absolute time.
+
+![Duration normalization](./images/event-batch-06.png)
 
 ### Envelope Analysis
 
-The envelope function automatically calculates and plots parameter boundary curves (such as maximum, minimum, mean ± standard deviation) based on historical event data. The envelope defines the normal parameter fluctuation range for events, forming a "safe corridor." Comparing a new event's curve against the envelope quickly reveals whether the event operated within normal bounds or deviated from historical patterns during specific time periods.
+Compute upper and lower bounds (max/min, mean ± standard deviation, and so on) from the historical data of several events to form a channel. Overlay a new event's curve on it and the periods outside the channel are marked.
 
 ![Envelope analysis](./images/event-batch-07.png)
 
-The orange area represents the normal parameter fluctuation range derived from historical reference batches (such as mean ± 2 standard deviations), while the colored curves show the actual parameter trends of the events being evaluated. When curves exceed the envelope boundaries, it indicates anomalous parameters during that period, requiring further investigation. The envelope provides a quantitative reference baseline for batch quality assessment.
-
-Through the combined use of these analysis methods, users can deeply understand event differences from multiple perspectives, identify key process factors affecting quality, and provide data support for process optimization and quality control.
+The orange band is the range built from the reference batches, and the colored curve is the actual trend of the event being evaluated. The envelope provides a quantitative baseline for quality judgment.
 
 :::note
-Event template creation and management — including custom attribute definitions, naming rules, and severity configuration — is performed in **Foundation Library → Event Templates**. For the full analysis configuration reference, see the [Real-Time Intelligent Analysis and Response](../07-real-time-analysis/02-creating-analysis.md) chapter. For the complete event reference, see the [Events](../../events/) chapter.
+Start-time alignment and duration normalization answer "how do we compare them together", while the envelope answers "what do we compare against". They can be combined: normalize first, then overlay the envelope.
 :::
 
-## 9.6.6 Example
+## 9.6.8 How Child Events Take Part in Analysis
+
+Parent and child events share one time axis: the parent spans the whole run, and child events fill it end to end. This structure determines how they are used in analysis.
+
+**Parent for the whole, children for the levels.** A parent event has a single curve and works as the representative of "this run" when compared with historical batches. Child events are split by severity and suit questions such as "how long did the high-severity state last, and when did it escalate".
+
+**Adding both duplicates the curves.** When a parent and its children are added to the workbench together, the same period is drawn several times — once for the parent and once for each child. To compare severity, add only child events of the same level; to compare the run as a whole, add only the parent.
+
+**Counts accumulate per row.** Parent and child events are separate rows in the event list and all take part in search, filtering, and export, so a run with 3 child events counts as 4 rows. Batch acknowledgment also works row by row, with no cascade between parent and children; see [6.2.4](../06-events/02-child-events.md#624-notifications-and-acknowledgment).
+
+**Acknowledgment status is recorded separately.** Child events are acknowledged one by one and the parent is acknowledged on its own. Unacknowledged events can still be added to the workbench for comparison; when citing "acknowledged" as a conclusion, state whether it refers to the parent or to a specific child event.
+
+## 9.6.9 Analyzing Batches in the Batch Analysis Workbench
+
+A time-axis overlay shows that curve shapes differ, but not which stage the difference falls in — because stages have different lengths in each batch, the same instant often maps to different operations.
+
+The Batch Analysis Workbench organizes the data differently: **stages as columns, batches as lines**. Columns come from the process recipe levels; each column is a stage, holds the parameter charts for that stage, and overlays the curves of each batch.
+
+![Batch Analysis Workbench](./images/event-batch-08.png)
+
+### Layout
+
+The workbench window has two main parts:
+
+- **Stage columns:** columns arranged left to right by recipe level. Each column header labels the level and value it represents (in the figure, `Process_Section` and `Equipment_Unit`). Column width defaults to the duration of that stage and can be adjusted by dragging the column border. Each column holds the parameter charts for the stage, with one curve color per batch in the legend.
+- **Data List:** a drawer at the bottom of the window, collapsed by default; click the bottom bar to expand it.
+
+### Top-Right Buttons
+
+The top-right corner of the workbench has four buttons, from left to right:
+
+| Button | Icon | Behavior |
+| --- | --- | --- |
+| AI Function | Light bulb | Starts an agent analysis task. Click to choose an AI Function from the drop-down list. The button is disabled while data is still loading or conditions are not met, and a tooltip explains why |
+| Normalization | Normalization | Turns normalization on or off. When on, each batch's curve is scaled by its own duration to a common horizontal scale, which makes batches of different lengths comparable; the button is highlighted while active |
+| Save as template | Template | Saves the current column structure, attribute charts, and batch visibility as a template. Batches added later under the same recipe apply this configuration automatically |
+| Save as panel | Save As | Saves the current workbench as a panel that can be restored later. The panel stores the stage expansion, attribute charts, and batch visibility |
+
+### Data List
+
+The Data List has five tabs:
+
+| Tab | Contents |
+| --- | --- |
+| **Batches** | Color swatch, batch number, time window, duration, and event count; each row can be removed with **Remove Batch**, which deletes that batch's curves from all comparison charts |
+| **Events** | All events involved in the workbench: name, batch, stage, event template, start and end time; click a row to open the event details |
+| **Attributes** | Attributes used in the workbench: attribute name, element path, current value, last update time, and data reference settings; check or uncheck to show or hide, and delete as needed |
+| **Process Recipe** | The level list of the current recipe: level number, bound attribute, and bound event template |
+| **Display Configuration** | Display parameters for the curves, such as the extension ratio before and after batch start and end; changes take effect immediately and are stored locally |
+
+### Stage Column Operations
+
+- **Expand and merge:** the **+** at the right of a column header expands the column to the next recipe level (for example, from process stage to equipment) and can be repeated further down; **−** merges the expanded columns back to the parent level.
+- **Column width:** defaults to the duration of the stage; drag the column border to adjust.
+- **Add More Attribute:** every column has an **Add More Attribute** button at the bottom. Click it to open the attribute picker and add any attribute to that stage's comparison charts.
+
+### Granularity Follows the Recipe
+
+The workbench can expand as many levels as the recipe defines. Columns default to the level below batch (process stage, for example); when you reach the last level defined by the recipe, **+** no longer appears. For recipe level configuration, see [6.9.3.2](../06-events/09-batch-analysis.md#6932-configuring-recipe-levels).
+
+### Alignment
+
+The Batch Analysis Workbench aligns at **stage start**, not at batch start. With stage-start alignment, each batch's curve within a stage begins at the same instant. Aligning at batch start would include waiting time between stages, so the same instant may correspond to different operations.
+
+### Limitations
+
+- One workbench analyzes batches of a single process recipe; switching recipes requires opening a new workbench
+- Adding the same batch again does not refresh its curves; remove it on the **Batches** tab and add it again
+- Batch comparison charts do not support expression attributes; only regular element attributes can be selected
+- Batches with the same name under different work orders cannot be added together
+
+For the full list of limitations, see [6.9.6](../06-events/09-batch-analysis.md#696-using-the-batch-analysis-workbench); for saving and restoring panels, see [6.9.7](../06-events/09-batch-analysis.md#697-saving-and-restoring-a-batch-analysis-panel).
+
+## 9.6.10 Examples
+
+### Example 1: Batch Comparison in an Injection Molding Shop (Event Path)
 
 **Background**
 
-An automotive parts plant's injection molding workshop operates 8 injection molding machines producing precision plastic housings, with each batch producing approximately 1,000 parts over a 6–8 hour cycle. Injection temperature, hold pressure, and cooling time are the critical parameters affecting housing dimensional accuracy and surface quality. Recently, defect rates for certain batches have been noticeably elevated, and the process team wants to use the Analysis Workbench's event comparison capabilities to pinpoint the root cause.
+An automotive parts plant runs eight injection molding machines, each producing about 1,000 parts per batch with a 6–8 hour cycle. Injection temperature, hold pressure, and cooling are the key parameters for dimensional accuracy and surface quality.
 
-**Steps**
+**Procedure**
 
-1. **Configure automatic batch generation:** The injection molding machine equipment attributes already have a `Batch Number` integer attribute configured, which the MES system automatically writes a new batch number into at the start of each production batch. In the injection molding machine element's **RT analysis** tab, create an "Injection Molding Batch Summary" analysis with trigger type set to **State Window** and state attribute set to `Batch Number`. In the calculation step, configure four summary metrics: average injection temperature, average hold pressure, average cooling time, and total batch duration. In the event step, enable event generation using the "Injection Molding Batch" event template. After saving, the system automatically generates event records for all batches from the past 3 months.
-2. **Event comparison to pinpoint root cause:** In the event view, filter the 40 most recent batch events, divide them into two groups by defect rate, and use the trend overlay comparison and time alignment features to overlay both groups' injection temperature curves in the same chart. Analysis confirms that high-defect batches show injection temperature consistently falling below 220°C during the second half of production (approximately hours 5–8), while low-defect batches maintain stable temperature at 225–235°C throughout.
-3. **Envelope validation:** Select historical conforming batches to build an envelope, then compare recent high-defect batches against it. The temperature curve clearly deviates from the normal corridor after the 5th hour, further confirming the timing pattern of temperature decay.
+1. **Generate batches automatically:** the machine element already has an integer `batch number` attribute that MES writes at the start of each batch. On the element's real-time analysis tab, create "Injection Batch Summary", choose the **state window** trigger, and set the state attribute to `batch number`; configure average injection temperature, average hold pressure, average cooling time, and total batch duration in the calculation step; enable event generation in the event step and select the "Injection Batch" template. After saving, the system generates records for all batches of the past three months.
+2. **Compare groups:** in the event view, filter the last 40 batch events, group them by quality outcome, and use trend overlay plus start-time alignment to draw the injection temperature curves of both groups together.
+3. **Verify with an envelope:** build an envelope from historical conforming batches, overlay the batch under evaluation, and inspect the periods outside the envelope.
 
-**Outcome**
+### Example 2: Stage Comparison on a Bearing Steel Line (Batch Path)
 
-Investigation revealed that the root cause was aging barrel heating elements that could no longer maintain the target temperature when night shift output declined. Event comparison confirmed the direct correlation between low temperature and high defect rates, and envelope analysis precisely located the onset of temperature decay. After replacing the heating elements and adjusting process parameters, defect rates across the subsequent 15 batches dropped from an average of 4.2% to 1.1%, and injection temperature curves became consistent.
+**Background**
+
+A steel plant imports events for 10 batches of a bearing steel line by recipe; the recipe has three levels: batch, process stage, and equipment. Batch durations range from 5 hours to 7 hours 45 minutes.
+
+**Procedure**
+
+1. **Group by recipe:** in the event list toolbar, select the bearing steel recipe from the **Process Recipe** drop-down; the list switches to recipe grouping mode and expands by order down to batch rows.
+2. **Add batches:** choose **Add to Batch Analysis Workbench** on the batch rows; both batches appear in the same workbench.
+3. **Inspect stages:** columns default to the three process stages — steelmaking, continuous casting, and rolling — and each column shows that stage's parameter comparison charts.
+4. **Expand to equipment:** click **+** on the rolling column header to expand to the equipment level; heating furnace and roughing columns appear, showing the curve differences for each piece of equipment.
+5. **Inspect events and limitations:** expand the **Data List** at the bottom and click a row on the **Events** tab to open the event details and check operation records and cause codes.
+
+(Sample data is used only to illustrate the procedure; actual values depend on the site.)
+
+:::note
+Event templates are created and managed under **Library → Event Templates**. For full real-time analysis configuration, see [7.2 Creating an Analysis](../07-real-time-analysis/02-creating-analysis.md). For browsing, importing, and grouping events, see [6. Events](../06-events/index.md). For complete Batch Analysis Workbench operations, see [6.9](../06-events/09-batch-analysis.md).
+:::

@@ -108,3 +108,5 @@ Timeline walkthrough:
 - **T₃**: the window stop condition is met. The last moderate child event and the parent event both close simultaneously (end time = T₃); the last moderate child sends one **close notification** — the only independent close notification in the entire window (the child event closures at T₁ and T₂ coincide with the next child event's start and are overridden by the start notification). The parent event sends no notification throughout.
 
 Although the episode produces only 3 child events (plus 1 parent event), it emits a total of **4 notifications**: one start notification each at T₀, T₁, and T₂, plus one close notification at T₃ from the last moderate child event. The parent event silently plays the "overview" role in the event list throughout.
+
+For how child events take part in the Analysis Workbench — adding parent and children together, how rows are counted, and how to read acknowledgment status — see [9.6.8 How Child Events Take Part in Analysis](../09-advanced-analytics/06-batch-event-analysis.md#968-how-child-events-take-part-in-analysis).
