@@ -9,7 +9,7 @@ Most AI features in IDMP — panel generation, analysis suggestions, the AI Assi
 
 ## 8.1.1 About AI Connections
 
-IDMP does not ship with an AI connection and provides no trial key. To use LLM-dependent features — panel generation, analysis suggestions, the AI Assistant, root cause analysis — you must configure an AI connection of your own.
+IDMP does not ship with an AI connection and provides no trial key. To use LLM-dependent features — panel generation, analysis suggestions, the AI Assistant, root cause analysis — an administrator must first configure an AI connection. The connection is shared by the whole deployment, and all AI features use it to reach the model service.
 
 Because IDMP uses an OpenAI-compatible interface, a wide range of services can be connected:
 

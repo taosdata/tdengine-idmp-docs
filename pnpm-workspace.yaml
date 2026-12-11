@@ -68,12 +68,19 @@ trustPolicyExclude:
 # (CVE-2026-144302 / CVE-2026-144303) is patched in 0.8.3, so both selector
 # targets move. Both versions predate the 7-day gate, so the expired
 # minimumReleaseAgeExclude entries for 7.1.0 / 0.8.2 are dropped.
+# 2026-12-11 security batch (vg-local-20261210-03-3): css-what 6.2.2
+# (GHSA-2xp8-p559-r942 / GHSA-4x64-245j-54h4 / GHSA-9j36-46c5-8qff) is patched
+# in 8.1.0. It is only reached as a dependency of css-select@4.3.0 /
+# css-select@5.2.2 / cheerio-select@2.1.0 / svgo@3.3.5, all of which declare
+# ^6.x, so a bare override replaces the single 6.2.2 resolution. 8.1.0
+# (published 2026-12-02) already satisfies the 7-day minimumReleaseAge gate.
 overrides:
   tinypool: "2.1.2"
   body-parser: "1.20.9"
   browserslist: "4.28.7"
   compression: "1.8.2"
   "cross-spawn@^7.0.3": "7.1.1"
+  css-what: "8.1.0"
   dompurify: "3.5.0"
   fast-uri: "3.1.9"
   follow-redirects: "1.16.2"

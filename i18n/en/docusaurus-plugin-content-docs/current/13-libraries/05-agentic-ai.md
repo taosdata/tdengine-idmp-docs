@@ -5,7 +5,7 @@ sidebar_label: Agentic AI
 
 # 13.5 Agentic AI
 
-**Agentic AI** is the central entry point for managing reusable AI Agent capabilities in IDMP, covering two categories of resources: **Skills** and **MCP Templates**. Administrators define and maintain organization-level AI capabilities here, while users configure their own MCP connections based on these templates in [Profile Settings](../14-administration/08-profile-settings.md).
+**Agentic AI** is the central entry point for managing reusable AI Agent capabilities in IDMP, covering resources such as **Skills**, **MCP Templates**, and **Pages**. Administrators define and maintain organization-level AI capabilities here, while users configure their own MCP connections based on these templates in [Profile Settings](../14-administration/08-profile-settings.md).
 
 Agentic AI is managed under **Libraries → Agentic AI** and includes the following sub-pages:
 
@@ -13,6 +13,7 @@ Agentic AI is managed under **Libraries → Agentic AI** and includes the follow
 | -------------- | --------------------------------------------------------------------------- |
 | **Skills**     | Manage and configure skill files available to AI Agents                     |
 | **MCP Templates** | Manage MCP server templates; users configure their own MCP connections based on templates in Profile Settings |
+| **Pages** | Manage AI-generated report pages with preview, download, and sharing (see [Section 13.7](./07-pages.md)) |
 
 ## 13.5.1 Skills
 

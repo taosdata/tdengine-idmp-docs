@@ -7,6 +7,10 @@ sidebar_label: Knowledge Graph
 
 **Knowledge Graph** is a technology that organizes document content and knowledge into a network structure: the system extracts entities and the relationships between them from documents, forming a knowledge network that can be queried and expanded along those relationships. It answers questions such as "what knowledge do the documents contain, how is that knowledge connected, what can be derived from what, and what are the logical relationships between knowledge points." All entities and relationships in the knowledge graph come from document content and are extracted automatically by the system — no manual modeling is required.
 
+:::note
+Knowledge Graph is currently a Beta feature and appears in the menu as **Knowledge Graph (Beta)**. Its features and interface may change between releases.
+:::
+
 ## 13.6.1 Positioning
 
 IDMP has three concepts related to "graphs": the Industrial Ontology, graph / network analysis, and the knowledge graph. All three describe objects with points and edges, and their names and shapes are similar, so they are easy to confuse — yet they answer different business questions, define nodes and edges differently, and draw on different sources of information. The knowledge graph, the Industrial Ontology, and graph / network analysis are inherently related and similar, but they are technical concepts at different layers. The table below compares the three.
@@ -110,7 +114,20 @@ When no entity is selected, the panel on the right shows graph statistics: **Nod
 When the system contains many documents with a large number of knowledge points, the knowledge graph becomes very dense. Narrow the scope to a single document or entity with **Document Search** or **Entity Search** first, and then adjust **Depth**. This is easier than browsing the entire graph to locate the knowledge you need.
 :::
 
-## 13.6.5 Application Scenarios
+## 13.6.5 Paths Between Two Entities
+
+In addition to browsing subgraphs and viewing the direct relationships of a single entity, the knowledge graph can find the association paths between two entities. Paths are enumerated in both directions along relationship edges, up to 8 hops and at most 32 paths, sorted by hop count; when the result is truncated, the top of the path list shows "Only the first 32 paths are shown".
+
+There are two ways to start a query:
+
+- Hover over a node in the graph and click **Find paths** in the tooltip.
+- Select a node, then click the search button next to the entity name in the entity information panel on the right.
+
+The dialog shows the start entity (the currently selected entity) as read-only. Type a keyword in the search box and select the target entity. When the query returns, the right panel shows a **Paths to \{name\}** tab that lists each complete chain, including nodes, relationship names, direction, and hop count. If no path exists, it shows "No paths found between the two entities" and the canvas stays unchanged.
+
+In path mode, the canvas keeps only the nodes and edges involved in the matching paths and lays them out again. Click a path in the list to highlight it and dim the others; click the same path again or click empty canvas space to clear the highlight. Switching back to the **Relations** tab restores the full graph and keeps the path result. Selecting another entity outside path mode, closing the panel, or starting a new search clears the path result.
+
+## 13.6.6 Application Scenarios
 
 **The knowledge graph turns documents from "text for people to read" into "knowledge assets that the system can reason over".**
 

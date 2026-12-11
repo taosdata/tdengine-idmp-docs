@@ -20,8 +20,8 @@ import DocCardList from '@theme/DocCardList';
 | **计量单位**   | 管理计量单位及自动转换                                                                |
 | **复合指标**   | 定义由其他属性计算得出的虚拟指标（参见[第 7 章](../07-real-time-analysis/index.md)）  |
 | **动作模板**   | 定义可复用的自动化动作，供实时分析和元素动作调用                                      |
-| **Agentic AI** | 管理 AI Agent 可用的 Skills（技能）和 MCP 模板                                        |
+| **Agentic AI** | 管理 AI Agent 可用的 Skills（技能）、MCP 模板与页面                                        |
 
-本章介绍枚举集、分类、计量单位、动作模板、Agentic AI 与知识图谱。
+本章介绍枚举集、分类、计量单位、动作模板、Agentic AI、知识图谱与页面。
 
 <DocCardList />

@@ -23,14 +23,15 @@ The AI Assistant panel consists of a header, a conversation area, and an input a
 
 **Header.** Shows **AI Assistant**. When a conversation is active, its name is appended to the title and truncated when necessary. Two controls are available at the right of the header: **Scheduled tasks** (alarm clock icon) and **History** (list icon).
 
-**Conversation area.** Shows the greeting, previous messages, and streamed answers. The greeting is *"Hi, I'm Teddy. How can I help you?"*.
+**Conversation area.** Shows the greeting, previous messages, and streamed answers. The greeting is *"Hi, I'm Teddy. How can I help you?"*. For multi-step tasks, the conversation area shows the execution plan and updates the state of each step as the task progresses.
 
 **Input area.** It contains:
 
 - **Context tags** for the current element, manually added elements, and the current page; each tag can be closed individually (see [8.6.6 Context and Multi-Element Analysis](#866-context-and-multi-element-analysis)).
 - A text input. Panel, real-time analysis, event, attribute, dashboard, and related element pages show page-specific placeholder text.
-- The **Expert** button, **Skill** entry (type `/` to open the skill list), and **Deep Thinking** toggle at the bottom left of the input.
+- The **Expert** button, **Skill** entry (type `/` to open the skill list), **Deep Thinking** toggle, and **+** button (choose **Add image**; up to 4 images in PNG, JPEG, WebP, or GIF, each no larger than 4 MB) at the bottom left of the input.
 - A **microphone** button at the right of the input for voice input.
+- A **model selector**, shown when the connection registers more than one model, used to switch the model for this conversation; it is hidden when only one model is registered.
 - A **Start New Talk** button when a conversation exists, which starts a blank conversation.
 - The **Suggested Questions** area, shown for a new conversation above the input.
 

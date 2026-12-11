@@ -33,7 +33,7 @@ IDMP 目前支持六种消息通道：
 | **微信**     | 系统开关，无需 Bot 凭证 | 二维码扫码 + 手机确认                   | 个人微信绑定，用户扫码后自动完成         |
 | **钉钉**     | Client ID + Client Secret + Bot 名称 | 在钉钉中搜索 Bot 发送消息获取 6 位绑定码 | 企业用户常用，需在钉钉开放平台创建 Stream 模式机器人 |
 | **Slack**    | Bot Token + App Token   | 在 Slack 中向 Bot 发送消息获取 6 位绑定码 | 海外企业常用，需在 Slack API 控制台创建 App 并启用 Socket Mode |
-| **WhatsApp** | 系统开关 + 回复前缀 Emoji | 二维码扫码（与微信类似）               | 海外用户常用，基于 WhatsApp Web 多设备协议，无需 Business API |
+| **WhatsApp**（需部署包含适配器） | 系统开关 + 回复前缀 Emoji | 二维码扫码（与微信类似）               | 海外用户常用，基于 WhatsApp Web 多设备协议，无需 Business API |
 
 ## 8.12.2 配置消息通道（管理员）
 
@@ -169,7 +169,7 @@ IDMP 目前支持六种消息通道：
 
 **查看绑定用户：** 配置页下半部分展示已绑定的用户列表。
 
-### WhatsApp 通道配置
+### WhatsApp 通道配置（需部署包含适配器）
 
 WhatsApp 渠道基于 **whatsmeow** 库（WhatsApp Web 多设备协议）实现，通过 二维码扫码完成设备配对。与飞书 WebSocket、Telegram long-poll 属同类连接模型。
 

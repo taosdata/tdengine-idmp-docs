@@ -5,7 +5,7 @@ sidebar_label: Agentic AI
 
 # 13.5 Agentic AI
 
-**Agentic AI** 是 IDMP 中管理 AI Agent 可复用能力的中央入口，涵盖 **Skills（技能）** 和 **MCP 模板** 两大类资源。管理员在此处定义和维护组织级别的 AI 能力，用户则在[个人设置](../14-administration/08-profile-settings.md)中基于这些模板配置自己的 MCP 连接。
+**Agentic AI** 是 IDMP 中管理 AI Agent 可复用能力的中央入口，涵盖 **Skills（技能）**、**MCP 模板** 与 **页面** 等资源。管理员在此处定义和维护组织级别的 AI 能力，用户则在[个人设置](../14-administration/08-profile-settings.md)中基于这些模板配置自己的 MCP 连接。
 
 Agentic AI 在**基础库 → Agentic AI** 中管理，包含以下子页面：
 
@@ -13,6 +13,7 @@ Agentic AI 在**基础库 → Agentic AI** 中管理，包含以下子页面：
 | ------------ | ---------------------------------------------------------------- |
 | **技能**     | 管理和配置 AI Agent 可使用的技能文件                             |
 | **MCP 模板** | 管理 MCP 服务器模板，用户在个人设置中基于模板配置自己的 MCP 连接 |
+| **页面**     | 管理 AI 生成的报告页面，支持预览、下载与分享（参见[第 13.7 节](./07-pages.md)） |
 
 ## 13.5.1 Skills（技能）
 

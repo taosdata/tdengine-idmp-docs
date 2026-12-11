@@ -41,10 +41,15 @@ When creating a function, three key settings are configured in the edit form. An
 
 ## 8.11.4 Built-In AI Functions
 
-IDMP ships with several system AI Functions that work out of the box, with no upload required. Built-in functions are page-callable by default and appear automatically in the relevant page dropdowns according to their applicable page.
+IDMP ships with 8 system AI Functions that work out of the box, with no upload required. Built-in functions are page-callable by default and appear automatically in the relevant page dropdowns according to their applicable page; functions unrelated to the current page are not shown.
 
 | Built-In Function | Purpose | Applicable Page |
 |---|---|---|
 | Panel Interpretation | Generates a natural-language summary and interpretation of a single panel's data | Panel view page |
-| Root Cause Analysis | Produces a structured root cause investigation report for an event | Event detail page |
+| Dashboard Interpretation | Summarizes the panels in a dashboard and produces one overall interpretation | Dashboard page |
+| Element Attribute Interpretation | Interprets an element's complete attribute list and data-source lineage | Attribute list page |
+| Real-time Analysis Insight | Reviews real-time analysis definitions and results, and gives evidence-backed findings and configuration suggestions | Real-time analysis page |
+| Deep Root Cause Analysis | Produces a structured root cause investigation report for an event | Event detail page, any page |
 | General Analysis | Analyzes all visible content on the current page (including child-element expansion) | Any page |
+| Batch Insights | Compares process performance and quality results using the real data of the selected batches | Batch analysis workbench |
+| Batch analysis | Evaluates batch runs, compares quality, and investigates root causes of abnormal batches | Batch analysis workbench |

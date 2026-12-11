@@ -21,7 +21,7 @@ Together, these two AI intelligence modes dramatically lower the barrier to oper
 
 IDMP's AI capabilities are built on two underlying engines:
 
-**Large Language Model (LLM).** An external LLM (configured via an OpenAI-compatible connection) handles natural language understanding, visualization and analysis generation, insight narration, and root cause reasoning. IDMP ships with no AI connection: you configure your own before using AI features, and any OpenAI-compatible service works, including OpenAI, DeepSeek, and others. See [Section 8.1](./01-connecting-to-llm.md).
+**Large Language Model (LLM).** An external LLM (configured via an OpenAI-compatible connection) handles natural language understanding, visualization and analysis generation, insight narration, and root cause reasoning. IDMP ships with no AI connection: an administrator must configure one before AI features can be used, and any OpenAI-compatible service works, including OpenAI, DeepSeek, and others. See [Section 8.1](./01-connecting-to-llm.md).
 
 **TDgpt.** TDengine's built-in time-series AI engine handles computationally intensive analytical tasks that operate directly on time-series data: anomaly detection through `forecast()`, `anomaly_window()`, and other functions, as well as forecasting and missing data imputation. TDgpt is a separate module that must be installed alongside IDMP — once installed, it works independently of the LLM connection and requires no external AI configuration.
 
