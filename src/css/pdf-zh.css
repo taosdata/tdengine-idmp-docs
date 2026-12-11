@@ -19,12 +19,12 @@
 }
 
 html {
-  font-family: "IBM Plex Sans", "PingFang SC", "Arial Unicode MS", sans-serif;
+  font-family: "IBM Plex Sans", "PingFang SC", "DejaVu Sans", "Noto Sans CJK SC", "Noto Color Emoji", "Arial Unicode MS", sans-serif;
   font-size: 10pt;
 }
 
 pre {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "IBM Plex Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", monospace;
   padding: 0.5em;
   font-size: 95%;
 }
