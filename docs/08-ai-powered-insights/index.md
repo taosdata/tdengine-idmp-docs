@@ -63,7 +63,10 @@ TDengine IAR 是一个功能完整的 AI Agent 运行时，包括 AI 智能体�
 - **[AI 定时任务](./13-scheduled-tasks.md)** — 使用自然语言创建并确认计划，在后台执行只读分析并保存结果历史
 - **[AI 资产建模](./14-ai-modeling.md)** — 从 DCS/SCADA 组态截图或资产层级草稿创建元素树，并绑定 TDengine 实时数据
 - **[工艺参数优化](./15-process-parameter-optimization.md)** — 基于历史数据评估影响 KPI 的工艺变量，给出有安全边界的设定值建议
-- **[千问办公集成](./14-qianwen-work.md)** — 在千问办公（QwenWork）中接入 TDengine MCP，查询设备数据、创建分析与面板、执行根因分析
+
+## 相关章节
+
+组态画面的 AI 能力位于[组态](../05-canvas/index.md)章节：自然语言生成组态见 [5.9 自动生成组态](../05-canvas/09-ai-generate.md)，复刻存量画面见 [5.10 复刻组态画面](../05-canvas/10-ai-replicate.md)，原地修改见 [5.12 AI 编辑组态](../05-canvas/12-ai-edit.md)。
 
 import DocCardList from '@theme/DocCardList';
 

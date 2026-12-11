@@ -5,7 +5,7 @@ sidebar_label: AI Agent IM Channels
 
 # 8.12 AI Agent IM Channels
 
-AI Agent supports interaction through instant messaging tools. After configuring message channels, you can converse with AI Agent on Feishu (Lark), Telegram, or WeChat without always needing to open the IDMP Web interface. The system administrator configures the channels, then each user binds their IM account to their IDMP user account to establish a secure conversation channel.
+AI Agent supports interaction through instant messaging tools. After configuring message channels, you can converse with AI Agent on Feishu (Lark), Telegram, WeChat, or DingTalk without always needing to open the IDMP Web interface. Slack and WhatsApp are available only in deployments that include the corresponding adapters; if no such row appears in the channel list, contact support to confirm the applicable version. The system administrator configures the channels, then each user binds their IM account to their IDMP user account to establish a secure conversation channel.
 
 :::info Tool execution confirmation
 

@@ -31,6 +31,7 @@ The toolbar is located above the analysis list and provides common operations su
 |---|---|
 | **+** | Create a new RT analysis manually — opens the analysis creation form |
 | **Paste** | Paste a previously copied RT analysis onto this element |
+| **Batch Pause / Batch Resume / Batch Delete** | Batch-apply the corresponding operation to the selected RT analyses (select rows first; see [7.1.6 Batch Operations](#716-batch-operations)) |
 | **Refresh** | Reload the RT analysis list |
 | **Auto-refresh interval** | Dropdown to set automatic refresh: Off, 1s, 5s, 10s, 15s, 30s, 1m, 5m |
 | **Export Current List as CSV** | Export the RT analysis list as a CSV file |
@@ -86,3 +87,18 @@ The dialog provides the following controls:
 :::note
 This feature requires the view permission of the RT analysis detail. RT analysis templates under an element template support it as well; the entry is in the RT analysis list of that element template in Libraries.
 :::
+
+## 7.1.6 Batch Operations
+
+RT analyses support batch operations by selection — all three operations (pause, resume, delete) are available: select one or more rows, then click **Batch Pause**, **Batch Resume**, or **Batch Delete** in the toolbar.
+
+Batch operations execute row by row in the background. After submission, the page notifies that the operation was submitted for background processing, and an in-progress icon appears in the toolbar. When everything finishes, a result notification pops up (counts of succeeded / skipped / failed items, listing the names of the failed RT analyses when there are failures), and the list refreshes automatically. A single failed item does not affect the others.
+
+| Constraint | Description |
+|---|---|
+| Selectable rows | Read-only rows (analyses propagated from element templates) and group header rows cannot be selected |
+| Operation conditions | Pause requires the current status to be other than **Paused**; resume requires the current status to be **Paused** or **Not Ready** with the stream not failed; delete has no status condition. Rows that do not meet the conditions are counted as skipped |
+| Failed stream | RT analyses whose stream has failed are not offered **Resume** — investigate the failure and recreate the analysis first |
+| Limit | Up to 500 at a time; items beyond the limit are automatically split into multiple tasks |
+
+The batch delete confirmation dialog offers **Delete output table** and **Delete output attributes** (both checked by default), which apply uniformly to the whole operation. RT analyses that depend on each other within the batch are deleted in dependency order (referencing analyses first). Output attributes kept because they are still referenced outside the batch are reported in the result notification with the retained count.

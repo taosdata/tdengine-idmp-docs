@@ -3,13 +3,13 @@ title: AI Scheduled Tasks
 sidebar_label: AI Scheduled Tasks
 ---
 
-# 8.13 AI Scheduled Tasks
+# 8.14 AI Scheduled Tasks
 
 AI scheduled tasks run read-only AI queries and analysis in the background at an agreed time. Each execution is saved in the AI Assistant history. Typical uses include daily equipment summaries, weekly energy analysis, and a check after a delay. The browser does not need to stay open.
 
 This differs from [Scheduled Reports](../04-visualization/06-scheduled-reports.md): scheduled reports export visualization content, while AI scheduled tasks perform queries and analysis described in natural language.
 
-## 8.13.1 Prerequisites and Authorization
+## 8.14.1 Prerequisites and Authorization
 
 Scheduled tasks are available by default in the AI service without a feature switch. An administrator must configure an available [LLM connection](./01-connecting-to-llm.md) and grant the current user access to AI Chat. Users can manage only their own tasks; no additional scheduled-task management permission is required. If the entry is missing or tasks cannot be loaded, check AI Chat permissions and service status with an administrator.
 
@@ -35,7 +35,7 @@ The browser submits only the selected key ID. The server verifies ownership and 
 
 When auditing is enabled and the resource requires a reason, saving authorization, pausing, resuming, stopping a task, and deleting an execution record use the standard reason dialog. Confirm a reason to send the request; canceling leaves the operation unapplied. Administrators can filter **System Log** by the **AI Scheduled Task** resource type to find these operations. Authorization keys and generated reports are excluded from operation snapshots.
 
-## 8.13.2 Create and Confirm in Natural Language
+## 8.14.2 Create and Confirm in Natural Language
 
 In an ordinary AI Assistant conversation, describe what to execute, when to execute it, the time zone, and the delivery channel. Include specific equipment, attributes, query periods, and output requirements. Put essential context in the task instruction; do not rely on the complete source conversation being loaded at execution time.
 
@@ -58,7 +58,7 @@ Show the configuration for my confirmation; do not execute the analysis now.
 
 If the configuration is incorrect, cancel the operation, describe the changes in chat, and review a new confirmation. When no time zone is specified, Web requests use the browser-provided IANA time zone, which still requires confirmation on the card. If the browser time zone is unavailable, provide one first. Creating or editing a scheduled task always requires confirmation, even when the personal confirmation preference is off. Use Web chat for creation in this version; this confirmation flow cannot be completed in IM.
 
-### 8.13.2.1 Supported Schedules
+### 8.14.2.1 Supported Schedules
 
 The following schedules are available for creation and editing. Verify the final configuration on the confirmation card and task detail page.
 
@@ -71,7 +71,7 @@ The following schedules are available for creation and editing. Verify the final
 
 Recurring intervals of a few minutes, monthly schedules, and holiday calendars are not supported. Background tasks support read-only queries and analysis, not scheduled writes such as creating panels or changing configuration.
 
-### 8.13.2.2 Result Delivery
+### 8.14.2.2 Result Delivery
 
 Every execution uses Web history as its result entry. A request can also name an enabled IM channel bound to the current account, for example, “also notify me through Feishu”. See [IM Channels](./12-im-channels.md) for binding instructions. Review the channel before confirming.
 
@@ -102,7 +102,7 @@ Web notifications require an active browser connection and are not operating-sys
 
 Administrators can set `SCHEDULED_TASK_TIMEOUT_SECONDS` on the Agent configuration page (seconds, default 180, range 1–86400). Changes apply to the next execution. An execution that times out is recorded as failed, saved to Web history, and sent through the selected IM channel. User cancellations do not send a result notification.
 
-## 8.13.3 View Executions and Results
+## 8.14.3 View Executions and Results
 
 The task list shows the title, status, next execution, time zone, and delivery channel, with 10 tasks per page by default. Use the footer controls to change pages or page size. Task and execution tables scroll within a fixed area; the top tabs and footer pagination remain visible and do not move as the record count changes. The more menu at the end of each row provides a delete action. Execution times in the list and details use the task time zone.
 
@@ -120,7 +120,7 @@ An execution record is saved before AI starts. Successful, failed, canceled, and
 
 To remove a finished execution record, choose **Delete** from its row's more menu and confirm. This hides the record from the execution list while **preserving result messages in the original conversation** and future task executions. Queued, running, or unfinished records cannot be deleted. After a finished record is deleted, any pending result synchronization and background cleanup still continue. Deleting the last record on the last page returns to a valid page. Deleted records do not generate new notifications; notifications already being sent can still arrive.
 
-### 8.13.3.1 Execution Record Retention
+### 8.14.3.1 Execution Record Retention
 
 Execution records provide a recent view available only to the owner, rather than permanent history or an unread notification center. This retention policy only cleans up execution records; it does not automatically expire, pause, or delete tasks. Recurring tasks continue on schedule. Each task normally retains at most its latest 100 full records, for up to 30 days after execution finishes. Capacity pressure can reclaim safe, settled older records sooner. Collection occurs during storage commits or background cleanup, rather than exactly at the expiration time.
 
@@ -128,11 +128,11 @@ Unfinished runs and records still awaiting result synchronization, notification 
 
 The cumulative execution count differs from the number of retained records. Failed executions count, and deletion, expiration, and task edits do not reset the cumulative count. Recurring tasks no longer have a lifetime limit of 100 executions; one-time tasks still complete after execution. Recurring tasks completed under the former 100-run limit require explicit resumption after upgrading; they are not reactivated automatically.
 
-## 8.13.4 Edit, Pause, and Resume
+## 8.14.4 Edit, Pause, and Resume
 
 Task actions are available on the **General** tab. Editing and pausing are separate operations: editing a paused task leaves it paused until it is explicitly resumed.
 
-### 8.13.4.1 Edit a Task
+### 8.14.4.1 Edit a Task
 
 1. Click **Copy edit request**, then **Open source conversation**, or close the floating pane and start an ordinary conversation.
 2. Paste the request, append the desired changes, and send it. For example: “Run once 2 minutes after confirmation. Keep Asia/Shanghai, the instruction, and Web history only.”
@@ -141,7 +141,7 @@ Task actions are available on the **General** tab. Editing and pausing are separ
 
 One conversation can create several independent tasks. Creating another task does not replace the earlier one. The copied edit request includes the exact task identifier to distinguish tasks with identical titles or the same source conversation. If a version conflict occurs, refresh and request the edit again.
 
-### 8.13.4.2 Pause and Resume
+### 8.14.4.2 Pause and Resume
 
 1. Click **Pause** and confirm the target. This prevents future occurrences and attempts to cancel current execution. Existing results are retained; notifications already being sent can still arrive.
 2. The detail shows **Paused** with no next execution time.
@@ -149,7 +149,7 @@ One conversation can create several independent tasks. Creating another task doe
 
 If cancellation is still finishing, wait and refresh before resuming. A one-time schedule whose time has already passed needs a new future schedule.
 
-### 8.13.4.3 Renew Authorization
+### 8.14.4.3 Renew Authorization
 
 An expired or deleted API key, or invalid user permissions, can fail an execution and change the task to **Authorization required**. Prepare a new key in Profile Settings, save it under **Scheduled tasks → Authorization**, then open the affected task and click **Resume**. The updated credential applies to all tasks owned by the account but does not automatically resume them or repeat failed AI calls.
 
@@ -157,7 +157,7 @@ When execution detects invalid authorization, it keeps a failed record and notif
 
 Invalid authorization is discovered during execution or existing checks such as signing in, reconnecting, or opening Authorization. There is no periodic authorization poll or guarantee of advance detection before a key expires. Select a valid key owned by the account, save it, and explicitly resume each affected task.
 
-## 8.13.5 Stop Tasks and Delete History
+## 8.14.5 Stop Tasks and Delete History
 
 Stopping a task keeps results already saved in its conversation. Deleting the conversation also closes all its associated tasks. Choose the action that matches the intended result.
 
@@ -172,7 +172,7 @@ The confirmation dialog lists the affected task names. If several tasks share a 
 
 The system first saves the conversation's closed status, cancels associated tasks, and waits for any result synchronization in progress before deleting the conversation. Delayed results or task confirmations cannot recreate it or restore its tasks. Minimal receipts remain for duplicate prevention and audit, without report content from the deleted conversation.
 
-## 8.13.6 Troubleshooting and Limits
+## 8.14.6 Troubleshooting and Limits
 
 The following table describes current limits and suggested actions.
 

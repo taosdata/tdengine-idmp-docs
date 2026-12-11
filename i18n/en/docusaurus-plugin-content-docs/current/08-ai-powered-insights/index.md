@@ -61,7 +61,10 @@ Across all these components, TDengine has constructed a complete enterprise-grad
 - **[AI Scheduled Tasks](./13-scheduled-tasks.md)** — Create and confirm schedules in chat, run read-only analysis in the background, and retain result conversations
 - **[AI Asset Modeling](./14-ai-modeling.md)** — Build an element tree from a DCS/SCADA screenshot or an asset hierarchy draft, and bind attributes to live TDengine data
 - **[Process Parameter Optimization](./15-process-parameter-optimization.md)** — Rank the process variables that affect a KPI and recommend safe, bounded setpoints from historical data
-- **[QwenWork Integration](./14-qianwen-work.md)** — Connect TDengine MCP inside QwenWork to query device data, create analyses and panels, and run root cause analysis
+
+## Related Chapters
+
+AI capabilities for canvas dashboards are documented in the [Canvas](../05-canvas/index.md) chapter: [5.9 Generate a Canvas from Natural Language](../05-canvas/09-ai-generate.md), [5.10 Replicate an Existing Canvas](../05-canvas/10-ai-replicate.md), and [5.12 AI Edit a Canvas](../05-canvas/12-ai-edit.md).
 
 import DocCardList from '@theme/DocCardList';
 

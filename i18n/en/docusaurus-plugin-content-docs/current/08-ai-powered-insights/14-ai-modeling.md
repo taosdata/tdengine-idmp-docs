@@ -3,13 +3,13 @@ title: AI Asset Modeling
 sidebar_label: AI Asset Modeling
 ---
 
-# 8.14 AI Asset Modeling
+# 8.15 AI Asset Modeling
 
 AI Asset Modeling lets the AI assistant build an element tree (process area → equipment → sub-part → points) under a parent element from a DCS/SCADA screenshot or a supplied asset hierarchy draft. When a TDengine data connection is available, the assistant also binds the new attributes to real table columns so they show live values.
 
 The feature fits sites whose process structure exists only on SCADA screens and whose historians expose a flat OPC point list: the screen supplies the equipment ownership and instrument placement that point names do not carry. The assistant extracts the hierarchy and points, matches each point to a TDengine column, and creates the tree in one confirmed write.
 
-## 8.14.1 When to Use
+## 8.15.1 When to Use
 
 AI Asset Modeling is intended for the following tasks:
 
@@ -23,7 +23,7 @@ Do not use it for the following tasks:
 - Converting an Excel/CSV point table into an importable MD file; that is a data-ingestion task.
 - Creating dashboards, panels, analyses, or element templates.
 
-## 8.14.2 Prerequisites
+## 8.15.2 Prerequisites
 
 Confirm the following conditions before starting:
 
@@ -35,7 +35,7 @@ Confirm the following conditions before starting:
 AI Asset Modeling creates free elements only. It does not create or apply element templates; template suggestions in the draft are advisory hints for later manual work.
 :::
 
-## 8.14.3 Steps
+## 8.15.3 Steps
 
 Create an asset tree as follows:
 
@@ -51,7 +51,7 @@ Create an asset tree as follows:
 6. Approve the confirmation card.
 7. When creation finishes, the assistant returns the root element ID, the element and attribute counts, and the binding results. The new elements can be viewed and edited in the element tree like any other element.
 
-## 8.14.4 Point Extraction Rules
+## 8.15.4 Point Extraction Rules
 
 The assistant sweeps the screen by region and extracts every legible point, not a sample:
 
@@ -63,7 +63,7 @@ The assistant sweeps the screen by region and extracts every legible point, not 
 
 The screen may use Chinese, English, or mixed text; tags and units are preserved as printed.
 
-## 8.14.5 Data Binding
+## 8.15.5 Data Binding
 
 When a TDengine connection exists, the assistant binds attributes to table columns with the following rules:
 
@@ -78,7 +78,7 @@ When a TDengine connection exists, the assistant binds attributes to table colum
 
 A successfully bound attribute shows live values. A wrong binding reads the wrong time series, so the assistant binds only unique matches; unbound points need manual confirmation before binding.
 
-## 8.14.6 Limits
+## 8.15.6 Limits
 
 AI Asset Modeling applies the following limits:
 
@@ -96,7 +96,7 @@ AI Asset Modeling applies the following limits:
 Small tags on a screenshot are easy to misread. Use a screenshot at its original resolution. When a default vision model is configured, the system splits the screenshot into overlapping high-resolution tiles before parsing to improve small-text recognition. Always verify the extracted tags in the draft summary.
 :::
 
-## 8.14.7 Example
+## 8.15.7 Example
 
 The following example uses a screenshot of the 1152 synthesis reaction and heat recovery area:
 
@@ -117,7 +117,7 @@ SCADA modeling example
 
 4. Open an attribute to see its binding. For example, `TI-0070` is bound to `idmp_sample_utility.1152r0001_0.ti_0070`.
 
-## 8.14.8 FAQ
+## 8.15.8 FAQ
 
 **An attribute was created but shows no live value.** The point is unbound, or its binding was not verified. Check the unbound list in the creation result, confirm the connection, table, and column, and bind it again.
 

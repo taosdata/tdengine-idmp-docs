@@ -7,7 +7,7 @@ sidebar_label: Connecting to LLM
 
 Most AI features in IDMP — panel generation, analysis suggestions, the AI Assistant, root cause analysis — require a connection to an external Large Language Model (LLM). IDMP uses an OpenAI-compatible interface, so any LLM provider or self-hosted model that exposes an OpenAI-compatible API can be used.
 
-## 8.1.1 Supplying Your Own AI Connection
+## 8.1.1 About AI Connections
 
 IDMP does not ship with an AI connection and provides no trial key. To use LLM-dependent features — panel generation, analysis suggestions, the AI Assistant, root cause analysis — you must configure an AI connection of your own.
 

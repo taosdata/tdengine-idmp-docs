@@ -3,13 +3,13 @@ title: Process Parameter Optimization
 sidebar_label: Process Parameter Optimization
 ---
 
-# 8.15 Process Parameter Optimization
+# 8.16 Process Parameter Optimization
 
 Process Parameter Optimization analyzes historical operating data to rank the adjustable process variables that most affect a target KPI (yield, quality, energy, and so on), identify a golden operating window, fit response curves, and recommend setpoint adjustments within safety bounds. The output is a candidate proposal for process-engineer review; it is not a causal proof, and it never writes back to a control loop or changes setpoints automatically.
 
 The feature is triggered by a natural-language request in the AI assistant. The assistant confirms the analysis scope, builds an aligned dataset from TDengine, runs sensitivity analysis and response-surface fitting, and returns a structured report.
 
-## 8.15.1 When to Use
+## 8.16.1 When to Use
 
 Process Parameter Optimization is intended for questions such as:
 
@@ -24,7 +24,7 @@ The following requests are out of scope:
 - Creating a scatter or response-curve panel, or a persistent report; use the panel or report workflow.
 - Real-time closed-loop optimization or automatic control writes; this feature never writes process setpoints.
 
-## 8.15.2 Prerequisites
+## 8.16.2 Prerequisites
 
 The quality of the analysis depends on data quality and a well-defined scope:
 
@@ -37,7 +37,7 @@ The quality of the analysis depends on data quality and a well-defined scope:
 When the history spans multiple recipes, grades, or campaigns, provide a grouping column. The system fits each group separately and pools with an explicit warning when a group has too few rows.
 :::
 
-## 8.15.3 Steps
+## 8.16.3 Steps
 
 1. Describe the analysis goal in the AI assistant, including:
    - the target KPI and the objective (maximize or minimize);
@@ -50,7 +50,7 @@ When the history spans multiple recipes, grades, or campaigns, provide a groupin
 4. The assistant checks whether the evidence is sufficient. If data is missing, the sample is too small, or the model is unstable, it explains why and asks to correct the time window, granularity, or variable list; at most two corrections are allowed.
 5. The assistant returns a structured report and, when useful, suggests a follow-up panel or report. Creating a panel or report is a separate creation workflow.
 
-## 8.15.4 What the Report Contains
+## 8.16.4 What the Report Contains
 
 The report includes the following sections:
 
@@ -62,7 +62,7 @@ The report includes the following sections:
 - **Safety bounds**: the bound values and whether they are configured or observed.
 - **Evidence gaps**: data-quality warnings, missing intervals, low fit quality, observed-only bounds, and other limitations.
 
-## 8.15.5 Interpreting and Using the Results
+## 8.16.5 Interpreting and Using the Results
 
 Keep the following limits in mind when using the recommendations:
 
@@ -72,7 +72,7 @@ Keep the following limits in mind when using the recommendations:
 - The analysis is deterministic: the same data and configuration produce the same ranking and recommendations.
 - The feature does not create panels, analyses, dashboards, or report artifacts, and it never writes process setpoints.
 
-## 8.15.6 FAQ
+## 8.16.6 FAQ
 
 **The analysis reports insufficient data. What should I do?** Widen the time range, adjust the aggregation interval, or check that the target and candidate variables overlap sufficiently in the same time buckets. Unaligned LIMS and process data are a common cause.
 
