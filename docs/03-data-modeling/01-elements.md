@@ -269,7 +269,7 @@ sidebar_label: 元素与数据目录
 | **分析模板** | 在该类型每个元素上运行的可复用实时分析规则。参见[分析模板](../07-real-time-analysis/07-analysis-templates.md)。 |
 | **仪表板模板** | 与每个元素自动关联的标准仪表板。参见[面板与仪表板模板](../04-visualization/07-panel-dashboard-templates.md)。 |
 | **通知规则模板** | 在此模板上定义的一组通知规则，从此模板创建的每个元素自动继承。包括联系点、非重复与重发间隔、升级设置和消息模板；每条规则可单独设置"从模板创建时启用"。参见[通知规则模板](../06-events/05-alerts-and-notifications.md#654-通知规则模板)。 |
-| **动作模板** | 在此模板上定义的指令任务，从此模板创建的每个元素自动继承，用于对同类设备统一下发指令。参见[指令下发](../15-integrating-with-other-systems/08-command-dispatch.md)。 |
+| **动作模板** | 在此模板上定义的指令任务，从此模板创建的每个元素自动继承，用于对同类设备统一下发指令。参见[指令下发](../15-integrating-with-other-systems/08-command-dispatch/index.md)。 |
 
 ### 3.1.6.6 创建元素模板
 

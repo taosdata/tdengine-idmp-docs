@@ -9,11 +9,13 @@ sidebar_label: Command Dispatch
 
 IDMP connects to external systems through the **Connector**. The Connector runs as a separate process and encapsulates the target system's connection parameters, object model, and protocol differences. IDMP does not implement the target system's protocol, but it reads the **manifest** reported by the Connector — so it knows which commands each connection can execute, which parameters each command needs, and what result it returns. The actual protocol calls are made by the Connector.
 
+This page covers connection configuration, command actions, dispatch, and execution results. To build and deploy your own Connector, see [15.8.1 Develop and Deploy](./01-connector.md).
+
 :::warning
 IDMP does not replace the real-time control, interlocking, or safety protection of PLCs and DCSs. A writable interface does not mean the system is capable of field control; on-site safety constraints remain the responsibility of the control system.
 :::
 
-## 15.8.1 How It Works
+## 15.8.2 How It Works
 
 | Concept | Description |
 |---|---|
@@ -26,7 +28,7 @@ IDMP does not replace the real-time control, interlocking, or safety protection 
 
 The path of a command dispatch: business entry (action template, element action, RT analysis) → IDMP validates identity, permissions, and idempotency → routes to the target connection → the Connector translates it into a target-system call → the target system returns a result → IDMP updates the execution state.
 
-## 15.8.2 Capabilities
+## 15.8.3 Capabilities
 
 | Capability | Description |
 |---|---|
@@ -34,12 +36,13 @@ The path of a command dispatch: business entry (action template, element action,
 | Command dispatch | Manual dispatch, scheduled dispatch, and RT analysis triggers; execution state tracking |
 | Business entry points | Action templates in Libraries, the element **Action** tab, and the Actions section of RT analyses |
 
-## 15.8.3 Preparation
+## 15.8.4 Preparation
 
-1. **Deploy the Connector**: unpack the Connector package into the scan root directory configured for IDMP. Connection parameters (endpoint address, username and password, certificate paths, etc.) are entered in the Connector's own configuration file, not through the IDMP UI.
+1. **Deploy the Connector**: unpack the Connector package into the scan root directory configured for IDMP. Official Connectors bundled with the IDMP release are installed automatically for the matching platform at startup; self-built packages must be placed manually. The steps are described in [15.8.1 Develop and Deploy](./01-connector.md).
 2. **Verify platform compatibility**: the Connector package must match the operating system and architecture of the server where IDMP runs.
+3. **Prepare connection parameters**: for an editable connection, parameters are entered on the IDMP connection page; for a read-only connection, endpoint, credentials, and certificate paths must be filled in the Connector's own configuration file and are not maintained in the IDMP UI.
 
-## 15.8.4 Create an External System Connection
+## 15.8.5 Create an External System Connection
 
 1. Go to **Admin Console → Connections** and click **+**.
 2. Select **Connector** as the **Type**.
@@ -49,15 +52,15 @@ The path of a command dispatch: business entry (action template, element action,
 
 After saving, IDMP automatically creates, enables, and starts the Connector instance. The startup result is tracked in the background: when successful, you can view the connection properties and command list; when it fails, the connection is retained and you can view the reason, disable it, or delete it.
 
-The connection detail page shows **Connection properties** (read-only, with sensitive items masked) and the **Command List** (read-only, from the Connector's manifest). Connection parameters are not edited in the IDMP UI. For field descriptions, see [12.1.3 External System Connections](../12-data-ingestion/01-connections.md#1213-external-system-connections).
+The connection detail page shows **Connection properties** (read-only, with sensitive items masked) and the **Command List** (read-only, from the Connector's manifest). Parameters of a read-only connection are not edited in the IDMP UI, while parameters of an editable connection are maintained on the connection create or edit page. For field descriptions, see [12.1.3 External System Connections](../../12-data-ingestion/01-connections.md#1213-external-system-connections).
 
 :::note
 The Connector and IDMP are deployed on the same server. The Connector generates its manifest at startup, and it does not change afterwards; when target-system objects change, restart the connection to refresh the manifest.
 :::
 
-## 15.8.5 Define a Command Action
+## 15.8.6 Define a Command Action
 
-A Command Action is defined in **Libraries → Action Templates** and can be referenced by element actions and RT analyses after it is saved. For general information about action templates, see [13.4 Action Templates](../13-libraries/04-action-templates.md).
+A Command Action is defined in **Libraries → Action Templates** and can be referenced by element actions and RT analyses after it is saved. For general information about action templates, see [13.4 Action Templates](../../13-libraries/04-action-templates.md).
 
 1. Go to **Libraries → Action Templates** and create an action template.
 2. Enter a name (categories and description are optional), and select **Command Action** as the **Action type**.
@@ -75,7 +78,7 @@ A Command Action is defined in **Libraries → Action Templates** and can be ref
 
 :::
 
-## 15.8.6 Dispatch from an Element
+## 15.8.7 Dispatch from an Element
 
 1. In the **Element Browser**, select an element, open the **Action** tab, and click **New Action**.
 2. Enter the name, categories, and description, and select an **action template** (required). You can also create a Command Action template inline here.
@@ -84,17 +87,17 @@ A Command Action is defined in **Libraries → Action Templates** and can be ref
 
 The action list shows the action name, type, trigger type, state, and last execution time. Row actions include view, edit, copy, save as template, dispatch now, pause, and delete.
 
-## 15.8.7 Configure on an Element Template
+## 15.8.8 Configure on an Element Template
 
 If devices of the same type need to dispatch the same command, you can configure it once on the element template: go to **Libraries → Element Template**, open the target template, switch to the **Action Template** tab, create an action and select an action template (configured the same way as on an element; also set up a scheduled task if needed), and save. The action is then applied automatically to all elements created from that template, including existing ones. The template page only configures actions and does not dispatch them; dispatch still happens in each element's **Action** tab.
 
-## 15.8.8 Dispatch Automatically from an RT Analysis
+## 15.8.9 Dispatch Automatically from an RT Analysis
 
-A Command Action can also serve as an RT analysis action. After the RT analysis fires according to its trigger type (see [7.3 Trigger Types](../07-real-time-analysis/03-trigger-types.md)), the system evaluates the trigger condition of each action rule in turn (an empty condition means unconditional execution); when the condition is met, it executes the action template referenced by that rule. For a Command Action, IDMP resolves the parameters and submits the dispatch, and the corresponding Connector calls the target system to execute it — no manual confirmation is required. The dispatcher is recorded as the owner of the RT analysis, and the execution result can be viewed in **Running tasks** and **History** in the element action detail, with the type shown as "Real-time analysis".
+A Command Action can also serve as an RT analysis action. After the RT analysis fires according to its trigger type (see [7.3 Trigger Types](../../07-real-time-analysis/03-trigger-types.md)), the system evaluates the trigger condition of each action rule in turn (an empty condition means unconditional execution); when the condition is met, it executes the action template referenced by that rule. For a Command Action, IDMP resolves the parameters and submits the dispatch, and the corresponding Connector calls the target system to execute it — no manual confirmation is required. The dispatcher is recorded as the owner of the RT analysis, and the execution result can be viewed in **Running tasks** and **History** in the element action detail, with the type shown as "Real-time analysis".
 
 Each action rule is independent: if one fails, only a log entry is recorded; the other actions of the same analysis and the analysis's own computation and output are not affected.
 
-## 15.8.9 View Execution Results
+## 15.8.10 View Execution Results
 
 After a command is dispatched, open the action detail from the element's **Action** tab and check **Running tasks** and **History**; both tables refresh automatically every 3 seconds.
 

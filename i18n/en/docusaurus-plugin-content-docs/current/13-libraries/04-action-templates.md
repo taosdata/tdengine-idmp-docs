@@ -5,7 +5,7 @@ sidebar_label: Action Templates
 
 # 13.4 Action Templates
 
-An **action template** defines a reusable automated action invoked by [real-time analyses](../07-real-time-analysis/index.md) and [element actions](../15-integrating-with-other-systems/08-command-dispatch.md). For example, when a distribution transformer's analysis outputs an average voltage above a threshold, it can automatically send an alert notification to the operations group. By capturing actions as templates, multiple analyses can reference the same template and adjust its runtime parameters locally within each analysis, without affecting the template itself.
+An **action template** defines a reusable automated action invoked by [real-time analyses](../07-real-time-analysis/index.md) and [element actions](../15-integrating-with-other-systems/08-command-dispatch/index.md). For example, when a distribution transformer's analysis outputs an average voltage above a threshold, it can automatically send an alert notification to the operations group. By capturing actions as templates, multiple analyses can reference the same template and adjust its runtime parameters locally within each analysis, without affecting the template itself.
 
 The system provides one action template per action type, five in total:
 
@@ -169,4 +169,4 @@ Once configured, an action template is referenced in the **Actions** section (se
 - **Agent Task**: reselect the AI Function and edit the command.
 - **Command Action**: reselect the connection and command, and adjust the input parameters.
 
-For full details on the analysis-side configuration and runtime behavior, see [Configuring Actions](../07-real-time-analysis/08-actions.md). Command Action templates can also be referenced in element actions; see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md) for configuration and dispatch.
+For full details on the analysis-side configuration and runtime behavior, see [Configuring Actions](../07-real-time-analysis/08-actions.md). Command Action templates can also be referenced in element actions; see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch/index.md) for configuration and dispatch.

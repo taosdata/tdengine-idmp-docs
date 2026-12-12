@@ -5,7 +5,7 @@ sidebar_label: 动作模板
 
 # 13.4 动作模板
 
-**动作模板**定义可复用的自动化动作，供[实时智能分析](../07-real-time-analysis/index.md)和元素的[动作](../15-integrating-with-other-systems/08-command-dispatch.md)调用。例如，当某台配电变压器的分析输出平均电压超过阈值时，自动向运维群发送一条告警通知。将动作沉淀为模板后，多个分析可引用同一模板，并在各自的实时分析中对运行参数做局部调整，而不影响模板本身。
+**动作模板**定义可复用的自动化动作，供[实时智能分析](../07-real-time-analysis/index.md)和元素的[动作](../15-integrating-with-other-systems/08-command-dispatch/index.md)调用。例如，当某台配电变压器的分析输出平均电压超过阈值时，自动向运维群发送一条告警通知。将动作沉淀为模板后，多个分析可引用同一模板，并在各自的实时分析中对运行参数做局部调整，而不影响模板本身。
 
 系统为每种动作类型预置一个动作模板，共五种：
 
@@ -169,4 +169,4 @@ IDMP 任务向目标对象追加一条注释。
 - **智能体任务**：可重选 AI Function、修改执行命令。
 - **指令任务**：可重选连接与指令，并调整输入参数。
 
-完整的分析侧配置与运行时行为说明，请参见[在分析中配置动作](../07-real-time-analysis/08-actions.md)。指令任务模板也可在元素的**动作**中引用，配置与下发方式见 [15.8 指令下发](../15-integrating-with-other-systems/08-command-dispatch.md)。
+完整的分析侧配置与运行时行为说明，请参见[在分析中配置动作](../07-real-time-analysis/08-actions.md)。指令任务模板也可在元素的**动作**中引用，配置与下发方式见 [15.8 指令下发](../15-integrating-with-other-systems/08-command-dispatch/index.md)。

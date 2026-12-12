@@ -34,6 +34,6 @@ TDengine IDMP 打破了这一壁垒：
 | **连接 TDengine TSDB** | 将 IDMP 连接到本地已有的 TDengine TSDB 实例（包括开源版），含配置步骤与功能限制说明                                                                          |
 | **[WorkBuddy 集成](./06-workbuddy.md)** | 在 WorkBuddy 中安装 TDengine 连接器与专家插件，用自然语言操作 IDMP 工业数据 |
 | **[集成 CesiumJS](./07-integrating-with-cesiumjs.md)** | 将 TDengine 时序数据与 CesiumJS 三维地球可视化集成 |
-| **[指令下发](./08-command-dispatch.md)** | 把工艺参数或操作指令下发到外部系统，含连接配置、指令任务、下发与执行结果 |
+| **[指令下发](./08-command-dispatch/index.md)** | 把工艺参数或操作指令下发到外部系统，含连接配置、指令任务、下发与执行结果；自研连接器的开发与部署另见该节的子页面 |
 
 <DocCardList />

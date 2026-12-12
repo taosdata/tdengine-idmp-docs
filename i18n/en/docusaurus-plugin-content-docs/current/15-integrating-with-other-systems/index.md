@@ -34,6 +34,6 @@ Together these integration points mean that IDMP data can flow freely into AI mo
 | **Connecting to TDengine TSDB** | Connect IDMP to an existing local TDengine TSDB instance (including Community Edition), with configuration steps and known limitations |
 | **[WorkBuddy Integration](./06-workbuddy.md)** | Install the TDengine Connector and expert plugins in WorkBuddy and operate IDMP industrial data in natural language |
 | **[Integrating with CesiumJS](./07-integrating-with-cesiumjs.md)** | Visualize TDengine time-series data on a CesiumJS globe |
-| **[Command Dispatch](./08-command-dispatch.md)** | Dispatch process parameters or operation commands to external systems, covering connection configuration, command actions, dispatch, and execution results |
+| **[Command Dispatch](./08-command-dispatch/index.md)** | Dispatch process parameters or operation commands to external systems, covering connection configuration, command actions, dispatch, and execution results; the sub-page covers developing and deploying your own Connector |
 
 <DocCardList />

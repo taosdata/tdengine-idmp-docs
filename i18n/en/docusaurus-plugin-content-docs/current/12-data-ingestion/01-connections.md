@@ -187,7 +187,7 @@ Attributes can only select external connections created and managed in IDMP. Ext
 
 ## 12.1.3 External System Connections
 
-An external system connection (type **Connector**) dispatches IDMP commands to external industrial or business systems. The Connector handles the actual target-system connection and protocol translation; IDMP only stores the connection's management state and capability description. For the complete command dispatch workflow, see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md).
+An external system connection (type **Connector**) dispatches IDMP commands to external industrial or business systems. The Connector handles the actual target-system connection and protocol translation; IDMP only stores the connection's management state and capability description. For the complete command dispatch workflow, see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch/index.md).
 
 Before creating an external system connection, operations staff must place the Connector package in IDMP's scan root directory and fill in the target system parameters (endpoint address, username and password, certificate paths, etc.) in the Connector's own configuration file.
 

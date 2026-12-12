@@ -21,7 +21,7 @@ Before referencing a Command Action, configure the connection and command in [Ac
 
 **Typical scenario:** An RT analysis on a distribution transformer element outputs an average voltage `avg_voltage` every 5 minutes. You want to automatically send an alert notification to the operations group whenever `avg_voltage` exceeds 235. Simply add one action rule in section 5 of the analysis that references the "Notification" template, and set the trigger condition to `attributes['avg_voltage'] > 235`.
 
-When you need to deliver process parameters or operation commands to an external system, reference the "Command Action" template: for example, when an analysis output temperature exceeds a threshold, automatically dispatch a cooling setpoint to the target system. See [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch.md).
+When you need to deliver process parameters or operation commands to an external system, reference the "Command Action" template: for example, when an analysis output temperature exceeds a threshold, automatically dispatch a cooling setpoint to the target system. See [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch/index.md).
 
 ## 7.8.1 Action Rules
 
