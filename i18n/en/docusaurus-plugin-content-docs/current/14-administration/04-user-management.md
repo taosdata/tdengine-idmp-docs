@@ -5,7 +5,7 @@ sidebar_label: User Management
 
 # 14.4 User Management
 
-User management is accessed from **Admin Console → User Management**. It covers users, user groups, roles, single sign-on (OAuth 2.0), LDAP, and third-party platform accounts.
+User management is accessed from **Admin Console → User Management**. It covers users, user groups, roles, login management, single sign-on (OAuth 2.0), LDAP, and third-party platform accounts.
 
 ## 14.4.1 Users
 
@@ -30,7 +30,7 @@ Once the first account is created, the system no longer accepts account creation
 
 ### 14.4.1.2 Sign-In Methods
 
-The entries shown on the sign-in page depend on the enterprise SSO and third-party platforms configured by the administrator.
+The entries shown on the sign-in page depend on the login methods enabled in [Login Management](#1447-login-management), as well as the single sign-on and third-party platforms configured by an administrator.
 
 | Method | Credentials | Notes |
 |---|---|---|
@@ -41,7 +41,7 @@ The entries shown on the sign-in page depend on the enterprise SSO and third-par
 
 New users come from three sources:
 
-- **Email invitation.** An administrator invites the user in user management and must assign both roles and the accessible element scope; see 14.4.1.4.
+- **Created by an administrator.** An administrator creates the account in user management, either by email invitation or by adding a username sign-in account, and must assign both roles and the accessible element scope; see [section 14.4.1.4](#14414-adding-users).
 - **Enterprise SSO.** Once LDAP or OAuth is configured, users in the directory can sign in directly. The first sign-in creates the account automatically without any roles.
 - **Third-party platform account.** Once a third-party platform is configured, users on that platform can scan a code or authorize to sign in. The first sign-in creates the account automatically without any roles.
 
@@ -86,9 +86,20 @@ The system does not allow unbinding an account's only sign-in method: when a met
 
 When the account has other sign-in methods, a platform binding can be removed. Unbinding clears the association between that platform identity and the account, and the account remains usable through its other methods. If the same platform is authorized again later, the system treats it as a new user and creates a new empty account; the original account's profile and permissions are not restored.
 
-### 14.4.1.4 Inviting Users
+### 14.4.1.4 Adding Users
 
-To add a new user, go to **Admin Console → User Management → Users** and click **+** in the top-right corner. Fill in the following fields:
+Click **+** in the top-right corner of **Admin Console → User Management → Users**. The tabs at the top list the account creation methods currently available, controlled by the switches in [Login Management](#1447-login-management); when only one method is available, no tabs are shown:
+
+| Method | Description |
+|---|---|
+| **Email invitation** | Enter the email and assign roles; the system sends an activation link to that address, and the user sets their own password |
+| **Username and password** | The administrator directly creates a local account with a username and initial password; no email is required |
+
+When email sign-in is turned off, **Email invitation** no longer appears; when username sign-in is turned off, **Username and password** no longer appears. When both are off, the page has no available creation method.
+
+LDAP users are imported in bulk on the **Import** sub-page of LDAP, see [section 14.4.5.2](#14452-importing-accounts); accounts created by enterprise SSO or third-party platforms on first sign-in are provisioned automatically and do not need to be added beforehand in user management.
+
+#### Email Invitation
 
 | Field | Description |
 |---|---|
@@ -99,10 +110,31 @@ The invited user receives an email with a link to set their personal information
 
 A deleted account can be invited again with the same email address; re-inviting clears the previous name, position, avatar, and other profile data and activates the account as a new user.
 
-Apart from LDAP/OAuth directory users and accounts provisioned automatically by third-party platforms, this is the only way to create an account. Self-registration is not available.
+Apart from the methods above, self-registration is not available.
 
 :::note
 Invitation emails are sent through the mail service provided by TDengine by default, which requires the environment hosting IDMP to have internet access. If the deployment is offline, or you want to send mail through your own mail server, configure the mail server first; see [section 14.5.4](05-system-configuration.md#1454-email-server-configuration). Without that configuration and without internet access, invited users will not receive the invitation email.
+:::
+
+#### Username and Password
+
+| Field | Description |
+|---|---|
+| **Login Name** | Required |
+| **Password** | Initial sign-in password. Required when no default login password is configured; when configured, the field may be left blank to use the default login password |
+| **First Name**, **Last Name** | Optional user name |
+| **Email** | Optional. Required when sign-in MFA or email verification is enabled |
+| **User Groups** | Optional. Joining a user group inherits the roles of that group |
+| **Roles** | Required. Roles can be assigned directly or inherited from a user group that carries roles |
+
+The account is **Active** right after creation. No email is required and no email is sent; the administrator needs to pass the username and initial password to the user in person.
+
+When the user first signs in with the username and initial password provided by the administrator, the system opens the password change page with the prompt **Update your password to continue signing in**; the user must set a new password before entering the system, and then sign in again with the new password.
+
+The **Default login password** is configured under **User Management → Login Management → Username Login**, see [section 14.4.7](#1447-login-management).
+
+:::note
+The initial password can only be set when the account is created. After creation the administrator cannot view it; to set a new local password for a user, an administrator with the **Manage Local Passwords** permission does so in the user details, see [section 14.4.1.7](#14417-password-reset-and-change).
 :::
 
 ### 14.4.1.5 User List
@@ -111,15 +143,16 @@ The users list shows:
 
 | Column | Description |
 |---|---|
+| **Login Name** | User login name. Set when a username sign-in account is created; for accounts created by email or OAuth SSO, assigned by the system according to the login name template |
 | **First Name** | User's first name |
 | **Last Name** | User's last name |
 | **Phone Number** | Optional phone number |
-| **Email** | Email address, usable as a sign-in identifier. For an account without a bound email address, this column shows its login name; a system-generated SSO identifier is truncated when too long |
+| **Email** | Email address, usable as a sign-in identifier once bound |
 | **Status** | Account status (e.g., Active, Invited) |
 | **Roles** | Assigned roles |
 | **Description** | Optional description |
 
-Account status is either **Active** or **Invited**. Deleted accounts are not shown in the list by default.
+Account status is **Active**, **Invited** (invited but not yet activated), or **Paused** (disabled by an administrator). Deleted accounts are not shown in the list by default.
 
 Deletion does not physically erase the record: the profile is retained, but the account can no longer sign in, and its existing sessions and API keys are invalidated. An administrator can unbind or otherwise handle a deleted account afterwards, and can invite the same email address again.
 
@@ -150,13 +183,13 @@ Built-in roles available for assignment:
 
 ### 14.4.1.7 Password Reset and Change
 
-Invited users set their own password during the first sign-in through the invitation link.
+Invited users set their own password during the first sign-in through the invitation link. A username sign-in account created by an administrator must set a new password on first sign-in before entering the system.
 
-If you forget your password, click **Forgot Password** on the sign-in page and reset it after receiving a verification code at your verified email address or phone number. The passwords of LDAP accounts are managed by the enterprise directory and cannot be reset within IDMP; contact the directory administrator.
+If you forget your password, click **Forgot Password** on the sign-in page and reset it after receiving a verification code at your verified email address or phone number. Accounts without a verified email address or phone number cannot recover their password themselves. The passwords of LDAP accounts are managed by the enterprise directory and cannot be reset within IDMP; contact the directory administrator.
 
 A signed-in user can change the password under **Personal Settings → Profile** by entering the current password and a new one. See [section 14.8.2.2](08-profile-settings.md#14822-password-changes).
 
-The Admin Console does not provide an entry to reset another user's password. A password can only be reset by the user through the **Forgot Password** flow on the sign-in page.
+An administrator with the **Manage Local Passwords** permission can set a new local password for a user when editing the user details; after the new password takes effect, the user must also change it at the next sign-in. Super administrators cannot be reset this way.
 
 ## 14.4.2 User Groups
 
@@ -451,3 +484,33 @@ Accounts created by platforms without a boundary carry no roles and can only acc
 An existing account can bind a third-party platform identity in **Personal Settings**, after which that platform can be used to sign in quickly by scanning a code. A platform identity that has never been bound cannot sign in, nor does it create a new account by itself.
 
 The system does not allow unbinding an account's only sign-in method. For the impact of unbinding, see [section 14.4.1.3](#14413-binding-and-unbinding-sign-in-identifiers).
+
+## 14.4.7 Login Management
+
+**Admin Console → User Management → Login Management** lists the four sign-in methods supported by the system together with their status; click any method to open its settings page.
+
+| Sign-in method | What it enables | Where to enable or disable |
+|---|---|---|
+| **OAuth** | Enabled OAuth providers | Providers list, enable or disable each provider |
+| **LDAP** | Users in the LDAP directory | **Enabled** switch on the LDAP configuration page |
+| **Email Login** | Email + password | Login Management → Email Login |
+| **Username Login** | Username + password | Login Management → Username Login |
+
+OAuth shows as **Enabled** when at least one provider is enabled; the status of the other three directly reflects the switch on their own pages.
+
+After a sign-in method is turned off:
+
+- The entry no longer appears on the sign-in page; when all four are off, the sign-in page shows **No sign-in methods available**
+- Sign-in attempts with that method are rejected
+- The corresponding account creation method becomes unavailable: turning off Email Login removes **Email invitation** from user management; turning off Username Login removes **Username and password**
+
+The **Email Login** page contains the sign-in switch and the mail server configuration used for verification code emails; see [section 14.5.4](05-system-configuration.md#1454-email-server-configuration). Click the edit button to enter editing mode, switch the toggle, and save.
+
+The **Username Login** page is also edited in editing mode and contains two further items besides the switch:
+
+- **Default login password**: Optional. Once configured, [Username and password](#14414-adding-users) can leave the password blank and the new account uses this default password; when not configured, a new account must set an initial password.
+- **Login Name Template**: assigns IDMP login names to accounts created via email or OAuth SSO; supports the placeholders `{firstname}`, `{lastname}`, and `{uid}`.
+
+:::note
+If turning off a sign-in method would leave no super administrator able to sign in, the system refuses to save and reports that at least one sign-in method must be kept.
+:::

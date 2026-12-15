@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Checkout Code
         run: |
-          BRANCH=${{ github.event.inputs.branch || inputs.branch_name || github.ref_name }}
+          BRANCH=${{ github.event.inputs.branch || inputs.branch || github.ref_name }}
           cp -r /public/source_codes/tdengine-idmp-docs .
           cd tdengine-idmp-docs
           git pull
@@ -93,7 +93,7 @@ jobs:
           cd tdengine-idmp-docs
           pwd
           ls -l
-          CLEAN_BRANCH=$(echo ${{ github.event.inputs.branch || inputs.branch_name || github.ref_name }} | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
+          CLEAN_BRANCH=$(echo ${{ github.event.inputs.branch || inputs.branch || github.ref_name }} | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
           docker -H docker-dind.default:2375 build . -t ${{ vars.LOCAL_DOCKER_REGISTRY_URL }}/library/tdengine-idmp-docs:idmp-docs-$CLEAN_BRANCH
           docker -H docker-dind.default:2375 push ${{ vars.LOCAL_DOCKER_REGISTRY_URL }}/library/tdengine-idmp-docs:idmp-docs-$CLEAN_BRANCH
 
@@ -104,7 +104,7 @@ jobs:
       - name: deploy project to dev env
         run: |
           cd /public/platform-group/helm/idmp-docs
-          CLEAN_BRANCH=$(echo ${{ github.event.inputs.branch || inputs.branch_name || github.ref_name }} | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
+          CLEAN_BRANCH=$(echo ${{ github.event.inputs.branch || inputs.branch || github.ref_name }} | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
           /home/runner/k8stool/helm upgrade --install --namespace td-dev --set name=idmp-docs-$CLEAN_BRANCH --set image=${{ vars.LOCAL_DOCKER_REGISTRY_URL }}/library/tdengine-idmp-docs:idmp-docs-$CLEAN_BRANCH idmp-docs-$CLEAN_BRANCH ./ --kubeconfig /home/runner/k8stool/config
           echo "Visit idmp-docs-$CLEAN_BRANCH.kube.tdengine.net to check deployment"
           URL=idmp-docs-$CLEAN_BRANCH.kube.tdengine.net

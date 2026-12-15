@@ -31,6 +31,8 @@ jobs:
     runs-on: tdengine-idmp-docs-deploy
     steps:
       - name: destroy deployment
+        env:
+          BRANCH_REF: ${{ github.event.pull_request.head.ref || github.head_ref }}
         run: |
-          CLEAN_BRANCH=$(echo ${{ github.event.pull_request.head.ref || github.head_ref }} | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
+          CLEAN_BRANCH=$(echo "$BRANCH_REF" | sed 's/[^a-zA-Z0-9.-]/-/g' | tr '[:upper:]' '[:lower:]')
           /home/runner/k8stool/helm td-dev uninstall idmp-docs-$CLEAN_BRANCH --kubeconfig /home/runner/k8stool/config
