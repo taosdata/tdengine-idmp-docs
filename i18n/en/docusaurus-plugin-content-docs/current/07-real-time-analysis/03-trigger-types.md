@@ -5,7 +5,7 @@ sidebar_label: Trigger Types
 
 # 7.3 Trigger Types
 
-The trigger defines when an RT analysis fires. TDengine IDMP supports ten trigger types, selected from the **Trigger Type** dropdown in the Trigger section of the analysis form.
+The trigger defines when an RT analysis fires. TDengine IDMP supports ten trigger types — click the **Trigger Type** card in the Trigger section of the analysis form to select one, and hover over a card to view its description.
 
 Triggers other than Periodic Window depend on an element's attributes having live data flowing through TDengine — specifically, the attributes must be of **TDengine Metric** data reference type. If an element has no such attributes, only Sliding Window and Session Window are available.
 
@@ -24,7 +24,10 @@ Fires on a fixed sliding time interval based on event time — the timestamps of
 
 | Parameter | Description |
 |---|---|
-| **Sliding** | The interval between trigger firings (e.g., every 1 minute, every 10 seconds) |
+| **Sliding** | The interval between two consecutive calculations; it decides how often results refresh. With a window duration set, every trigger recomputes the most recent window. |
+| **Interval** (optional) | How much data each calculation covers; once set, an aggregation window is created. Leave it empty to skip windowing — each slide then triggers a single row-wise calculation on the latest data (the form described in [7.3.9 Sliding Trigger](#739-sliding-trigger)). Example: window duration 1h with sliding duration 5m computes a 1-hour average every 5 minutes. |
+
+Both durations accept offsets for aligning the trigger moment or window bounds to business times such as shift changes. The offsets are mutually exclusive with the durations: once a window duration is set, the sliding offset is disabled; once a sliding offset is set, the window duration is disabled.
 
 ### 7.3.1.3 Examples
 
@@ -138,7 +141,7 @@ Fires when the value of one or more states changes, computing over the previous 
 | Parameter | Description |
 | --- | --- |
 | **State** (required) | The set of values used to decide whether the window continues. Supports integer/boolean/string attributes or attribute expressions (e.g. `${attributes['temp']} > 80`, `CASE WHEN ... END`). Multiple states can be added (multi-column state window): the window continues while all states stay unchanged and closes when any state changes. Multiple states are computed in a single analysis (single stream) — they are no longer split into separate sub-analyses. |
-| **True For (TRUE_FOR)** (optional) | The minimum persistence a window must satisfy to be valid: the window's duration ≥ the configured time, or its row count ≥ the configured count. Four modes: duration only, count only, duration and count, duration or count. |
+| **True For (TRUE_FOR)** | State Window no longer provides a window filter (TRUE_FOR) setting; for analyses configured in earlier releases, the value still takes effect but is no longer shown in the UI. |
 | **Extend (EXTEND)** (optional) | Window-boundary extension strategy: 0 = default (window start/end are the timestamps of the first/last rows of the state), 1 = extend backward, 2 = extend forward. Extend must be set whenever zeroth state is configured. |
 | **Zeroth State (ZEROTH_STATE)** (optional) | Designates a "zeroth state"; windows whose state value equals the zeroth state are filtered out and not computed or output. One constant value per state; use `NO_ZEROTH` for a state that does not participate in the zeroth-state check. |
 
@@ -244,7 +247,7 @@ Fires when there has been no new data on the element for a specified inactivity 
 
 | Parameter | Description |
 |---|---|
-| **No Activity Interval** | How long data must be absent before the session is considered closed and the trigger fires |
+| **No Activity Interval** | When the gap between two adjacent data points exceeds this value, the previous session is considered ended and a calculation is triggered for it. Example: set to 10m — if data stops for more than 10 minutes, everything before the gap is closed and calculated as one session. |
 
 ### 7.3.7.3 Examples
 
@@ -271,8 +274,9 @@ Fires when a specified number of new records have been written to the element's 
 
 | Parameter | Description |
 |---|---|
-| **Target** | The specific attribute to count new records for. Leave empty to count across all attributes. |
-| **Count** | The number of new records that must accumulate before the trigger fires |
+| **Target** | Only writes to the selected attributes count as a valid record; leave empty to count writes on any attribute. Useful when only the pace of a few key metrics matters. Example: select Temperature only — the counter advances only when temperature gets new data; other attributes do not affect it. |
+| **Count** | The number of new records that must accumulate before the trigger fires, regardless of time. Example: set to 100 — a calculation runs every 100 rows written. |
+| **Sliding** (optional) | How many rows the window advances after each trigger; it decides whether consecutive windows overlap. Set to 0 for no overlap, so each row belongs to only one calculation. Example: count 100 with Sliding 20 recalculates the latest 100 rows every 20 new rows. |
 
 ### 7.3.8.3 Examples
 
@@ -360,7 +364,7 @@ The eight selectable anomaly rules:
 
 ## 7.3.11 Common Trigger Options
 
-The following options are offered uniformly in the trigger settings. **Max Delay** applies to all trigger types; **Watermark** applies to all trigger types except period windows and forecast; **Force Output** applies to all trigger types except forecast; **Trigger timing** applies only to window-aggregation triggers (Count, State, Event, Session, Sliding).
+The following options are offered uniformly in the trigger settings or the [Basic settings](./04-calculation.md#749-basic-settings) part of the Calculation section. **Max Delay** applies to all trigger types; **Watermark** applies to all trigger types except period windows and forecast; **Force Output** applies to all trigger types except forecast; **Trigger timing** applies only to window-aggregation triggers (Count, State, Event, Session, Sliding); **Ignore no-data triggers** applies only to sliding and period windows; **Recalculate** applies to all trigger types.
 
 ### 7.3.11.1 Parameters
 
@@ -369,4 +373,7 @@ The following options are offered uniformly in the trigger settings. **Max Delay
 | **Max Delay (MAX_DELAY)** (optional) | The maximum delay before a window fires. After a window opens, once this time is reached the window is computed even if it has not yet closed, reducing output latency for long windows. A time value, e.g. `5s`, `1m`. Leave empty to disable. |
 | **Force Output (FORCE_OUTPUT)** (optional) | When checked, a trigger that produces no computation result (for example, all data in the window is filtered out by the pre-filter) still emits one output row; all columns except constant columns (including columns treated as constants) are filled with `NULL`, so downstream events and panels can identify empty-window trigger cycles. Shown on the same row as Max Delay in the UI; forecast does not support it and the UI does not show the option for forecast triggers. |
 | **Watermark (WATERMARK)** (optional) | Event-time tolerance for out-of-order data, e.g. `5s`. If late data arrives within the watermark after a window closes, the window result is corrected and recomputed. A positive integer duration with a lowercase unit, e.g. `5s`, `1m`; leave empty to disable. Period windows (Period) and forecast do not support watermarks and the UI does not show the option for these trigger types. Note: TDengine evaluates the watermark before max delay; when a window has not truly opened, the computation may not fire even if max delay is configured. |
-| **Trigger timing** | Shown only for window-aggregation triggers (Count, State, Event, Session, Sliding): choose whether computation and notification happen when the window opens, closes, or both. Defaults to **on window close**. Output at window open is a partial aggregation (an intermediate value); with "Open and close", the open result is eventually overwritten by the close result so the output converges to the final value; with "On window open" only, nothing is emitted when the window closes and events are closed by the existing convergence mechanisms. "On window open" and "Open and close" require TDengine TSDB `3.4.3.0` or later; when the version is insufficient, the UI hides those options automatically. |
+| **Trigger timing** | Shown only for window-aggregation triggers (Count, State, Event, Session, Sliding); the same setting as **Calculation trigger timing** in the [Calculation](./04-calculation.md#749-basic-settings) section. **On window open** and **On window close** can both be selected, defaulting to **on window close**; checking **Idle** reveals the **Idle timeout** field (1 second to 10 days). Trigger timing only decides when the calculation runs — notification timing is configured separately. **On window open** requires TDengine TSDB `3.4.3.0` or later; when the version is insufficient, the UI hides the option automatically. |
+| **Idle timeout** | Takes effect when Idle is selected: if a group receives no new data for this long it triggers an idle calculation, and a recovery calculation fires and closes the idle event when data returns. Range: 1 second to 10 days. Example: `30m` — an idle output after 30 minutes without data. |
+| **Ignore no-data triggers (IGNORE_NODATA_TRIGGER)** (optional) | When checked, a trigger is skipped if the trigger table received no new data since the previous trigger, so no empty results are produced. Applies to sliding and period windows only; unchecked by default. For example, with a 1m sliding step computing a 5m average, enable this so no empty result is emitted for every step while the device is offline. |
+| **Recalculate** (optional) | Whether late out-of-order data arriving after a window closes recomputes and corrects that window result, working together with the [watermark](#7311-common-trigger-options). Enable for accuracy at the cost of extra computation; disable to save resources when only trends matter. Example: with the watermark set to `5s` and recalculation enabled, a late row arriving within 5 seconds of window close triggers a recomputation of that window. This option lives in the [Basic settings](./04-calculation.md#749-basic-settings) part of the Calculation section. |

@@ -5,7 +5,7 @@ sidebar_label: Calculation
 
 # 7.4 Calculation
 
-The Calculation section (section 4 of the analysis form) defines what the RT analysis computes and where it stores the results. It contains four parts: **Apply Calculation On**, **Rollup On Window**, **Output Timestamp** and **Output Attributes**. Two configuration modes are available: the default **Visual configuration** fills in an expression for each output attribute, while **Advanced SQL** lets you write the stream computation's SELECT statement directly.
+The Calculation section (section 4 of the analysis form) defines what the RT analysis computes and where it stores the results. It contains five parts: **Basic settings**, **Apply Calculation On**, **Rollup On Window**, **Output Timestamp** and **Output Attributes**. Two configuration modes are available: the default **Visual configuration** fills in an expression for each output attribute, while **Advanced SQL** lets you write the stream computation's SELECT statement directly.
 
 ## 7.4.1 Apply Calculation On
 
@@ -29,11 +29,18 @@ When **Child Elements Aggregation** is selected, two additional fields appear:
 
 ## 7.4.2 Rollup On Window
 
-The **Rollup On Window** checkbox (enabled by default) controls whether the calculation is aggregated over a time window.
+**Rollup On Window** reuses the trigger window concept: when checked, data is aggregated within a calculation range (start/end time); when unchecked, no calculation range filter is generated and rows are processed one by one.
 
-When enabled, the **Interval** field specifies the length of the aggregation window (number + time unit). For example, an interval of 1 hour means each trigger firing computes the aggregate over the past 1 hour of data.
+When enabled, the **Interval** field (shown for period windows only) specifies the length of the aggregation window (number + time unit). For example, an interval of 1 hour means each trigger firing computes the aggregate over the past 1 hour of data. For sliding windows, the window duration and offset are configured in the trigger area and do not appear here.
 
-When disabled, the calculation runs over individual data points without windowed aggregation — suitable for row-level calculations or transformations.
+When enabled, the start and end anchors of the **calculation range** can also be configured:
+
+| Field | Description |
+|---|---|
+| **Start Time** | Where the calculation range starts fetching data, anchored to Window Start Time or Window End Time, fine-tunable with an offset. Example: Window Start Time with offset `-5m` extends the range 5 minutes before the window start so context data is included. |
+| **End Time** | Where the calculation range stops fetching data; anchor options as above. Example: Window End Time with offset `1m` extends the range 1 minute past the window end to include data arriving right after close. |
+
+In row-sliding form (sliding window / anomaly detection without a configured window duration) there is no trigger window; Start Time and End Time then correspond to the previous trigger time and the current trigger time.
 
 ## 7.4.3 Output Timestamp
 
@@ -225,3 +232,20 @@ FROM (
 ```
 
 After saving, IDMP prepends the shell generated from the trigger, partition, event and output table settings to this `SELECT`, producing the complete stream statement. Open **View Stream SQL** in the analysis details to see the full statement that is actually executed.
+
+## 7.4.9 Basic Settings
+
+**Basic settings** sits at the top of the Calculation section and is shown for all trigger types, collecting the computation behavior options. The full details of **Max Delay** and **Force Output** are covered in [7.3.11 Common Trigger Options](./03-trigger-types.md#7311-common-trigger-options); the watermark remains in the trigger step (7.3.11) and is not part of Basic settings. This section describes the options unique to the Calculation section:
+
+| Option | Description |
+|---|---|
+| **Calculation trigger timing** | Shown only for window-aggregation triggers; the same setting as [7.3.11 Trigger timing](./03-trigger-types.md#7311-common-trigger-options). Window open and window close can both be selected; checking **Idle** reveals the **Idle timeout** field. |
+| **Idle timeout** | Takes effect when Idle is selected: if a group receives no new data for this long it triggers an idle calculation, and a recovery calculation fires and closes the idle event when data returns. Range: 1 second to 10 days. Example: `30m` — an idle output after 30 minutes without data. |
+| **Recalculate** | When checked, late out-of-order data arriving after a window closes recomputes and corrects that window result, working together with the [watermark](./03-trigger-types.md#7311-common-trigger-options). Enable for accuracy at the cost of extra computation; disable to save resources when only trends matter. |
+| **Expired data** | Data arriving later than this duration is discarded and no longer participates in triggering or calculation; leave empty to keep everything. Example: `1h` — historical backfill arriving more than 1 hour late is ignored to avoid polluting current results. |
+| **Low-latency calculation** | When checked, every trigger computes immediately for fresher results at the cost of more resources; enable only for strict latency needs, keep off for routine statistics. |
+| **Fill History** | When checked, the RT analysis runs over historical data to backfill the output attributes, with additional options: **Fill History First** (process all historical data before real-time data) and **Start Time** (where the backfill begins), plus **Generate history events** to emit events for historical triggers. |
+
+:::note
+Forecast does not support expired data or low-latency calculation — the UI hides both for forecast triggers; Fill History is not shown for period windows and forecast.
+:::

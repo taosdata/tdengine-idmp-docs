@@ -44,7 +44,12 @@ The General Information area shows the following standard event fields, covering
 | **Associated Analysis** | The RT analysis rule that generated this event — click to navigate to it |
 | **Parent Event** | For a child event, the parent event it belongs to — click to navigate; blank for ordinary events |
 | **Status** | Acknowledgment status (Unacknowledged / Acknowledged) |
+| **Event Time** | The event occurrence time carried by the stream trigger payload |
+| **Created Time** | When the event record was persisted |
+| **Updated Time** | When the event record was last updated |
 | **Acknowledged By** | The user and time of acknowledgment (if any) |
+
+**Event Time** differs from **Start Time**: Event Time comes from the stream trigger payload, while Start Time is the start of the event window.
 
 ## 6.4.2 Bottom Tabs
 
