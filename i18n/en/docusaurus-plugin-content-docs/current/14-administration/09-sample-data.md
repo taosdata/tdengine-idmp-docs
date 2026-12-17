@@ -5,19 +5,54 @@ sidebar_label: Sample Data
 
 # 14.9 Sample Data
 
-The Sample Data feature loads a prebuilt business scenario into TDengine IDMP with a single click. No real data source is required to experience the full product workflow. During loading, the tool automatically creates the data model from a JSON configuration file and writes simulated time-series data into the TDengine time-series database. The system includes several typical industry scenario packages out of the box, and users can also build custom packages to match specific business requirements.
+Sample Data lets you build a demonstration environment without connecting to physical equipment. TDengine IDMP creates elements, attributes, and panels from a scenario's JSON configuration and writes simulated or CSV-based time-series data to TDengine TSDB. A scenario can also include element relationships, process recipes, and batch analysis panels.
 
-This feature is especially useful for system integrators and pre-sales engineers. After understanding a customer's operational environment, they can quickly assemble a demo that closely matches the customer's real scenario, helping the customer verify the relevant IDMP capabilities and value earlier in the evaluation cycle.
-
-Sample Data is accessed from **Admin Console → Sample Data**.
+Open **Admin Console → Sample Data** to manage scenarios. Before loading a scenario, make sure IDMP has a working TDengine connection.
 
 ## 14.9.1 Usage Instructions
 
-Open the **Sample Data** module in the IDMP management interface. The system includes several industry scenarios out of the box. You can also upload a custom JSON configuration file, or an archive that contains JSON, images, and CSV files. Load a scenario to generate metadata and time-series data; unload it to clean up what that scenario created.
+Load a built-in scenario or download a running scenario, edit its configuration, and upload a copy. Installation packages and Docker images no longer include the standalone `tda-generator-command.jar` CLI.
 
-Installation packages and Docker images no longer ship a standalone `tda-generator-command.jar` CLI. Load and unload sample data from the Admin Console.
+### 14.9.1.1 Load and download a scenario
+
+1. Under **Select a scenario**, open the menu on a scenario card, select **Load**, and confirm. Wait for the task to finish, then check the elements, attributes, and panels in Explorer.
+2. If the scenario includes process recipes, open **Libraries → Process Recipes** and check each recipe's name, base event template, and batch level. For detailed steps, see [Batch Analysis Workbench](../06-events/09-batch-analysis.md).
+3. Under **Sample Scenarios Loaded**, open the scenario menu and select **Download**. Extract the ZIP file and check the JSON file, cover image, and any CSV files the scenario uses. To verify that a recipe was included, find its name in `processRecipes`.
+
+Download the scenario before unloading it. For a loaded scenario, IDMP captures the current elements, panels, analyses, and related configuration. After unloading, IDMP uses the saved scenario configuration and can no longer retrieve edits from removed elements. Use a database backup if you need to preserve the database itself. Review connection details and business data before sharing the package.
+
+### 14.9.1.2 Rename and upload a copy
+
+To reuse the original element tree and database in the same environment, verify the download and unload the original scenario first. Changing the scenario name leaves the root element and database names unchanged. To run both copies at once, assign distinct root element and database names to the copy and update their references.
+
+1. Change `info.name` in the extracted JSON to a unique name, such as `Reactor Batch Analysis Copy`. Keep `info.file` unchanged if the filename stays the same.
+2. Click **Add New Sample Data** and select the files described below. Selecting another JSON file or image replaces the previous selection, even when the filenames match.
+3. Check **File Encoding** and click **Save**. Under **Select a scenario**, find the new scenario, select **Load**, and confirm.
+4. When loading finishes, verify the base event template, level order, batch marker, and attributes of each recipe. Open the batch panel and check its events, chart data, and stage windows.
+
+| Upload field | Requirements |
+| --- | --- |
+| JSON File | Select one `.json` file. Its filename must exactly match `info.file`. |
+| Image File | Select one cover image in PNG, JPG, JPEG, GIF, or WebP format. |
+| CSV File(s) | Select the files referenced by the configuration. This field accepts `.csv`, `.csv.gz`, `.gz`, and `.zip` archives containing CSV files. Extract the complete scenario ZIP first and select each part separately. |
+
+IDMP detects the file encoding by default. An explicit encoding applies to both the JSON file and all uncompressed CSV files in the upload. CSV files inside archives must use UTF-8.
+
+### 14.9.1.3 Unload a scenario and check retained recipes
+
+Select **Unload** from the scenario card menu and confirm. IDMP removes the elements created by the scenario and their associated data, then drops the sample databases. Use dedicated databases for sample scenarios and keep production data separate.
+
+| Recipe origin | After unloading the original scenario | When loading the downloaded copy |
+| --- | --- | --- |
+| Created by the original scenario, never edited or reused by another scenario | Removed | IDMP recreates the recipe with a new ID. |
+| Created manually or already present before loading | Retained | IDMP reuses the recipe if its name and definition match. |
+| Edited, renamed, or reused by another scenario after loading | Retained | IDMP looks up the packaged name. It creates a missing recipe and rejects a conflicting definition under the same name. |
+
+Record which recipes remain after unloading. Compare that list with the list after reloading to distinguish a newly created recipe from one that IDMP reused.
 
 ## 14.9.2 Configuration Guide (JSON)
+
+Use the JSON file from a downloaded scenario as a starting point. Keep the templates, analyses, and data files that the scenario references.
 
 ### 14.9.2.1 Overall Structure
 
@@ -28,13 +63,19 @@ Installation packages and Docker images no longer ship a standalone `tda-generat
   "databases": [],
   "enumerations": [],
   "templates": [],
-  "trees": {}
+  "trees": {},
+  "relationships": [],
+  "eventTemplates": [],
+  "processRecipes": [],
+  "events": []
 }
 ```
 
+This outline shows the top-level fields. Use `templates` and `trees` to define element templates and the element tree. Optional fields include `relationships` for links between elements, `eventTemplates` and `processRecipes` for event templates and process recipes, and `events` for events referenced by panels. A download can also include `timeEncoding` for relative timestamps.
+
 ### 14.9.2.2 info - Sample Data Scenario Information
 
-Used only for display in the IDMP UI.
+The `info` object identifies the scenario and specifies its configuration file and cover image.
 
 ```json
 {
@@ -46,11 +87,15 @@ Used only for display in the IDMP UI.
 }
 ```
 
-- name: Scenario name (must be unique in the sample data list)
-- description: Scenario description
-- file: Must match the filename
+- `id` is the required scenario identifier. A copy can keep the original value.
+- `name` is required and must be unique in the sample data list.
+- `description` is an optional description of the scenario.
+- `file` is the required JSON filename, including its extension.
+- `image` specifies the cover image filename. If omitted, IDMP uses the uploaded image filename.
 
 ### 14.9.2.3 datasource — TDengine Connection
+
+When uploading a scenario in the Admin Console, you can omit `datasource` entirely. Before loading the scenario, check that the first TDengine connection configured in the target environment is available. IDMP uses that connection and excludes its password and token from scenario downloads.
 
 ```json
 {
@@ -71,7 +116,7 @@ Used only for display in the IDMP UI.
 }
 ```
 
-- db: TDengine connection details
+- `db` holds the TDengine connection details. The Admin Console fills in the local connection settings at load time.
 - max_active: Maximum active connections in pool
 - min_idle: Minimum idle connections in pool
 - Other parameters refer to TDengine JDBC connection pool documentation
@@ -454,30 +499,88 @@ This section:
 - Automatically creates sub-tables
 - Automatically binds TAG values
 
+#### Element relationships
+
+Define links between elements in the top-level `relationships` array. Each endpoint, `from` or `to`, is an array of literal element names relative to the scenario root. Omit the root name. An empty array `[]` refers to a visible root. If the root is hidden, start with the first actual element and supply at least one name.
+
+This example assumes that both North and South contain a pump named Pump. The `type` field names a relationship enumeration and `value` names an entry in it. Define outgoing and incoming values as an adjacent pair and specify the outgoing link once.
+
+```json
+{
+  "enumerations": [
+    {
+      "name": "Water Supply",
+      "code": "water_supply",
+      "valueType": "Relationship",
+      "values": [
+        { "name": "Supplies", "value": "1", "relationshipDirection": "OUTGOING" },
+        { "name": "Supplied by", "value": "2", "relationshipDirection": "INCOMING" }
+      ]
+    }
+  ],
+  "relationships": [
+    { "from": ["North", "Pump"], "to": ["South", "Pump"], "type": "Water Supply", "value": "Supplies" }
+  ]
+}
+```
+
 ### 14.9.2.9 panels / analyses - Element Name References in Panels and Analyses
 
 Beyond the data model, sample data can also preload panels, dashboards, and analyses, defined with the `panels`, `dashboards`, and `analyses` fields under a template entry in `templates` or under a tree node in `trees`.
 
-Because elements do not exist yet when the configuration file is written, these configurations reference elements and templates by **name**, resolved to actual IDs during loading:
+During loading, IDMP resolves element and template references to IDs in the target environment. Use a short element name if it is unique in the scenario. For duplicate names, use a full path starting with `/`.
 
-- Reference fields take names: `rootElementId` and `elementTemplate.rootElement` take an element name; `elementTemplate.id` and `otherElementTemplateId` take a template name.
-- Expression references: fields such as `attributeExpression`, `expression`, and `filter` use the `<element name>|attributes['<attribute name>']` syntax to reference attributes of other elements.
-- `#ELEMENT_NAME` placeholder: `#ELEMENT_NAME` in `name` and `fileName` is replaced with the owning element's name.
+- Use an element name or path in `rootElementId` and `elementTemplate.rootElement`. Use a template name in `elementTemplate.id` and `otherElementTemplateId`.
+- In `attributeExpression`, `expression`, and `filter`, use `<element name>|attributes['<attribute name>']` to reference an attribute of another element.
+- IDMP replaces `#ELEMENT_NAME` in `name` and `fileName` with the owning element's name.
 
 ```json
-"analyses": [
-  {
-    "name": "Vehicle statistics",
-    "elementTemplate": {
-      "id": "Vehicle",
-      "rootElement": "Vehicle Scenario"
-    },
-    "rootElementId": "Vehicle Scenario"
-  }
-]
+{
+  "analyses": [
+    {
+      "name": "Vehicle statistics",
+      "elementTemplate": {
+        "id": "Vehicle",
+        "rootElement": "Vehicle Scenario"
+      },
+      "rootElementId": "Vehicle Scenario"
+    }
+  ]
+}
 ```
 
-Note: element names referenced by panels or analyses must be unique within the scenario; a duplicate or missing name causes the load to fail.
+Include a visible scenario root in a full path and omit a hidden root. Encode each name separately. Use `%20` for a space, `%2F` for a slash within a name, and `%25` for a percent sign. Keep the `/` separators between names. When editing a download, preserve the generated paths and escaping.
+
+#### Panel events and batch references
+
+The top-level `events` array stores events referenced by panels. This excerpt shows how an event refers to elements, an analysis, and a template under the visible root Plant. Keep the other event fields in the downloaded file, including timestamps and results.
+
+```json
+{
+  "events": [
+    {
+      "id": 101,
+      "name": "North pump running",
+      "elementId": "/Plant/North/Pump",
+      "relatedElementIds": ["/Plant/South/Pump"],
+      "analysisId": "Run Monitor",
+      "templateId": "Run Event"
+    }
+  ]
+}
+```
+
+| Field | Value |
+| --- | --- |
+| `events[].id` | An integer unique within the package. Panel `eventIds` and batch `analysisState.batches[].events[].eventId` refer to this number. |
+| `elementId`, `relatedElementIds` | The owning element's name or full path and an array of related element names or paths, respectively. Use these fields directly. |
+| `analysisId`, `templateId` | The name of the analysis on the owning element and the event template name, respectively. |
+
+For batch events imported from CSV, keep `"analysisId": "analysis-manu-demo"` and the event template name in `templateId`. IDMP binds the events to an internal analysis on the target element and restores the batch number, stage, and other attributes by template attribute name. You do not need to create a real-time analysis with that name.
+
+For example, a panel with `"eventIds": [101]` and a batch entry with `"eventId": 101` both refer to the event above. IDMP assigns a new event ID at load time and updates the references. Keep the number when renaming an event. If the number changes, update every reference. Adding an unreferenced entry to `events` alone does not import that event.
+
+A scenario download retains only events and relationships that IDMP can resolve within the scenario. When exporting elements as a ZIP file through **Admin Console → Import/Export**, an error can indicate that an event belongs to an element outside the selection. Include that element or remove the panel's reference to the event and export again.
 
 #### Relative Encoding of Time Fields
 
@@ -546,7 +649,63 @@ Relative encoding applies to `eventTime`, paired `startTime` / `endTime`, `fromT
 
 For backward compatibility, numeric timestamps in configurations without `timeEncoding` are still interpreted as absolute times. A legacy `history_window` can still be loaded. During download, the system first converts the related times to relative encoding and then removes `history_window` from the downloaded configuration, so that historical backfill phase is not run after the configuration is loaded again.
 
-### 14.9.2.10 Full Example
+For each batch, IDMP determines the time origin from the supertables of the elements that own its events. Version 2 uses `batchKey` to match the batch to its `stageWindows` in top-level and nested columns. If multiple tables have the same time anchor and main write start time, their windows can move together. If the batch is empty, an event owner cannot be resolved, or the origins disagree, the batch and stage windows retain their absolute timestamps. IDMP does not substitute the panel owner's time origin. Individual events with a known origin still follow their own tables.
+
+### 14.9.2.10 Event templates, process recipes, and batch charts
+
+Merge the following fields into the top level of a scenario file. The example defines an event template and a two-level recipe. Batch ID identifies the batch, and Unit groups events within it.
+
+```json
+{
+  "eventTemplates": [
+    {
+      "name": "Production Batch",
+      "allowExtension": true,
+      "attributes": [
+        { "name": "Batch ID", "valueType": "Varchar", "valueLength": 64 },
+        { "name": "Unit", "valueType": "Varchar", "valueLength": 64 }
+      ]
+    }
+  ],
+  "processRecipes": [
+    {
+      "name": "Production Recipe",
+      "baseTemplate": "Production Batch",
+      "levels": [
+        { "attributeId": "Batch ID", "levelType": "BATCH" },
+        { "attributeId": "Unit", "levelType": "UNIT" }
+      ]
+    }
+  ]
+}
+```
+
+- Use `eventTemplates` to define event templates and attributes. Enable **Allow Extension** to make a custom base template selectable in the recipe editor. For inheritance, define parents first and list their names in the child's `baseTemplates`. IDMP does not add missing attributes to an existing template with the same name. Check its parents, attribute names, and types before loading.
+- Set `baseTemplate` to the base event template name. Each `levels[].attributeId` names an attribute of that template. If a level has a specific event template, set `template` to its name.
+- List `levels` from top to bottom. Exactly one `BATCH` must appear in the first or second row. An optional `ORDER` can precede it. A `UNIT` must follow it. Additional levels can be `OPERATION` and then `PHASE`, in order. Only rows after `PHASE` can omit the level type.
+
+When you download a loaded scenario, IDMP uses the load record to determine which recipes the scenario owns. It exports the current definitions of those recipes. For recipes that the scenario reused or that a user later edited, the package keeps the original scenario definitions and omits subsequent user edits. Recipes you create manually are not included automatically, even if they use the same event template. To include one, add its definition to `processRecipes` in the downloaded JSON and include the required event templates as shown above.
+
+For older scenarios whose load records lack ownership information, IDMP also matches recipes through batch panels, workbench charts, and event templates. Review the recipes and workbench settings in `processRecipes` before sharing the package. The package omits recipe event filters (`filters` and `filterTree`). Reusing an existing recipe preserves its filters.
+
+#### Elements and attributes in batch charts
+
+Set `analysisState.recipe` on a batch panel to the recipe name. A recipe can include its workbench configuration in `workbenchTemplate`. In either configuration, each entry in `columns[].charts[]` uses `elementId` to identify a scenario element and `attributeId` to identify an attribute on that element.
+
+This excerpt shows the reference fields of one chart. If the pump in North has a Temperature attribute under both Process and Environment, use an attribute path to select the process temperature.
+
+```json
+{
+  "elementId": "/Plant/North/Pump",
+  "attributeId": "/Process/Temperature"
+}
+```
+
+Start the attribute path at the top of the attribute tree. Omit the element path. A short attribute name is sufficient if it is unique on that element. The same element reference rules apply to nested columns and `binding.anchorElementId`.
+
+If loading reports a conflicting recipe, compare the base template, description, categories, level order, level types, attributes, and bound templates. To keep both definitions, rename the recipe in the package and update its references in the batch panels.
+
+### 14.9.2.11 Full Example
 
 <details>
 <summary>Expand to view the complete JSON example</summary>
@@ -1229,9 +1388,11 @@ For backward compatibility, numeric timestamps in configurations without `timeEn
 
 ## 14.9.3 Usage Recommendations
 
+Before deploying a scenario in another environment, download, upload, and load a copy in an isolated environment.
+
 - One JSON file per sample scenario
 - Use consistent prefixes for template names
-- Panels and analyses are linked by element name; keep referenced element names unique
+- For duplicate names, use the full paths from the download and verify that each reference still points to the intended element
 - Control child table count when using continuous data generation
 - To show historical trends on a recent timeline, configure `history_window` on the super table; if it overlaps the table-level `start_timestamp`, the system continues the main write from the earlier start instead of running a separate history backfill
 - Always confirm the environment before running cleanup operations
