@@ -72,7 +72,7 @@ After turning on the switch, fill in the following fields:
 | --------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Tenant ID**               | Yes                               | The Microsoft Entra tenant (directory) ID, shown as **Directory (tenant) ID** on the app registration overview page                                                                                                                              |
 | **Client ID**               | Yes                               | The client ID (application ID) of the application (service principal), shown as **Application (client) ID** on the app registration overview page                                                                                                |
-| **Scope**                   | Yes                               | The scope parameter for token requests. For direct access to Azure OpenAI, use `https://cognitiveservices.azure.com/.default`. For an internal LLM proxy, use the audience registered for that proxy (its resource URI followed by `/.default`). |
+| **Scope**                   | Yes                               | The scope parameter for token requests. Client-credentials flows require the `/.default` suffix: for direct access to Azure OpenAI, use `https://cognitiveservices.azure.com/.default`; for an internal GenAI proxy, enter the audience URI registered for that proxy plus `/.default` (e.g. `api://bss-daia-cwydap-apim-genai-proxy-tst/.default`). When a single `api://` or `https://` resource URI without `/.default` is entered, the backend appends `/.default` automatically. |
 | **Client Secret**           | Either/or                         | The client secret of the service principal, encrypted at rest                                                                                                                                                                                    |
 | **Certificate**             | Either/or                         | The PEM content of the service principal certificate (public part), starting with `-----BEGIN CERTIFICATE-----`                                                                                                                                  |
 | **Certificate Private Key** | Required when using a certificate | The PEM private key paired with the certificate, encrypted at rest. When authenticating with a certificate, it must be entered together with the certificate.                                                                                    |
@@ -85,19 +85,31 @@ Credential rules:
 - The private key must match the certificate, otherwise the token request fails.
 - The client secret and the private key are sensitive values. They are encrypted at rest and no longer shown in plain text after saving.
 - Click **Test Connection** to verify the credentials. When no API key is entered, the test acquires a token first and then checks endpoint connectivity and the model list.
+- IDMP supports only the **service-principal (client-credentials)** flow (client secret or certificate-signed assertion). Interactive user login (for example Azure CLI / `az login`) and managed identities are **not** supported. Ensure the app registration has been granted application permission and admin consent for the target audience (Azure OpenAI or the corporate GenAI proxy), and that the proxy accepts client-credentials requests from that service principal.
 
 :::note
 The Entra token endpoint must belong to the same cloud as the tenant. For Microsoft Azure operated by 21Vianet, set **Token Endpoint** to `https://login.partner.microsoftonline.cn/{tenant}/oauth2/v2.0/token`.
 :::
 
 :::tip Azure OpenAI-style endpoints
-When connecting directly to Azure OpenAI or to an Azure API Management GenAI gateway, fill in **API Version** in addition to the Entra credentials:
+When connecting to an Azure OpenAI-style endpoint (including direct Azure OpenAI or an Azure API Management GenAI proxy), fill in **API Version** in addition to the Entra credentials:
 
 - Set **API URL** to the gateway base, for example `https://<resource>.openai.azure.com` or `https://<gateway>/genai-proxy/v1`.
 - Set **API Version** to the `api-version` the gateway requires, for example `2025-04-01-preview`.
 - The model name must be the deployment name; it is used verbatim in the request path.
 
 IDMP then sends requests to `{API URL}/openai/deployments/{model}/chat/completions?api-version={API Version}`. Leave **API Version** blank for standard OpenAI-compatible endpoints.
+:::
+
+:::warning Troubleshooting Entra token acquisition failures
+Token requests are issued by the IDMP ai-agent backend. Troubleshoot in this order:
+
+1. **Outbound connectivity (test from the IDMP backend container/host, not a workstation)**: verify DNS resolves `login.microsoftonline.com` and port 443 is reachable directly or through the corporate outbound proxy. Run `curl -v --max-time 10 -o /dev/null -w '%{time_namelookup} %{time_connect} %{time_appconnect} %{http_code}\n' https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token` to see which phase stalls; stalling at connect/TLS points to network, firewall, or TLS trust issues.
+2. **Proxy and certificates**: if the backend requires an outbound proxy, inject `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` into the ai-agent process environment (make sure `NO_PROXY` does not accidentally include Microsoft login domains). If the corporate proxy uses a private CA, ensure the backend trusts that CA.
+3. **Configuration and consent**: verify the tenant ID, client ID, client secret/certificate, scope (`<resource-uri>/.default`), and that the token endpoint matches the tenant cloud. Confirm the app registration is granted the target proxy audience and accepted by the proxy.
+4. **Use the error code**: **Test Connection** and the AI Assistant distinguish `entra_token_unreachable` (token endpoint unreachable or timed out — check network/proxy/TLS/endpoint) from `entra_token_rejected` (Entra rejected the request — check tenant/client/credential/scope/consent). Error diagnostics include the token endpoint host, the scope actually sent, attempt count, total elapsed time, and a redacted OAuth error summary; secrets and access tokens are never included.
+
+Each token request times out after about 30 seconds, and transient failures are retried once (about 61 seconds total). Deterministic OAuth 4xx rejections are not retried.
 :::
 
 ## 8.1.3 Two Model Configuration

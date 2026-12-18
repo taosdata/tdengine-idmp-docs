@@ -72,7 +72,7 @@ AI 连接在**管理后台 → Agentic AI → 连接**中管理。
 | -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **租户 ID**    | 是             | 即 Tenant ID，Microsoft Entra 租户（Directory）的 ID，可在应用注册页面的**目录（租户）ID** 处查看                                                                                    |
 | **客户端 ID**  | 是             | 即 Client ID（应用程序 ID），应用程序（服务主体）的客户端 ID，可在应用注册页面的**应用程序（客户端）ID** 处查看                                                                      |
-| **作用域**     | 是             | 即 scope，令牌请求的 scope 参数。直连 Azure OpenAI 时为 `https://cognitiveservices.azure.com/.default`；对接内部 LLM 代理时，填写为该代理注册的受众地址（资源 URI 加 `/.default`）。 |
+| **作用域**     | 是             | 即 scope，令牌请求的 scope 参数。客户端凭据流程需以 `/.default` 结尾：直连 Azure OpenAI 时为 `https://cognitiveservices.azure.com/.default`；对接内部 GenAI 代理时填写该代理注册的受众 URI 加 `/.default`（例如 `api://bss-daia-cwydap-apim-genai-proxy-tst/.default`）。仅填写单个 `api://` 或 `https://` 资源 URI（不带 `/.default`）时，后端会自动补全 `/.default`。 |
 | **客户端密钥** | 二选一         | 即 Client Secret，服务主体的客户端密钥，在应用注册页面的**证书和密码**中创建，加密存储                                                                                               |
 | **证书**       | 二选一         | 即 Certificate，服务主体证书的 PEM 内容（公开部分），以 `-----BEGIN CERTIFICATE-----` 开头                                                                                           |
 | **证书私钥**   | 使用证书时必填 | 即 Private Key，与证书配对的 PEM 私钥，加密存储。使用证书认证时，必须与证书同时填写。                                                                                                |
@@ -85,19 +85,31 @@ AI 连接在**管理后台 → Agentic AI → 连接**中管理。
 - 私钥必须与证书配对，否则令牌请求会失败。
 - 客户端密钥和私钥属于机密信息，加密存储，保存后不再显示明文。
 - 可点击**测试连接**验证凭据是否有效。未填写 API 密钥时，测试会先获取令牌再检查端点的连通性与模型列表。
+- IDMP 仅支持**服务主体（client-credentials）**流程（客户端密钥或证书签名断言），**不支持** Azure CLI/交互式用户登录或托管身份。请确认该应用注册已对目标受众（Azure OpenAI 或客户 GenAI 代理）授予应用权限并完成管理员同意，且代理允许由该服务主体身份发起 client-credentials 请求。
 
 :::note
 Entra 令牌端点必须与租户所在的云环境一致。由世纪互联运营的 Microsoft Azure 请将**令牌端点**设置为 `https://login.partner.microsoftonline.cn/{tenant}/oauth2/v2.0/token`。
 :::
 
 :::tip Azure OpenAI 风格端点
-直连 Azure OpenAI 或对接 Azure API Management 的 GenAI 网关时，除了 Entra 凭据，还需要填写 **API 版本**：
+对接 Azure OpenAI 风格端点（包括直连 Azure OpenAI 或 Azure API Management 的 GenAI 代理）时，除了 Entra 凭据，还需要填写 **API 版本**：
 
 - **API URL** 填到网关基址为止，例如 `https://<resource>.openai.azure.com` 或 `https://<gateway>/genai-proxy/v1`；
 - **API 版本** 填该网关要求的 `api-version`，例如 `2025-04-01-preview`；
 - **模型名称** 必须是部署名（deployment name），它会原样出现在请求路径中。
 
 填写后 IDMP 会把请求发往 `{API URL}/openai/deployments/{模型}/chat/completions?api-version={API 版本}`。标准 OpenAI 兼容端点不要填写 **API 版本**。
+:::
+
+:::warning 排查 Entra 令牌获取失败
+令牌请求由 IDMP 的 ai-agent 后端发起，请按以下顺序排查：
+
+1. **出站链路（在 IDMP 后端容器/主机内验证，而非工作站）**：确认 DNS 可解析 `login.microsoftonline.com`，且 443 端口直连或经企业出站代理可达。可用 `curl -v --max-time 10 -o /dev/null -w '%{time_namelookup} %{time_connect} %{time_appconnect} %{http_code}\n' https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token` 观察耗时阶段；若卡在 connect/tls 则说明链路、防火墙或 TLS 信任存在问题。
+2. **代理与证书**：若后端需要出站代理，请把 `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` 注入 ai-agent 进程环境（注意 `NO_PROXY` 不要错误包含微软登录域名）；若企业代理使用私有 CA，请确保后端信任该 CA。
+3. **配置与授权**：确认租户 ID、客户端 ID、客户端密钥/证书、作用域（`<resource-uri>/.default`）、令牌端点云环境与租户一致；确认应用注册已获目标代理受众授权并被对方代理接受。
+4. **按错误码区分**：**测试连接**或 AI 助手会区分 `entra_token_unreachable`（令牌端点不可达或超时，排查网络/代理/TLS/端点）与 `entra_token_rejected`（Entra 拒绝了请求，排查租户/客户端/凭据/scope/授权）；错误信息包含令牌端点主机、实际发送的 scope、尝试次数与总耗时，以及脱敏后的 OAuth 错误摘要，不会包含密钥或访问令牌。
+
+单次令牌请求超时约 30 秒，临时性失败会重试一次（总耗时上限约 61 秒）；确定性的 OAuth 4xx 拒绝不会重试。
 :::
 
 ## 8.1.3 双模型配置
