@@ -49,6 +49,8 @@ IDMP 的正常运行，依赖指定版本的 Java 环境。在安装过程中，
    - Java 版本过低，请安装 Java 21 或更高版本。
    - 满足要求的 Java 已安装，但安装程序没有找到，可以通过创建软链接的方式来解决，例如：`ln -s /path/to/your-java-executable /usr/local/bin/java`，如果系统中存在多个 Java 版本，请注意 PATH 的优先级。在以上报错信息中，会打印 PATH 的搜索路径，请您确保满足要求的 Java 可执行文件在 PATH 中的优先级最高。
 
+如果 Windows 首次安装中断，请重新运行安装程序并选择相同的安装目录。保留数据目录中的 `.idmp-h2-init-pending` 标记。如果尚未建库，安装器会按所选目录重新生成路径配置。安装完成后，确认 `application.yml` 中的 `tda.data-dir` 指向所选目录下的 `data\idmp`。
+
 ## 14.3.2.3 配置
 
 TDengine IDMP 依赖 TDengine TSDB-Enterprise 3.4.1.7+。在启动 TDengine IDMP 之前，请配置 TDengine TSDB-Enterprise 连接。用编辑器打开 TDengine IDMP 的配置文件，默认位于：
@@ -251,7 +253,7 @@ sc.exe stop tdengine-idmp-h2
 <Tabs>
 
 <TabItem label="Linux/macOS 系统" value="unix">
-可以通过如下命令卸载 TDengine IDMP 服务：
+如需卸载并删除安装目录、数据和配置，请确认不再需要这些文件后执行以下命令。
 
 ```bash
 rmidmp -e yes
@@ -262,6 +264,10 @@ rmidmp -e yes
 ```bash
 rmidmp -e no
 ```
+
+保留数据时，脚本只清理已知的程序文件和目录，保留自定义顶层目录。若数据路径、路径中的软链接或 H2 文件位于待删除目录，脚本会在停止服务前退出。请按下文的 TAR 升级检查步骤核对路径。
+
+如果 Java 或应用包损坏，脚本无法读取 YAML 时会保留安装文件，仅移除服务和命令链接。请先核实数据位置，再处理剩余文件。
 
 如果是通过 **rpm** 方式安装（Linux 系统），请使用如下命令卸载：
 
@@ -288,10 +294,49 @@ dpkg -r tdengine-idmp
 
 ## 14.3.2.6 升级说明
 
+原地升级时，内嵌 H2 继续使用原账号和密码。禁止空白字符的规则仅适用于新设置的托管密码。即使旧密码含空白字符，也请保留原凭据文件，不要手动去除空格或重新生成密码。
+
+**原生安装配置更新**
+
+Linux、macOS 和 Windows 安装程序按配置项更新默认路径、后端端口、TLS 开关和本机事件地址。指定访问地址时，安装程序只调整 `tda.server-url` 中的默认地址。密码、注释或其他字段中即使包含相同的路径或端口，也会保持原文。
+
+**Windows 升级时配置更新失败**
+
+请保留安装目录下的 `_idmp_config_upgrade_backup`，检查目录权限、可用空间和文件占用情况，在原目录重新运行安装程序。
+
+- 如果存在 `ready`，原配置尚未完整写回，重试时安装程序会复用该副本。
+- 如果只有 `restored`，原配置已写回。遇到 YAML 解析错误时，请修正 `idmp\config\application.yml` 后重试。安装程序会保留修正。若当前文件丢失，安装程序会使用保留的副本。
+- 不要从 `copying` 复制文件覆盖当前配置。
+
+**macOS PKG 升级**
+
+在原目录安装新版 PKG 即可沿用原有数据库凭据。安装程序在解包前保存 `config/application.yml` 和 `service/tdengine-idmp-backend.env`，解包后自动写回。若安装中断，请保留 `/var/lib/tdengine-idmp/pkg-upgrade`，排除权限或文件占用问题后重新运行 PKG。
+
+**Linux 安装包升级**
+
+从 2.0.4.5 等旧版 DEB 首次升级时，请将新版本的 `.deb` 和同名的 `.deb.sh` 放在同一目录，用 `sudo bash ./安装包名.deb.sh` 启动升级。脚本会先保存后端环境配置和 `application.yml`，再调用 `dpkg`，无需重新输入数据库密码。直接运行 `dpkg -i` 时，旧版卸载脚本可能先删除包含自定义密码的环境文件。完成此次升级后，后续版本可直接使用 `dpkg -i`。
+
+如果 DEB 已还原原有配置，但后续安装步骤失败，请检查并修正 `config/application.yml` 和 `service/tdengine-idmp-backend.env`，然后执行 `sudo dpkg --configure tdengine-idmp`。每份配置快照只在成功还原时使用一次，重试会保留此后对文件所做的修改。
+
+DEB 和 TAR 支持上述两个配置文件使用绝对或相对软链接，包括指向 `service/site.env` 的链接。升级前请确认各级链接可用，并自行维护外部配置的路径、端口和 URL。建议将自定义文件放在安装目录外。
+
+- 若 `.deb.sh` 或 TAR 在升级前提示目标与程序文件冲突，请先将目标移至独立目录并更新链接，再重试。
+- 若 DEB 配置阶段提示目标不可用或文件冲突，请保留提示中的暂存文件，排除冲突或恢复挂载后执行 `sudo dpkg --configure tdengine-idmp`。
+
+RPM 升级使用 `sudo rpm -Uvh ./安装包名.rpm`。使用 TAR 包时请沿用原安装路径和参数。如果首次安装因 H2 密码文件无效而退出，请修正文件后重新运行安装程序。
+
+**TAR 升级前的数据目录检查**
+
+TAR 升级和保留数据卸载共用目录检查。脚本核对原 `config/application.yml` 中的目录、`service/tdengine-idmp-backend.env` 中的数据路径变量和每一级软链接。如果路径经过待清理目录，或其中存在 H2 库文件或凭据，脚本会停止清理。
+
+看到 `TAR upgrade stopped before cleanup` 或 `Uninstall stopped before cleanup` 时，请检查上述配置、软链接、挂载和访问权限。路径变量请使用单行固定值。脚本不会执行环境文件中的命令。
+
+确需迁移时，停止后端和 H2，将整个数据目录连同隐藏文件和原权限迁至程序目录之外，更新 `tda.data-dir` 和相关路径，确认可用后再重试。请勿只移动数据库文件或删除凭据。
+
 TDengine IDMP 推荐使用安装脚本进行升级。安装脚本会自动检测现有安装环境，并根据实际情况选择升级模式，确保用户数据和配置文件安全。具体说明如下：
 
 - **升级模式自动检测：** 安装脚本会自动判断是否为升级安装。
-- **数据与配置保护：** 在升级模式下，安装脚本不会覆盖或修改以下目录及其内容：
+- **数据与配置保护**。升级时请关注以下目录，配置项的更新规则见上文。
 
 <Tabs>
 <TabItem label="Linux/macOS" value="unix">
@@ -312,7 +357,7 @@ TDengine IDMP 推荐使用安装脚本进行升级。安装脚本会自动检测
 </TabItem>
 </Tabs>
 
-- **仅更新程序文件：** 升级时仅更新核心程序文件和依赖，确保新版本功能可用，用户数据和配置保持不变。
+- **程序文件更新**。升级更新程序、依赖和随包提供的服务配置，保留用户数据及数据库凭据。
 - **首次安装：** 如果是首次安装，则会完整初始化所有目录和文件。
 
 :::info

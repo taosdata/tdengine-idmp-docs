@@ -60,7 +60,7 @@ TDengine EasyUse 将上述工作压缩为**一句自然语言**：客户或售�
 |**操作系统**|Linux（推荐）、macOS，或 Windows + WSL|
 |**权限**|Linux 需 root；Windows 需管理员权限（用于 All-in-One 部署）|
 |**CPU**|x64，arm 且支持 AVX2（TDgpt 依赖）|
-|**端口**|6042、6030、6038、6055、6060|
+|**端口**|6042、6030、6055、6060|
 
 ---
 

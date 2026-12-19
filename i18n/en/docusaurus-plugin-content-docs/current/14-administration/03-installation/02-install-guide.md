@@ -49,6 +49,8 @@ IDMP requires a supported Java runtime. During installation, the script checks w
    - The Java version is too low. Install Java 21 or later.
    - A qualifying Java is installed but not found first on `PATH`. Create a symlink as above, and ensure the correct Java executable has the highest priority on `PATH`. The error message prints the search path used by the installer.
 
+If the first Windows installation stops unexpectedly, rerun the installer and select the same installation directory. Keep the `.idmp-h2-init-pending` marker in the data directory. If no database exists yet, the installer regenerates paths for the selected directory. After installation, verify that `tda.data-dir` in `application.yml` points to `data\idmp` under that directory.
+
 ## 14.3.2.3 Configure the TSDB connection
 
 TDengine IDMP requires TDengine TSDB-Enterprise 3.4.1.7 or later. Before starting IDMP, configure the TDengine TSDB-Enterprise connection. Open the IDMP configuration file with a text editor. The default location is:
@@ -257,7 +259,7 @@ By default, the TDengine IDMP service listens on:
 
 <TabItem label="Linux/macOS" value="unix">
 
-Uninstall TDengine IDMP:
+To uninstall and delete the installation directory, data and configuration, first confirm that you no longer need these files.
 
 ```bash
 rmidmp -e yes
@@ -268,6 +270,10 @@ To keep data, logs, and configuration:
 ```bash
 rmidmp -e no
 ```
+
+When you keep data, the script removes only known program files and directories. It preserves custom top-level directories. If a data path, a link along that path or an H2 file is in a directory scheduled for removal, the script exits before stopping services. Follow the TAR upgrade checks below.
+
+If a missing or damaged Java runtime or application package prevents the script from reading YAML, it leaves the installed files in place and removes only services and command links. Verify the data location before cleaning up the remaining files.
 
 If installed with **rpm** (Linux):
 
@@ -293,10 +299,49 @@ Double-click `C:\TDengine\idmp\unins000.exe` and follow the uninstall wizard.
 
 ## 14.3.2.6 Upgrade TDengine IDMP
 
+In-place upgrades reuse the existing H2 username and password. The whitespace restriction applies only to new managed passwords. If the original password contains whitespace, keep the credential files unchanged. Do not trim or regenerate the password.
+
+**Native installation settings**
+
+On Linux, macOS and Windows, setup updates default paths, backend ports, the TLS switch and local event URLs by configuration key. If you specify a public URL, setup changes only the default address in `tda.server-url`. Passwords, comments and unrelated fields retain their original text even if they contain the same paths or ports.
+
+**Configuration failures during Windows upgrades**
+
+Keep `_idmp_config_upgrade_backup` under the installation directory. Check permissions, free space and file locks, then rerun setup in the same directory.
+
+- If `ready` exists, setup has yet to finish copying the original configuration back. Setup reuses that copy on retry.
+- If only `restored` exists, setup has copied the configuration back. For YAML errors, correct `idmp\config\application.yml` and retry. Setup keeps your edits and uses the saved copy if the live file is missing.
+- Do not overwrite the live configuration with files from `copying`.
+
+**macOS PKG upgrades**
+
+Install the new PKG in the same directory to keep your database credentials. Setup saves `config/application.yml` and `service/tdengine-idmp-backend.env` before unpacking and puts them back afterwards. If installation stops, keep `/var/lib/tdengine-idmp/pkg-upgrade`, resolve any permission or file lock issues and rerun the PKG.
+
+**Linux package upgrades**
+
+For the first upgrade from an older DEB such as 2.0.4.5, place the new `.deb` and its matching `.deb.sh` in the same directory and run `sudo bash ./package-name.deb.sh`. The script saves the backend environment and `application.yml` before calling `dpkg`. You do not need to reenter the database password. Running `dpkg -i` directly can let the old removal script delete the environment file containing a custom password. After this upgrade, you can use `dpkg -i` for subsequent upgrades.
+
+If installation fails after the DEB has restored your configuration, check and correct `config/application.yml` and `service/tdengine-idmp-backend.env`, then run `sudo dpkg --configure tdengine-idmp`. The installer discards each configuration snapshot after applying it successfully, so retrying preserves subsequent edits.
+
+DEB and TAR upgrades support absolute and relative symbolic links for both files, including links to `service/site.env`. Check every link before upgrading and maintain the paths, ports and URLs in external files yourself. Prefer a location outside the installation directory.
+
+- If `.deb.sh` or TAR reports a conflict with a program file before upgrading, move the target to a separate directory and update the link before retrying.
+- If DEB reports a missing target or a file conflict during configuration, keep the staged files, resolve the conflict or restore the mount and run `sudo dpkg --configure tdengine-idmp`.
+
+For RPM packages, use `sudo rpm -Uvh ./package-name.rpm`. For TAR packages, reuse the original path and installation options. If the initial installation stops because the H2 password file is invalid, correct the file and rerun the installer.
+
+**Data directory checks before a TAR upgrade**
+
+TAR upgrades and uninstalls that keep data use the same checks. The script checks directory settings in the existing `config/application.yml`, path variables in `service/tdengine-idmp-backend.env` and every symbolic link along the data path. Cleanup stops if a data path passes through a directory scheduled for removal or if that directory contains H2 database files or credentials.
+
+If you see `TAR upgrade stopped before cleanup` or `Uninstall stopped before cleanup`, check those settings, symbolic links, mounts and permissions. Use single-line literal values for path variables. The script does not execute commands in the environment file.
+
+If you need to relocate the data, stop the backend and H2. Move the entire data directory outside the program directories, including hidden files, and preserve permissions. Update `tda.data-dir` and related paths, verify access and retry. Do not move database files alone or delete credentials.
+
 Use the official install script to upgrade. The script detects an existing installation and enters upgrade mode so user data and configuration remain safe:
 
 - **Automatic upgrade detection:** The script determines whether the run is an upgrade.
-- **Data and configuration protection:** In upgrade mode, the script does not overwrite or modify these directories:
+- **Data and configuration protection**. Check the following directories during upgrades. The configuration rules above apply.
 
 <Tabs>
 <TabItem label="Linux/macOS" value="unix">
@@ -317,7 +362,7 @@ Use the official install script to upgrade. The script detects an existing insta
 </TabItem>
 </Tabs>
 
-- **Program files only:** The upgrade updates program files and dependencies while leaving user data and configuration unchanged.
+- **Program updates**. Setup updates program files, dependencies and packaged service settings while preserving user data and database credentials.
 - **Fresh install:** On a first install, all directories and files are initialized.
 
 :::info

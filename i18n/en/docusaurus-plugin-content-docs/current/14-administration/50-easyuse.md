@@ -60,7 +60,7 @@ Before starting deployment, prepare the following environment:
 |**Operating system**|Linux (recommended), macOS, or Windows + WSL|
 |**Permissions**|root on Linux; administrator privileges on Windows (required for All-in-One deployment)|
 |**CPU**|x64 or arm64 with AVX2 support (required by TDgpt)|
-|**Ports**|6042, 6030, 6038, 6055, 6060|
+|**Ports**|6042, 6030, 6055, 6060|
 
 ---
 
