@@ -149,7 +149,7 @@ IDMP stores the managed password in plaintext at `.idmp-h2/password` under `tda.
 
 If you customize `tda.data-dir`, keep the directory and every symbolic link along its path outside program directories such as `bin`, `standalone` and `tools`. Preserve the application files in the data directory even when you use MySQL or PostgreSQL.
 
-IDMP backups contain an instance identifier and exclude the password directory. Back up the entire `.idmp-h2` directory separately using encryption. Before restoring to another host, restore the matching directory and permissions. If the instance identifiers differ, verify the data volume and credential backup.
+IDMP backups contain an instance identifier and exclude the password directory. Back up the entire `.idmp-h2` directory separately using encryption. For cross-host restore: when the target is a managed instance (has `.idmp-h2/`), SQL logical packages from new backups use the target's managed credentials automatically and do not require the source `.idmp-h2`; physical `.mv.db` restore (old packages or when physical format is selected) requires matching instance identifiers, so restore the matching credential directory and permissions first. An unmanaged legacy target without credentials falls back to the bundled `.mv.db` automatically; to use SQL logical restore, pass the backend's actual H2 account and password. If the three H2 data sources use different accounts/passwords, SQL restore rebuilds all three databases with one shared target credential set; use `--h2-restore-format mvdb` / `-H2RestoreFormat mvdb` for physical `.mv.db` restore instead (requires matching instance identifiers).
 
 ## 14.2.5 Installation Directory
 
