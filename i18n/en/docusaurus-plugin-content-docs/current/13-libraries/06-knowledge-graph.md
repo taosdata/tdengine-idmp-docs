@@ -62,7 +62,7 @@ Taking knowledge points contained in the IDMP user manual as an example: **SPC m
 On top of that, any document a user uploads to the system is added to the current knowledge network. There are two sources:
 
 - **Global documents**: documents uploaded in **Libraries → Agentic AI → Documents** that do not belong to a specific element.
-- **Element documents**: documents uploaded in the [Related Documents](../03-data-modeling/01-elements.md#3111-related-documents) section of an element's **General** tab, such as equipment manuals, calibration reports, and alarm code tables.
+- **Element documents**: documents uploaded in the [Related Documents](../03-data-modeling/01-elements.md#311-what-is-an-element) section of an element's **General** tab, such as equipment manuals, calibration reports, and alarm code tables.
 
 The document types currently supported include PDF, Word, PowerPoint, Excel, Markdown and plain text, HTML, RTF, EPUB, and other common formats.
 

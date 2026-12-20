@@ -237,6 +237,39 @@ html[lang^="zh"] .markdown table th:first-child a {
   table-layout: fixed;
 }
 
+/* Chapter 3 — targeted column widths for two wide tables (Chinese and English).
+   3.3.2 relationship enumeration sets; 3.7.3 bulk modeling tools.
+   Scoped by Docusaurus doc ID so all other tables keep their existing sizing. */
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2),
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) {
+  table-layout: fixed;
+  width: 100%;
+}
+
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:nth-child(1) { width: 24%; }
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:nth-child(2) { width: 42%; }
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:nth-child(3) { width: 34%; }
+
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:nth-child(1) { width: 20%; }
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:nth-child(2) { width: 27%; }
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:nth-child(3) { width: 53%; }
+
+/* The Chinese locale normally keeps first-column cells on one line; allow wrapping in these two tables. */
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:first-child,
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) td:first-child,
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:first-child code,
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) td:first-child code,
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) th:first-child a,
+html[class~="docs-doc-id-data-modeling/object-relations"] .markdown > table:nth-of-type(2) td:first-child a,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:first-child,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) td:first-child,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:first-child code,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) td:first-child code,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) th:first-child a,
+html[class~="docs-doc-id-data-modeling/ontology-construction"] .markdown > table:nth-of-type(2) td:first-child a {
+  white-space: normal !important;
+}
+
 .DocSearch-Button {
   border-radius: 0.25rem !important;
   width: 28%;

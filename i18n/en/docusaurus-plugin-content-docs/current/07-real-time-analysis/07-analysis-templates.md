@@ -5,7 +5,7 @@ sidebar_label: RT Analysis Templates
 
 # 7.7 RT Analysis Templates
 
-An **RT analysis template** defines a reusable RT analysis rule — event generation, trigger, and calculations — as part of an [element template](../03-data-modeling/01-elements.md#316-element-templates). When an element is created from the template, all of its RT analysis templates are automatically instantiated, giving the new element a fully configured set of monitoring rules without any manual setup.
+An **RT analysis template** defines a reusable RT analysis rule — event generation, trigger, and calculations — as part of an [element template](../03-data-modeling/01-elements.md#315-element-templates). When an element is created from the template, all of its RT analysis templates are automatically instantiated, giving the new element a fully configured set of monitoring rules without any manual setup.
 
 ## 7.7.1 The RT Analysis Template Tab
 
