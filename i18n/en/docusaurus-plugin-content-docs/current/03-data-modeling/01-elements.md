@@ -26,7 +26,7 @@ After you select an element in the element tree, the **General tab** displays th
 | **Categories**       | One or more user-defined category tags used to group and filter elements                                                                       |
 | **Default Attribute**   | The attribute displayed by default when this element is shown in a summary view                                                                                 |
 | **Virtual Table Name** | The virtual table where this element's attributes reside; when the associated connection can be located, click to jump to the TSDB Data Explorer                                                 |
-| **Creation Time**   | The creation time of the element                                                                                                         |
+| **Create Time**   | The creation time of the element                                                                                                         |
 | **Altitude**       | The altitude of the physical asset. Together with latitude and longitude, it forms the location, used for map-based visualization                                                     |
 | **Latitude**       | The latitude of the physical asset                                                                                                         |
 | **Longitude**       | The longitude of the physical asset                                                                                                         |
@@ -51,7 +51,7 @@ To learn why an element can appear in multiple trees at once and how strong and 
 
 **Version**: View the version history of configuration changes to this element. This section appears in the General tab only after version control is enabled.
 
-**Root Element General Page Introduction**
+**System Introduction on the Root Element General Tab**
 
 The **General** tab of the root element of the element tree (the top-level **Elements** node in Explorer) displays the TDengine IDMP system introduction instead of the field form of a regular element. The introduction covers the product positioning, the asset tree/industrial ontology description, and core capabilities such as data ingestion, visualization and configuration, real-time analysis, event management, process analysis, AI-powered insights, Libraries, and collaboration and sharing.
 
@@ -216,11 +216,11 @@ After a template is created, its detail page shows the following tabs. Each tab 
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **General**         | The element-level settings described above                                                                                                                                                                                                                         |
 | **Attribute Template**     | The standard attribute set, including TDengine TSDB data reference bindings. See [Attribute Templates](./02-attributes.md#attribute-templates).                                                                                                                                               |
-| **Panel Template**     | Standard panels (trend charts, gauges, tables, and so on) automatically created for each element. See [Panel and Dashboard Templates](../04-visualization/07-panel-dashboard-templates.md).                                                                                                      |
+| **Panel Template**     | Standard panels (trend charts, gauges, reports, and so on) automatically created for each element. See [Panel and Dashboard Templates](../04-visualization/07-panel-dashboard-templates.md).                                                                                                      |
 | **RT Analysis Template**     | Reusable real-time analysis rules that run on every element of this type. See [RT Analysis Templates](../07-real-time-analysis/07-analysis-templates.md).                                                                                                                          |
 | **Dashboard Template**     | Standard dashboards automatically associated with each element. See [Panel and Dashboard Templates](../04-visualization/07-panel-dashboard-templates.md).                                                                                                                            |
 | **Notification Rule Template** | A set of notification rules defined on this template and automatically inherited by every element created from it. Includes contact points, non-repetition and resend intervals, escalation settings, and message templates; each rule can individually set "Enable notification rules when created from template". See [Notification Rule Template](../06-events/05-alerts-and-notifications.md#654-notification-rule-template). |
-| **Action Template**     | Actions defined on this template and automatically inherited by every element created from it, used to uniformly configure notification actions, Feishu tasks, IDMP tasks, agent tasks, and command actions for equipment of the same type. See [Action Templates](../13-libraries/04-action-templates.md).                                                |
+| **Action Template**     | Actions defined on this template and automatically inherited by every element created from it, used to uniformly configure actions of the five types — Notification, Feishu Task, IDMP Task, Agent Task, and Command Action — for equipment of the same type. See [Action Templates](../13-libraries/04-action-templates.md).                                                |
 
 This table also illustrates the role of elements in the industrial ontology: attributes, panels, analyses, notification rules, and actions all use elements as their mounting point. For the rules governing these mounting relationships, see [3.5.1 Asset Model](./05-information-organization/01-asset-model.md).
 

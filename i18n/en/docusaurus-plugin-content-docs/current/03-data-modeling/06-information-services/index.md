@@ -6,7 +6,7 @@ import DocCardList from '@theme/DocCardList';
 
 # 3.6 Information Services
 
-The Information Services layer is the outward-facing service outlet of the industrial ontology. The data definition layer determines which objects, attributes, and relationships exist within the ontology, and the information organization layer arranges these objects into three information structures: assets, relationships, and events. The information service layer then lets people, applications, and AI find data, understand data, align data, and turn judgment into action based on these information structures.
+The Information Services layer is the industrial ontology's external service interface. The data schema layer determines which objects, attributes, and relationships exist within the ontology, and the information organization layer arranges these objects into three information structures: assets, relationships, and events. The information service layer then lets people, applications, and AI find data, understand data, align data, and turn judgment into action based on these information structures.
 
 Specifically, the information service layer contains four data services:
 

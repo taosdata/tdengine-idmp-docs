@@ -4,7 +4,7 @@ sidebar_label: Object Relationships
 ---
 # 3.3 Object Relationships
 
-The data definition layer of the industrial ontology needs to describe which objects exist in the ontology and which relationships connect them. Sections 3.1 and 3.2 covered the objects themselves; this section covers how objects relate to one another.
+The data schema layer of the industrial ontology needs to describe which objects exist in the ontology and which relationships connect them. Sections 3.1 and 3.2 covered the objects themselves; this section covers how objects relate to one another.
 
 A relationship is not optional extra information. Which production line a piece of equipment comes from, what it sends downstream, which piece of equipment controls it, and who is affected when it fails — these relationships are scattered across wiring tables, process manuals, and the heads of experienced operators. As long as they are not recorded explicitly, the data remains a collection of islands: people cannot see the whole picture, applications cannot align with one another, and AI has nothing to reason from.
 
@@ -87,7 +87,7 @@ The relationships between these objects and elements describe "who uses whose da
 
 **Related Documents** for elements and element templates are also attached here: upload manuals, P&ID drawings, calibration reports, and other files in the Related Documents area of the General tab, and the documents are attached to that specific element (or template) in the element tree. They do not occupy an attribute slot and are indexed for use by the AI engine (see "Related Documents" in [3.1.1 What Is an Element](./01-elements.md#311-what-is-an-element)).
 
-System objects are attached to the element tree, and permissions follow the element: if a user has no access permission for an element, they cannot see the panels, analyses, events, Related Documents, and other objects attached to it (see [3.4.2 Access Control](./04-decision-action-governance.md#342-access-control)). The attachment relationship answers only "which element this object belongs to"; for business semantics between elements, see 3.3.2.
+System objects are attached to the element tree, and permissions follow the element: if a user has no access permission for an element, they cannot see the panels, analyses, events, Related Documents, and other objects attached to it (see [3.4.2 Governance](./04-decision-action-governance.md#342-governance)). The attachment relationship answers only "which element this object belongs to"; for business semantics between elements, see 3.3.2.
 
 ## 3.3.4 File References
 

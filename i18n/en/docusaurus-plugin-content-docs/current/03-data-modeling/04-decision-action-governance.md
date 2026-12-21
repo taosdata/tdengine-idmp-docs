@@ -1,10 +1,10 @@
 ---
-title: Decision Actions and Access Control
-sidebar_label: Decision Actions and Access Control
+title: Decision Actions and Governance
+sidebar_label: Decision Actions and Governance
 ---
-# 3.4 Decision Actions and Access Control
+# 3.4 Decision Actions and Governance
 
-Decision actions and access control are the last two dimensions of data definition: the former define what an object is allowed to do, and the latter restricts who can do those things to which resources.
+Decision actions and governance are the last two dimensions of the data schema: the former define what an object is allowed to do, and the latter restricts who can do those things to which resources.
 
 ## 3.4.1 Decision Actions
 
@@ -56,9 +56,9 @@ There are nine execution states: Queued, Created, Sent, Executing, Succeeded, Fa
 
 Action execution is performed by [3.6.4 Data Tasks](./06-information-services/04-data-task.md); for the specific process of command dispatch, see [15.8 Command Dispatch](../15-integrating-with-other-systems/08-command-dispatch/index.md).
 
-## 3.4.2 Access Control
+## 3.4.2 Governance
 
-Access control is the fourth dimension of data definition. The first three dimensions describe what exists in the industrial ontology and what it can do; access control manages who can do what to the industrial ontology, defining the security boundary.
+Governance is the fourth dimension of the data schema. The first three dimensions describe what exists in the industrial ontology and what it can do; governance manages who can do what to the industrial ontology, defining the security boundary.
 
 Elements, attributes, templates, panels, analyses, events, connections, libraries, and other objects in the industrial ontology are all managed resource objects. Beyond basic authorization, IDMP also provides resource security configuration, the System Log, version control, and other mechanisms to constrain, record, and trace changes to various objects; AI capabilities are brought into this permission system as well.
 
@@ -90,14 +90,14 @@ The System Log records all modification operations on IDMP system objects — cr
 
 You enable the System Log under Admin Console → System Log; it is disabled by default. Once enabled, you can filter and query it by time, object type, operation type, and keyword, and export the logs under the current filter conditions as CSV. Logs are stored in TSDB and retained for 10 years by default. Viewing and configuring the System Log each have separate permissions, and enabling, disabling, and changing the configuration of the log are themselves written to the log.
 
-### 3.4.2.4 AI Access Control
+### 3.4.2.4 AI Governance
 
 IDMP's AI capabilities are used widely: the AI Assistant queries data in natural language; AI Functions analyze the current context on various pages; AI can also generate panels, real-time analyses, and composite metrics; Panel Insights and root cause analysis provide interpretations and investigation reports; and AI Scheduled Tasks run read-only analyses in the background. Anomaly detection, forecasting, and missing data imputation are provided by TDgpt (see [Chapter 8](../08-ai-powered-insights/index.md)). These capabilities are supported by resources such as AI connections, Skills, MCP templates, AI pages, and AI Functions.
 
-AI features and related resources are also brought under permission management: AI chat and Q&A, AI analysis suggestions, and AI Panel Insights are authorized by feature; AI pages, Skills, experts, and Agent runtime configuration each have their own permission points. Administrators maintain Skills and MCP templates in **Libraries → Agentic AI**, and users configure their personal MCP connections from templates in **Personal Settings → Agent**; sensitive variables in a template are displayed as masks (see [13.5 Agentic AI](../13-libraries/05-agentic-ai.md), [14.8.5 Agent](../14-administration/08-profile-settings.md#1485-agent)).
+AI features and related resources are also brought under permission management: AI chat and Q&A, AI analysis suggestions, and AI Panel Insights are authorized by feature; AI pages, Skills, experts, and Agent runtime configuration each have their own permission points. Administrators maintain Skills and MCP templates in **Libraries → Agentic AI**, and users configure their personal MCP connections from templates in **Personal Settings → Agent**; sensitive variables in a template are masked (see [13.5 Agentic AI](../13-libraries/05-agentic-ai.md), [14.8.5 Agent](../14-administration/08-profile-settings.md#1485-agent)).
 
-AI does not exceed the initiator's permissions when accessing data: the AI Assistant and AI Functions on the web run with the current user's permissions; MCP, CLI, and other integrations connected through an API Key access data with the permissions of the account that issued the key; AI Scheduled Tasks use the user's own API Key in the background and inherit that user's permissions and data scope (see [8.14 AI Scheduled Tasks](../08-ai-powered-insights/13-scheduled-tasks.md)).
+AI never accesses data beyond the permissions of the user who initiated the request: the AI Assistant and AI Functions on the web run with the current user's permissions; MCP, CLI, and other integrations connected through an API Key access data with the permissions of the account that issued the key; AI Scheduled Tasks use the user's own API Key in the background and inherit that user's permissions and data scope (see [8.14 AI Scheduled Tasks](../08-ai-powered-insights/13-scheduled-tasks.md)).
 
 AI write operations and high-risk operations can be gated by a human confirmation step. **Confirm before execution** under Personal Settings → Agent is off by default; once enabled, write operations that require confirmation, such as creating a panel, updating a panel, or creating an analysis, first display a confirmation card, while read-only queries do not require confirmation. Creating and modifying AI Scheduled Tasks always requires confirmation, regardless of this switch; IM channels do not currently support confirmation before execution (see [8.6.10 Confirming Tool Operations](../08-ai-powered-insights/06-natural-language-queries.md#8610-confirming-tool-operations)).
 
-AI-generated pages and reports also have their own access control: pages have a version history, the owner or an administrator can make a page organization-visible or private, and a share link can set an expiration time, a maximum number of accesses, and whether downloads are allowed; APIs bound to a page's external connector require administrator approval (see [13.7 Pages](../13-libraries/07-pages.md)). AI-related operations are written to the System Log, and call volume, errors, and elapsed time can be viewed in **Admin Console → Agentic AI → Observability** (see [14.15 AI Observability](../14-administration/60-ai-observability.md)).
+AI-generated pages and reports also have their own access control: pages have a version history, the owner or an administrator can make a page organization-visible or private, and for a share link, you can set a validity period, a maximum number of accesses, and whether downloads are allowed; APIs bound to a page's external connector require administrator approval (see [13.7 Pages](../13-libraries/07-pages.md)). AI-related operations are written to the System Log, and call volume, errors, and elapsed time can be viewed in **Admin Console → Agentic AI → Observability** (see [14.15 AI Observability](../14-administration/60-ai-observability.md)).

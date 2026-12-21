@@ -57,9 +57,9 @@ An element is more than a name. Each node carries:
 
 - **Identity** — name, path, template, categories, and descriptive metadata;
 - **Data** — attribute bindings linked to real-time and historical time-series data in TDengine TSDB;
-- **Intelligence** — real-time analysis rules, anomaly detection, and alert conditions;
+- **Intelligent Analysis** — real-time analysis rules, anomaly detection, and alert conditions;
 - **Visualization** — panels and dashboards automatically generated from templates;
-- **Knowledge** — attached documents (operation manuals, P&ID drawings, calibration records), indexed by the AI engine;
+- **Knowledge Base** — attached documents (operation manuals, P&ID drawings, calibration records), indexed by the AI engine;
 - **Context** — annotations, geographic coordinates, and operational notes.
 
 This is also what distinguishes the Asset Model from an ordinary folder structure: a folder tells you only where something is placed, while the tree also tells you what it is, who is responsible for it, and how it is used.
@@ -121,7 +121,7 @@ The tree does more than organize elements. Objects such as attributes and annota
 
 | Category | Meaning | Typical objects |
 | -------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **Independent objects** | Do not depend on any other object for existence; they do form associations with other objects, but those associations are only "links," not what they rely on to exist | Elements, events, templates |
+| **Independent objects** | Do not depend on any other object for existence; they do form associations with other objects, but those associations are only "links," not dependencies for their existence | Elements, events, templates |
 | **Dependent objects** | Cannot exist on their own and must be attached to an independent object; when the independent object is deleted, the dependent object disappears with it | Attributes (attached to an element or event), annotations (belonging to a specific object) |
 
 For example:

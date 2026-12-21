@@ -36,7 +36,7 @@ Recipe levels and parent-child events are two separate mechanisms. Parent-child 
 
 Which levels events are organized into, which base event attribute each level is grouped by, and which event template each level can select — these rules are all defined in the Process Recipe. Process Recipes are maintained centrally in **Libraries → Process Recipes**. A Process Recipe is a management object containing basic information, a base event template, and ordered levels. A recipe does not generate events; it defines the basis for grouping and validation.
 
-The Process Recipe (Recipe) here is not an ingredient ratio table, but the intrinsic structure definition of batch events: it organizes the production of a product type into levels such as order, batch, unit, operation, and phase; the same recipe can be used for multiple production lines and multiple batches, letting those batches be expanded and compared under the same structure. The structure is defined by the recipe, while the actual times and attribute values are recorded by events.
+The Process Recipe (Recipe) here is not a list of ingredient ratios, but the intrinsic structural definition of batch events: it organizes the production of a product type into levels such as order, batch, unit, operation, and phase; the same recipe can be used for multiple production lines and multiple batches, letting those batches be expanded and compared under the same structure. The structure is defined by the recipe, while the actual times and attribute values are recorded by events.
 
 A recipe must select a base event template. The base event attributes used by the levels come from this template, and each level can also select an event template from its descendant templates to constrain the structure of events at that level. A recipe comes with five preset levels by default: order, batch, unit, operation, and phase, with the second row selected as the batch row by default. The batch row can only be in row 1 or row 2: when it is in row 2, row 1 automatically becomes the order level; when it is in row 1, there is no order level. A recipe must have exactly one batch row, and at least one level must remain below the batch row.
 
@@ -46,7 +46,7 @@ The ISA-88 standard levels and IDMP recipe levels correspond as follows:
 | ---------------- | -------------------- | ------------------------ |
 | (Not in the standard) | ORDER | Order No., plan No., contract No. |
 | Procedure | BATCH | Batch No., heat No., batching card No. |
-| Unit Procedure | UNIT | Process stage, operation, equipment group |
+| Unit Procedure | UNIT | Process stage, process step, equipment group |
 | Operation | OPERATION | Equipment, operation name |
 | Phase | PHASE | Step, sub-stage |
 | Step | — | — |
@@ -63,9 +63,9 @@ For steps to create a recipe, configure levels, and import events, see [6.9 Batc
 
 With a recipe, events can be organized by batch. Organization happens at viewing and analysis time; the event records themselves do not change.
 
-The event list has two entry points: **Events** in the top navigation bar is the global event view, and the Events tab in element details views events by element, with a switch between "This element only" and "Include child elements." The list can be filtered by event template, category, acknowledgment status, and other conditions.
+The event list has two entry points: **Events** in the top navigation bar is the global event view, and the Events tab in element details views events by element, with an **Exclude Children** / **Include Children** toggle. The list can be filtered by event template, category, acknowledgment status, and other conditions.
 
-After you select a recipe in the **Process Recipe** drop-down list in the toolbar, the list switches to recipe grouping mode and expands level by level into a tree according to the recipe hierarchy: events with the same order number go into the same order group, events with the same batch number go into the same batch group, and the same applies to unit, operation, and phase levels; a batch row is usually displayed as "Batch No.: batch value." Event start and end times and duration are shown in a Gantt chart. Grouping relies on level attribute values, not on parent-child event fields, and not on parent event names. Only a batch row can select **Add to Batch Analysis Workbench** from its row menu.
+After you select a recipe in the **Process Recipe** drop-down list in the toolbar, the list switches to recipe grouping mode and expands level by level into a tree according to the recipe hierarchy: events with the same order number go into the same order group, events with the same batch number go into the same batch group, and the same applies to unit, operation, and phase levels; a batch row is usually displayed as "Batch No.: batch value." Event start and end times and duration are shown in a Gantt chart. Grouping relies on level attribute values, not on parent-child event fields, and not on parent event names. The **Add to Batch Analysis Workbench** action is available from the row menu only for batch rows.
 
 Open an event and the detail page shows the standard fields and the custom attributes defined by the template; at the bottom are the Attributes, Associated Attributes, Annotations, Notification Record, and Child Events tabs.
 

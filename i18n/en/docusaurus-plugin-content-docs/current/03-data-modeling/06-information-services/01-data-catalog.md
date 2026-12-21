@@ -157,9 +157,9 @@ The previous sections all operate in the Explorer: viewing the tree, searching, 
 | AI | AI Assistant, AI Functions | Context for the current element and page: elements, attributes, events, panels, real-time analysis |
 | Other systems | Client SDK / OpenAPI, MCP interface, IDMP CLI, embedded panels, command dispatch | The same element tree and the same set of attribute and event data |
 
-Identity and permissions are the same set as well: roles and the accessible element scope determine which nodes are visible — unauthorized subtrees are completely hidden in the asset tree, invisible to people and AI, and inaccessible through interfaces.
+Identity and permissions work the same way as well: roles and the accessible element scope determine which nodes are visible — unauthorized subtrees are completely hidden in the asset tree, invisible to people and AI, and inaccessible through interfaces.
 
-**People and users**: After you select an element in the element tree, attributes, panels, real-time analysis, events, dashboards, child elements, related elements, and actions are all its tabs; objects such as panels, analyses, and events are also carried by elements and attributes. To investigate an issue, you can trace back from an event (see [3.6.1.6](#3616-locating-data-from-events)), or save search conditions as an Element Filter or Attribute Filter and put elements into groups so you can enter directly from the sidebar next time.
+**People and users**: After you select an element in the element tree, attributes, panels, real-time analysis, events, dashboards, child elements, related elements, and actions are all its tabs; objects such as panels, analyses, and events are also anchored in elements and attributes. To investigate an issue, you can trace back from an event (see [3.6.1.6](#3616-locating-data-from-events)), or save search conditions as an Element Filter or Attribute Filter and put elements into groups so you can enter directly from the sidebar next time.
 
 **AI and agents**: The Data Catalog is the prerequisite for AI to locate assets: the AI Assistant uses the asset tree as an index to retrieve data and does not need to know which supertable or field holds it.
 

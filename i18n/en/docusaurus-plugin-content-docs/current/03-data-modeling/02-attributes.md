@@ -177,7 +177,7 @@ Each row can be configured as follows:
 | Column | Description |
 |---|---|
 | **Enabled** | If checked, the limit is saved with the attribute; limits that are not checked are not saved. |
-| **Feature** | The limit type (Minimum, LoLo, etc.) |
+| **Trait** | The limit type (Minimum, LoLo, etc.) |
 | **Attribute** | The name of the limit |
 | **Color** | The color used to represent the limit on panels |
 | **Default Value** | A fixed numeric value |
@@ -191,7 +191,7 @@ Configure forecasting for this attribute. Only attributes whose data reference t
 
 | Option | Description |
 |---|---|
-| **External** | Use an external forecasting service to make predictions. The table below lists three forecast features, Low, Mean, and High; for each one, you can configure an attribute name, a default value, and a data reference setting |
+| **External** | Use an external forecasting service to make predictions. The table below lists three forecast traits, Low, Mean, and High; for each one, you can configure an attribute name, a default value, and a data reference setting |
 | **None** | Forecasting is disabled (default) |
 
 ### 3.2.3.4 Additional Properties
@@ -289,7 +289,7 @@ The **⋮** menu in the attributes list also provides the following operations:
 | **Add to Group** | Add this attribute to an attribute group |
 | **Associated RT Analysis** | When this attribute is an output attribute of one or more real-time analyses, each of them is listed here by name (with a link icon); click one to jump directly to its real-time analysis detail view |
 
-The **Associated RT Analysis** row in the attribute detail view serves the same purpose as the menu item in the table above: it lists every real-time analysis that uses this attribute as an output, and clicking a name jumps to the corresponding real-time analysis detail view. For an element attribute, it lists the real-time analyses on the element; for an attribute template, it lists the analysis templates in Libraries.
+The **Associated RT Analysis** row in the attribute detail view serves the same purpose as the menu item in the table above: it lists every real-time analysis that uses this attribute as an output, and clicking a name jumps to the corresponding real-time analysis detail view. For an element attribute, it lists the real-time analyses on the element; for an attribute template, it lists the RT Analysis Templates in Libraries.
 
 ## 3.2.9 Child Attributes
 
