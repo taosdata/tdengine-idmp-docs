@@ -23,7 +23,7 @@ IDMP 通过反向代理对外提供 MCP 接口。AI 智能体无需在本地安�
 5. 复制完整 API Key。列表页仅显示掩码；如需再次获取完整值，可点击列表中的复制图标。
 6. 复制得到的值本身以 `api_` 开头，不包含 `Bearer` 前缀。对于需要完整 `Authorization` Header 的客户端，请自行拼接为 `Bearer <IDMP_API_KEY>`。
 
-关于 API Key 的创建、轮换和限制，请参见[第 14.8 节](../14-administration/08-profile-settings.md)。如果您已经具备自动化登录流程，也可以继续使用通过登录接口获取的 JWT；本文档优先推荐 API Key，是因为它更适合长时间运行的 MCP 客户端。
+关于 API Key 的创建、轮换和限制，请参见[第 14.2.4 节](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)。如果您已经具备自动化登录流程，也可以继续使用通过登录接口获取的 JWT；本文档优先推荐 API Key，是因为它更适合长时间运行的 MCP 客户端。
 
 下文中，`<IDMP_API_KEY>` 表示从界面复制的原始 API Key 值，形如 `api_<key_id>.<secret>`；示例中的 `Authorization` Header 会显式添加 `Bearer` 前缀。
 

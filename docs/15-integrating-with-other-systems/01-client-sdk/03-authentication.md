@@ -65,7 +65,7 @@ with idmp_sdk.ApiClient(configuration) as api_client:
 
 ## 15.1.3.2 用户 API Key 认证
 
-对于需要长期稳定凭据的脚本、CLI 或 MCP 客户端，推荐使用用户 API Key。关于 UI 操作与生命周期管理，请参见[第 14.8 节](../../14-administration/08-profile-settings.md)。
+对于需要长期稳定凭据的脚本、CLI 或 MCP 客户端，推荐使用用户 API Key。关于 UI 操作与生命周期管理，请参见[第 14.2.4 节](../../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)。
 
 **获取 API Key 的步骤：**
 

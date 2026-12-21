@@ -31,7 +31,7 @@ AI 助手不作为独立模块出现在顶部导航栏中，而是集成在元�
 
 ![IDMP 用户界面总览](./img/ai-assistant.png)
 
-最右侧是您的**头像**菜单，打开后可进入个人设置、切换主题与语言、重新启动引导页或退出登录。个人设置中包含**个人信息**、**API Key**、**Passkey**、**IM 绑定**与 **Agent 执行策略**。关于个人设置的详细说明，请参见[第 14.8 节](../14-administration/08-profile-settings.md)。
+最右侧是您的**头像**菜单，打开后可进入个人设置、切换主题与语言、重新启动引导页或退出登录。个人设置中包含**个人信息**、**API Key**、**Passkey**、**IM 绑定**与 **Agent 执行策略**。关于个人设置的详细说明，请参见[第 14.2.4 节](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)。
 
 ![IDMP 用户界面总览](./img/user-profile.png)
 

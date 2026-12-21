@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 TDengine IDMP provides a one-click Docker Compose deployment that simplifies local setup. This installs TDengine TSDB-Enterprise together with TDengine IDMP and automatically establishes the connection between them.
 
-The TDengine Download Center provides an All-in-One installation method that deploys all TDengine modules, including IDMP, with a single command. For details, see [section 14.13](../14-administration/40-all-in-one-deploy/index.md).
+The TDengine Download Center provides an All-in-One installation method that deploys all TDengine modules, including IDMP, with a single command. For details, see [section 14.1.4](../14-administration/01-deployment-and-installation/04-all-in-one-deploy/index.md).
 
 ## 2.2.1 Environment Requirements
 

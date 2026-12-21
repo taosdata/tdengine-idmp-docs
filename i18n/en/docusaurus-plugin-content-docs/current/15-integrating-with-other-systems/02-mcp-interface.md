@@ -23,7 +23,7 @@ IDMP exposes its MCP integration through reverse-proxied remote endpoints. AI ag
 5. Copy the full API key. The list view shows only a masked value. To retrieve the full value again later, use the row-level copy action.
 6. The copied value starts with `api_` and does not include the `Bearer` prefix. For clients that require a full `Authorization` header, format it as `Bearer <IDMP_API_KEY>`.
 
-For the full API key management workflow and limits, see [Section 14.8](../14-administration/08-profile-settings.md). If you already automate sign-in and issue JWTs, that flow remains valid. This document recommends API keys because they are a better fit for long-running MCP clients.
+For the full API key management workflow and limits, see [Section 14.2.4](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md). If you already automate sign-in and issue JWTs, that flow remains valid. This document recommends API keys because they are a better fit for long-running MCP clients.
 
 In the sections below, `<IDMP_API_KEY>` means the raw API key copied from the UI, in the form `api_<key_id>.<secret>`. The sample `Authorization` headers add the `Bearer` prefix explicitly.
 

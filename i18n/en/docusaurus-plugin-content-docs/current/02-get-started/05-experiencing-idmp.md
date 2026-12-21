@@ -31,7 +31,7 @@ The AI Assistant is not a separate top-level module. It is integrated on the rig
 
 ![AI Assistant toggle](./img/ai-assistant.png)
 
-On the far right is your **avatar menu**. Open it to reach personal settings, switch the theme or language, restart the Tour Guide, or sign out. Personal settings cover **Profile**, **API Key**, **Passkeys**, **IM Link**, and **Agent execution policy**. For details, see [Section 14.8](../14-administration/08-profile-settings.md).
+On the far right is your **avatar menu**. Open it to reach personal settings, switch the theme or language, restart the Tour Guide, or sign out. Personal settings cover **Profile**, **API Key**, **Passkeys**, **IM Link**, and **Agent execution policy**. For details, see [Section 14.2.4](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md).
 
 ![Avatar menu](./img/user-profile.png)
 

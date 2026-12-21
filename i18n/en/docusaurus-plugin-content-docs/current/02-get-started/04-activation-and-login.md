@@ -15,7 +15,7 @@ The activation page offers two tabs: **Free License** and **Commercial License**
 
 ### Free License
 
-A free license is measured in tags. The capacity is 5,000 IDMP tags. For the definition and counting rules, see [section 14.12](../14-administration/30-activate.md).
+A free license is measured in tags. The capacity is 5,000 IDMP tags. For the definition and counting rules, see [section 14.4](../14-administration/04-license-management.md).
 
 A free license can be applied for **online** or **offline**, depending on whether the environment hosting IDMP can access the internet.
 
@@ -51,7 +51,7 @@ The licensed capacity, term, and support services of a commercial license are go
 3. The system parses the available slots. Enter the number of slots to use, then click **Activate**.
 
 :::note
-**License server** defaults to the CLS service deployed with the system and generally does not need to be changed. For viewing and updating the license later, see [section 14.12](../14-administration/30-activate.md).
+**License server** defaults to the CLS service deployed with the system and generally does not need to be changed. For viewing and updating the license later, see [section 14.4](../14-administration/04-license-management.md).
 :::
 
 ## 2.4.2 Creating the System Account
@@ -70,7 +70,7 @@ Enter a **Username** and **Password**, enter the **Confirm Password**, then clic
 2. Click **Get Code**, then enter the **Code** you receive by email.
 3. Set a **Password** and **Confirm Password**, then click **Create account and sign in**.
 
-Verification codes are sent through TDengine's mail service by default. To use your own mail server, click **Configure mail server** and enter the SMTP parameters in the dialog. Once configured, both verification codes and welcome emails are sent through that server. For SMTP fields, see [section 14.5.4](../14-administration/05-system-configuration.md).
+Verification codes are sent through TDengine's mail service by default. To use your own mail server, click **Configure mail server** and enter the SMTP parameters in the dialog. Once configured, both verification codes and welcome emails are sent through that server. For SMTP fields, see [section 14.3.5](../14-administration/03-system-configuration.md).
 
 ### Third-Party Account
 
@@ -81,7 +81,7 @@ When using this method for the first time, no provider is configured yet, so com
 3. Enter the client ID, client secret, authorization URL, token URL, user info URL, and callback URL. The callback URL is usually `https://<idmp-host>/login/back` and must match the value registered on the platform exactly.
 4. Save the configuration, return to the sign-in page, and complete account creation by scanning a code or via the authorization redirect.
 
-For parameter acquisition and configuration details for each platform, see [section 14.4.6](../14-administration/04-user-management.md).
+For parameter acquisition and configuration details for each platform, see [section 14.2.3.4](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14234-third-party-platform-accounts).
 
 :::warning
 Local accounts and enterprise SSO accounts require system roles and permissions to be specified up front when they are created. Third-party platforms have no such step: accounts created by signing in through a third-party platform have no roles or permissions by default, can only access personal settings, and require an administrator to assign permissions afterwards. WeChat Open Platform is open to all WeChat users and has no enterprise membership boundary. Plan user roles and permissions in advance before enabling third-party sign-in.
@@ -95,7 +95,7 @@ Enterprise SSO likewise requires configuration first.
 2. Select **ADFS**, **LDAP**, or **Custom OAuth** and fill in the corresponding parameters.
 3. Save the configuration; authentication is then handled by the identity provider, and a successful authentication creates the account.
 
-For configuration details, see [section 14.4.4 Single Sign-On (OAuth 2.0)](../14-administration/04-user-management.md) and [section 14.4.5 LDAP](../14-administration/04-user-management.md).
+For configuration details, see [section 14.2.3.2 Single Sign-On (OAuth 2.0)](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14232-single-sign-on-oauth-20) and [section 14.2.3.3 LDAP](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14233-ldap).
 
 :::note
 Integration parameters for third-party accounts and enterprise SSO can only be entered from the sign-in page while the system has no account. Once the first account is created, this entry closes and subsequent changes are made in the Admin Console.
@@ -119,7 +119,7 @@ Click the avatar area to upload a profile picture. `JPG`, `JPEG`, and `PNG` are 
 
 After completing your profile, the sample scenario page opens. It lists the available scenarios as cards, each with a switch for selection; only one scenario can be selected at a time.
 
-Confirm your selection and the system starts loading the sample data, showing progress. When loading finishes, you enter the main interface. Sample data can be loaded or unloaded at any time under **Admin Console → Sample Data**; see [section 14.9](../14-administration/09-sample-data.md).
+Confirm your selection and the system starts loading the sample data, showing progress. When loading finishes, you enter the main interface. Sample data can be loaded or unloaded at any time under **Admin Console → Sample Data**; see [section 14.8.1](../14-administration/08-examples-and-demos/01-sample-data.md).
 
 ## 2.4.5 Signing In Later
 
@@ -138,4 +138,4 @@ If you forget your password, click **Forgot password** and reset it after receiv
 
 A phone number is not currently an independent sign-in method; it is used mainly for notifications and password reset. To sign in with a phone number, set the username to that number.
 
-For binding, unbinding, and managing sign-in methods, see [section 14.4](../14-administration/04-user-management.md) and [section 14.8](../14-administration/08-profile-settings.md).
+For binding, unbinding, and managing sign-in methods, see [section 14.2](../14-administration/02-accounts-and-permissions/index.md) and [section 14.2.4](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md).

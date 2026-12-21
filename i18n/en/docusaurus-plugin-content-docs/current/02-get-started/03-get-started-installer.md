@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 You can install TDengine IDMP locally on a Linux, macOS, or Windows machine.
 
-The TDengine Download Center provides an All-in-One installation method that deploys all TDengine modules, including IDMP, with a single command. It supports Docker, Linux, and Windows. For details, see [section 14.13](../14-administration/40-all-in-one-deploy/index.md).
+The TDengine Download Center provides an All-in-One installation method that deploys all TDengine modules, including IDMP, with a single command. It supports Docker, Linux, and Windows. For details, see [section 14.1.4](../14-administration/01-deployment-and-installation/04-all-in-one-deploy/index.md).
 
 ## 2.3.1 System Requirements
 
@@ -23,7 +23,7 @@ Ensure the following prerequisites are in place before installing:
 - A stable internet connection
 - A correctly configured system timezone. Refer to your operating system's user manual for instructions.
 
-For full hardware and OS requirements, see [Planning Your Deployment](../14-administration/02-planning.md).
+For full hardware and OS requirements, see [Planning Your Deployment](../14-administration/01-deployment-and-installation/02-planning.md).
 
 ## 2.3.2 Install TDengine IDMP
 

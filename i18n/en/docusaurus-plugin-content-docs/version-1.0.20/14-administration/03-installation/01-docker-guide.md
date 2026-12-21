@@ -224,7 +224,7 @@ TDengine IDMP requires TDengine TSDB-Enterprise 3.3.7.0 or later. If your enviro
 
    :::info Complete Configuration Reference
 
-    For complete IDMP configuration file documentation, please refer to: [TDengine IDMP Configuration File Reference](/administration/installation/config-reference/)
+    For complete IDMP configuration file documentation, please refer to: [TDengine IDMP Configuration File Reference](./06-config-reference.md)
 
    :::
 

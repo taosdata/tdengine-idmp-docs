@@ -230,7 +230,7 @@ tda:
 
 :::info 完整配置参考
 
-如需查看完整的 IDMP 配置文件说明，请参考：[TDengine IDMP 配置文件参考](/administration/installation/config-reference/)
+如需查看完整的 IDMP 配置文件说明，请参考：[TDengine IDMP 配置文件参考](./06-config-reference.md)
 
 :::
 

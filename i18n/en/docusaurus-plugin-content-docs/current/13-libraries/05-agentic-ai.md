@@ -5,7 +5,7 @@ sidebar_label: Agentic AI
 
 # 13.5 Agentic AI
 
-**Agentic AI** is the central entry point for managing reusable AI Agent capabilities in IDMP, covering resources such as **Skills**, **MCP Templates**, and **Pages**. Administrators define and maintain organization-level AI capabilities here, while users configure their own MCP connections based on these templates in [Profile Settings](../14-administration/08-profile-settings.md).
+**Agentic AI** is the central entry point for managing reusable AI Agent capabilities in IDMP, covering resources such as **Skills**, **MCP Templates**, and **Pages**. Administrators define and maintain organization-level AI capabilities here, while users configure their own MCP connections based on these templates in [Profile Settings](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md).
 
 Agentic AI is managed under **Libraries → Agentic AI** and includes the following sub-pages:
 
@@ -36,7 +36,7 @@ Click **+** to upload a new skill file. After uploading, the skill appears in th
 
 ## 13.5.2 MCP Templates
 
-MCP templates define connection specifications for MCP servers, including connection type, address, request headers, and user-configurable variables. After an administrator creates a template, users fill in variable values in the [Agent tab of Profile Settings](../14-administration/08-profile-settings.md#1485-agent) to complete their personal MCP connection configuration.
+MCP templates define connection specifications for MCP servers, including connection type, address, request headers, and user-configurable variables. After an administrator creates a template, users fill in variable values in the [Agent tab of Profile Settings](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent) to complete their personal MCP connection configuration.
 
 ### 13.5.2.1 MCP Template List
 
@@ -95,4 +95,4 @@ Templates with a variable count greater than zero display a corresponding count 
 
 ### 13.5.2.5 Using MCP Templates
 
-MCP templates are maintained centrally by administrators. After signing in, users can see all enabled templates in the **Profile Settings → Agent** tab and fill in variable values as needed to complete their MCP connection configuration. For detailed steps, see [Section 14.8.5 Agent Tab](../14-administration/08-profile-settings.md#1485-agent).
+MCP templates are maintained centrally by administrators. After signing in, users can see all enabled templates in the **Profile Settings → Agent** tab and fill in variable values as needed to complete their MCP connection configuration. For detailed steps, see [Section 14.2.4.5 Agent Tab](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent).

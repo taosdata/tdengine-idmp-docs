@@ -65,7 +65,7 @@ with idmp_sdk.ApiClient(configuration) as api_client:
 
 ## 15.1.3.2 User API Key Authentication
 
-User API keys are recommended for scripts, CLIs, MCP clients, and other integrations that need a stable credential. For the full UI workflow and lifecycle actions, see [Section 14.8](../../14-administration/08-profile-settings.md).
+User API keys are recommended for scripts, CLIs, MCP clients, and other integrations that need a stable credential. For the full UI workflow and lifecycle actions, see [Section 14.2.4](../../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md).
 
 **To obtain an API key:**
 

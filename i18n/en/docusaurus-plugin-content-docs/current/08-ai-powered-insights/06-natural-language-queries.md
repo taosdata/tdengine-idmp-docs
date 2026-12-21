@@ -99,7 +99,7 @@ All answers are grounded in your actual data — Teddy does not fabricate values
 
 ## 8.6.10 Confirming Tool Operations
 
-The AI Assistant can also use tools to create panels, update panels, or create analyses. Enable **Confirm before execution** under **Personal Settings → Agent** to pause write operations that require confirmation and display a card in the conversation. Read-only queries do not require confirmation. The toggle is off by default, saves changes automatically, and applies to the next task. See [Profile Settings](../14-administration/08-profile-settings.md#1485-agent).
+The AI Assistant can also use tools to create panels, update panels, or create analyses. Enable **Confirm before execution** under **Personal Settings → Agent** to pause write operations that require confirmation and display a card in the conversation. Read-only queries do not require confirmation. The toggle is off by default, saves changes automatically, and applies to the next task. See [Profile Settings](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent).
 
 ### 8.6.10.1 Using a Confirmation Card
 
@@ -122,7 +122,7 @@ A user-configured MCP service is a service connected to IDMP for the AI Assistan
 
 To configure this behavior:
 
-1. An administrator configures and enables a service template under [Libraries → Agentic AI → MCP Templates](../13-libraries/05-agentic-ai.md#1352-mcp-templates). The current user supplies the required connection variables under [Personal Settings → Agent](../14-administration/08-profile-settings.md#1485-agent), making the tools available to the AI Assistant.
+1. An administrator configures and enables a service template under [Libraries → Agentic AI → MCP Templates](../13-libraries/05-agentic-ai.md#1352-mcp-templates). The current user supplies the required connection variables under [Personal Settings → Agent](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent), making the tools available to the AI Assistant.
 2. The MCP server sets `annotations.readOnlyHint` and `annotations.destructiveHint` in each tool definition. IDMP reads these declarations through `tools/list`. They are tool metadata, not input arguments or instructions for the AI to interpret.
 3. Enable **Confirm before execution** under **Personal Settings → Agent**, then start a new AI Assistant task.
 4. When the AI selects a tool, IDMP uses the table below to decide whether to pause. If confirmation is required, IDMP displays a card before sending the tool execution request to the MCP server. Clicking **Execute** sends `tools/call`.

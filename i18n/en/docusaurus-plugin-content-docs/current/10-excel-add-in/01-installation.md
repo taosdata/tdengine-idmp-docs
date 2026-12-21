@@ -20,7 +20,7 @@ IDMP terminates TLS at the frontend nginx. Clients reach nginx over HTTPS, and n
 
 After installation, confirm that clients can open `https://<server-address>:6034`.
 
-**Built-in test certificate.** The package and images include a test certificate valid for 3 months and bound to `idmp.tdengine.net`. This certificate is intended solely for demonstration and testing. **Under no circumstances shall it be deployed in production environments; otherwise, severe security vulnerabilities may arise.** For how to replace the HTTPS certificate in production, see [Chapter 14, section 14.3.3 Configuration File Reference: TLS/HTTPS Certificate Configuration](../14-administration/03-installation/03-config-reference.md#tlshttps-certificate-configuration).
+**Built-in test certificate.** The package and images include a test certificate valid for 3 months and bound to `idmp.tdengine.net`. This certificate is intended solely for demonstration and testing. **Under no circumstances shall it be deployed in production environments; otherwise, severe security vulnerabilities may arise.** For how to replace the HTTPS certificate in production, see [Chapter 14, section 14.1.3.3 Configuration File Reference: TLS/HTTPS Certificate Configuration](../14-administration/01-deployment-and-installation/03-installation/03-config-reference.md#tlshttps-certificate-configuration).
 
 For a self-signed certificate with a longer validity period, see [Certificate Configuration](./02-certificate-configuration.md).
 

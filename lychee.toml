@@ -42,4 +42,8 @@ exclude = [
   # api.slack.com is valid for browsers, but the pinned docs runner cannot
   # reach it ("Connection failed") while other external sites are reachable.
   'api\.slack\.com',
+  # Microsoft's official permalink for the latest VC++ x64 redistributable
+  # redirects to a large executable download and times out in the docs link
+  # checker, while the link opens normally in browsers.
+  'aka\.ms/vs/17/release/vc_redist\.x64\.exe',
 ]

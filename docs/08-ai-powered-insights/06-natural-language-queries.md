@@ -99,7 +99,7 @@ AI 助手在发送问题时会一并发送当前上下文。输入框上方的�
 
 ## 8.6.10 工具执行前确认
 
-AI 助手还可以通过工具创建面板、更新面板或创建分析。在**个人设置 → Agent** 中开启**执行前确认**后，需要确认的写操作会暂停，并在对话中显示确认卡片；只读查询无需确认。该开关默认关闭，切换后自动保存，从下一次任务生效，详见[个人设置](../14-administration/08-profile-settings.md#1485-agent)。
+AI 助手还可以通过工具创建面板、更新面板或创建分析。在**个人设置 → Agent** 中开启**执行前确认**后，需要确认的写操作会暂停，并在对话中显示确认卡片；只读查询无需确认。该开关默认关闭，切换后自动保存，从下一次任务生效，详见[个人设置](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent)。
 
 ### 8.6.10.1 确认卡片的操作
 
@@ -122,7 +122,7 @@ AI 助手还可以通过工具创建面板、更新面板或创建分析。在**
 
 接入步骤如下：
 
-1. 管理员在[基础库 → Agentic AI → MCP 模板](../13-libraries/05-agentic-ai.md#1352-mcp-模板)中配置并启用服务模板；当前用户在[个人设置 → Agent](../14-administration/08-profile-settings.md#1485-agent) 中填写连接所需的变量，确保对应工具可用。
+1. 管理员在[基础库 → Agentic AI → MCP 模板](../13-libraries/05-agentic-ai.md#1352-mcp-模板)中配置并启用服务模板；当前用户在[个人设置 → Agent](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md#14245-agent) 中填写连接所需的变量，确保对应工具可用。
 2. 在 MCP 服务端的工具定义中设置 `annotations.readOnlyHint` 和 `annotations.destructiveHint`。IDMP 通过 `tools/list` 读取这些声明；它们不是工具的输入参数，也不是在聊天中让 AI 判断的设置。
 3. 在**个人设置 → Agent** 中开启**执行前确认**，随后发起新的 AI 助手任务。
 4. 当 AI 选择调用某个工具时，IDMP 根据下表判断是否暂停。需要确认时，对话中先显示确认卡片，MCP 服务端此时尚未收到该工具的执行请求；点击**执行**后才发送 `tools/call`。

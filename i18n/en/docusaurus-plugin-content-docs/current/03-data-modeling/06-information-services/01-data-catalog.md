@@ -20,7 +20,7 @@ The **element tree** in the left sidebar of the Explorer page provides a hierarc
 - Click the **▼** arrow to collapse a branch.
 - Click an element name to select the element and open its detail view in the main workspace.
 - Hover over any element in the element tree to reveal the **⋮** menu, which offers quick actions such as New Child Element and Delete.
-- The **⋮** menu of element nodes and the element root node also contains **Sort by Name / Sort by Default Order** to switch the sort order of that node's child elements. The sort choice is remembered per node; if no individual setting is made, it follows the system-wide Element Sort Rule — system default, element name, or creation time; see [14.5.1 Basic Configuration](../../14-administration/05-system-configuration.md#1451-basic-configuration).
+- The **⋮** menu of element nodes and the element root node also contains **Sort by Name / Sort by Default Order** to switch the sort order of that node's child elements. The sort choice is remembered per node; if no individual setting is made, it follows the system-wide Element Sort Rule — system default, element name, or creation time; see [14.3.1 Basic Configuration](../../14-administration/03-system-configuration.md#1431-basic-configuration).
 
 The element tree supports hierarchies of arbitrary depth. Expand only the branches relevant to the current task and collapse the rest to keep the sidebar tidy and easy to use.
 

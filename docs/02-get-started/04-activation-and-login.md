@@ -15,7 +15,7 @@ sidebar_label: 激活与登录
 
 ### 免费许可
 
-免费许可以测点（Tag）作为授权容量的计量单位，上限为 5000 个 IDMP Tag。测点的定义与统计口径见[第 14.12 节](../14-administration/30-activate.md)。
+免费许可以测点（Tag）作为授权容量的计量单位，上限为 5000 个 IDMP Tag。测点的定义与统计口径见[第 14.4 节](../14-administration/04-license-management.md)。
 
 免费许可提供**在线申请**与**离线申请**两种方式，按 IDMP 所在环境能否访问互联网选择。
 
@@ -51,7 +51,7 @@ sidebar_label: 激活与登录
 3. 输入后系统自动解析可用槽位，填写本次使用的槽位数，点击**激活**。
 
 :::note
-**许可服务器**默认为随系统部署的 CLS 服务地址，一般不需要修改。许可的后续查看与更新见[第 14.12 节](../14-administration/30-activate.md)。
+**许可服务器**默认为随系统部署的 CLS 服务地址，一般不需要修改。许可的后续查看与更新见[第 14.4 节](../14-administration/04-license-management.md)。
 :::
 
 ## 2.4.2 创建系统账户
@@ -70,7 +70,7 @@ sidebar_label: 激活与登录
 2. 点击**获取验证码**，到邮箱查收后填入**验证码**。
 3. 设置**密码**与**确认密码**，点击**创建账户并登录**。
 
-验证码默认由 TDengine 邮件服务发送。如需使用自有邮件服务器，点击页面上的**配置邮件服务器**，在弹框中填写 SMTP 参数并保存。保存后验证码与欢迎邮件均通过该服务器发送。SMTP 字段说明见[第 14.5.4 节](../14-administration/05-system-configuration.md)。
+验证码默认由 TDengine 邮件服务发送。如需使用自有邮件服务器，点击页面上的**配置邮件服务器**，在弹框中填写 SMTP 参数并保存。保存后验证码与欢迎邮件均通过该服务器发送。SMTP 字段说明见[第 14.3.5 节](../14-administration/03-system-configuration.md)。
 
 ### 第三方账户
 
@@ -81,7 +81,7 @@ sidebar_label: 激活与登录
 3. 填写客户端 ID、客户端密钥、授权地址、令牌地址、用户信息地址与回调地址。回调地址通常为 `https://<idmp-host>/login/back`，必须与平台后台登记的值完全一致。
 4. 保存后回到登录页，通过扫码或跳转授权完成建号。
 
-各平台所需参数的获取方式与配置说明见[第 14.4.6 节](../14-administration/04-user-management.md)。
+各平台所需参数的获取方式与配置说明见[第 14.2.3.4 节](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14234-第三方平台账户)。
 
 :::warning
 本地账户与企业 SSO 账户在创建时就要求提前指定系统角色与权限，而第三方平台没有这步操作。通过第三方平台登录的账号默认没有角色权限，只能访问个人设置，需要管理员后续分配权限。微信开放平台面向全体微信用户，不具备企业成员边界。因此，启用第三方账户登录时请提前做好用户角色与权限控制。
@@ -95,7 +95,7 @@ sidebar_label: 激活与登录
 2. 选择 **ADFS**、**LDAP** 或**自定义 OAuth**，填写对应参数。
 3. 保存后由身份提供方完成认证，认证通过即完成建号。
 
-配置细节见[第 14.4.4 节 单点登录（OAuth 2.0）](../14-administration/04-user-management.md)与[第 14.4.5 节 LDAP](../14-administration/04-user-management.md)。
+配置细节见[第 14.2.3.2 节 单点登录（OAuth 2.0）](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14232-单点登录oauth-20)与[第 14.2.3.3 节 LDAP](../14-administration/02-accounts-and-permissions/03-login-and-identity-access.md#14233-ldap)。
 
 :::note
 第三方账户与企业 SSO 的接入参数只能在系统还没有任何账号时从登录页填写。首个账号创建完成后该入口关闭，后续调整改由管理控制台完成。
@@ -119,7 +119,7 @@ sidebar_label: 激活与登录
 
 补全档案后进入示例场景页面。页面以卡片形式列出可用的示例场景，卡片的开关用于选择，一次只能选择一个场景。
 
-确认后系统开始加载示例数据并显示进度，加载完成后进入主界面。示例数据可以随时在**管理控制台 → 示例数据**中加载或卸载，详见[第 14.9 节](../14-administration/09-sample-data.md)。
+确认后系统开始加载示例数据并显示进度，加载完成后进入主界面。示例数据可以随时在**管理控制台 → 示例数据**中加载或卸载，详见[第 14.8.1 节](../14-administration/08-examples-and-demos/01-sample-data.md)。
 
 ## 2.4.5 后续登录
 
@@ -138,4 +138,4 @@ sidebar_label: 激活与登录
 
 手机号当前不作为独立的登录方式，主要用于通知与密码重置。如需以手机号登录，可将用户名设置为手机号。
 
-各登录方式的绑定、解绑与管理，见[第 14.4 节](../14-administration/04-user-management.md)与[第 14.8 节](../14-administration/08-profile-settings.md)。
+各登录方式的绑定、解绑与管理，见[第 14.2 节](../14-administration/02-accounts-and-permissions/index.md)与[第 14.2.4 节](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)。

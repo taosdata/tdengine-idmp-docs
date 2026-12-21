@@ -20,7 +20,7 @@ IDMP 的 TLS 在前端 nginx 终结：客户端通过 HTTPS 访问前端，nginx
 
 安装完成后，确认客户端可以访问 `https://<服务器地址>:6034`。
 
-**内置测试证书：** 安装包和镜像内置一个有效期为 3 个月的测试证书，绑定域名 `idmp.tdengine.net`。该证书仅适用于功能演示与测试，**生产环境决不能使用，否则有严重安全漏洞**。生产环境替换 HTTPS 证书的方法，参见[第 14 章 14.3.3「配置文件参考」的 TLS/HTTPS 证书配置](../14-administration/03-installation/03-config-reference.md#tlshttps-证书配置)。
+**内置测试证书：** 安装包和镜像内置一个有效期为 3 个月的测试证书，绑定域名 `idmp.tdengine.net`。该证书仅适用于功能演示与测试，**生产环境决不能使用，否则有严重安全漏洞**。生产环境替换 HTTPS 证书的方法，参见[第 14 章 14.1.3.3「配置文件参考」的 TLS/HTTPS 证书配置](../14-administration/01-deployment-and-installation/03-installation/03-config-reference.md#tlshttps-证书配置)。
 
 更长有效期的自签名证书见 [Excel 插件证书配置](./02-certificate-configuration.md)。
 

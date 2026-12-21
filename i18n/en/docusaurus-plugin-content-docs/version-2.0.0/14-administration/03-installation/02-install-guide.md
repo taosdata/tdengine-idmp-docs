@@ -78,7 +78,7 @@ Where:
 
 :::info Complete Configuration Reference
 
-- For the complete IDMP configuration file reference, see: [TDengine IDMP Configuration File Reference](/administration/installation/config-reference/)
+- For the complete IDMP configuration file reference, see: [TDengine IDMP Configuration File Reference](./03-config-reference.md)
 - <GatewayBasePathConfig />
 
 :::

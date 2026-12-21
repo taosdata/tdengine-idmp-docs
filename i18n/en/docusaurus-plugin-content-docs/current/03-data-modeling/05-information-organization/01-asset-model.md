@@ -12,7 +12,7 @@ Managing industrial organizations with trees is a practice that industrial softw
 
 - **Intuitive** — isomorphic to organization charts and workshop layouts; a frontline shift supervisor understands it at a glance;
 - **Efficient navigation** — drill down level by level to locate any equipment or measurement point; the path is the globally unique identifier;
-- **Simple permissions** — subtree authorization is the most natural permission model for industrial systems: authorize a node, and everything beneath it inherits automatically (see [14.4 User Management](../../14-administration/04-user-management.md));
+- **Simple permissions** — subtree authorization is the most natural permission model for industrial systems: authorize a node, and everything beneath it inherits automatically (see [14.2 Accounts and Permissions](../../14-administration/02-accounts-and-permissions/index.md));
 - **Bulk-operation friendly** — attributes, panels, analyses, and actions defined in an element template are automatically applied to elements created from that template, so assets of the same type do not need to be configured one by one;
 - **Low maintenance cost** — adding, deleting, and editing elements, bringing them online or offline, and adjusting the organization are all local tree operations with a controllable scope of impact;
 - **A natural fit for visualization** — the element tree sidebar, cascading selectors in panels, and event filters all reuse the same tree;

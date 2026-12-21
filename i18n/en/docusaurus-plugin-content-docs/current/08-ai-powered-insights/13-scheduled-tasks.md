@@ -27,7 +27,7 @@ Background execution uses your own IDMP API key with your current permissions an
 
 1. Open the AI Assistant on the right side of the Explorer and click the small alarm clock in its header. The floating pane has **Tasks**, **All runs**, and **Authorization** tabs. Select **Authorization**.
 2. Select an existing key from **Your IDMP API key**. The list shows its title, masked value, and expiration; expired keys cannot be selected.
-3. If needed, click **Add API Key** to create one in the existing [Profile Settings](../14-administration/08-profile-settings.md), then close Profile Settings and select the new key. No copying or pasting is required.
+3. If needed, click **Add API Key** to create one in the existing [Profile Settings](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md), then close Profile Settings and select the new key. No copying or pasting is required.
 4. Click **Save authorization**. Creating a key does not automatically authorize background execution.
 5. Verify the key name, expiration time, and valid authorization status in the persistent notice, then close the floating pane.
 

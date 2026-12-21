@@ -29,7 +29,7 @@ sidebar_label: WorkBuddy 集成
 4. 点击 **新增 API Key**，填写唯一标题，并选择**永不过期**或未来的**到期日期**。
 5. 复制完整 API Key。
 
-API Key 的创建、轮换与限制，请参见[第 14.8 节](../14-administration/08-profile-settings.md)。
+API Key 的创建、轮换与限制，请参见[第 14.2.4 节](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)。
 
 > 建议为 WorkBuddy 单独生成一把 API Key，便于随时吊销而不影响其他客户端。
 
@@ -46,7 +46,7 @@ API Key 的创建、轮换与限制，请参见[第 14.8 节](../14-administrati
 | **协议** | TDengine 平台访问协议（`http` / `https`） | `http` |
 | **TDengine 平台地址** | IDMP 服务主机地址 | `localhost` |
 | **端口** | IDMP 服务端口（HTTP 默认 `6042`，HTTPS 默认 `6034`） | `6042` |
-| **TDengine API Key** | 在[个人设置](../14-administration/08-profile-settings.md)的 **API Key** 页签中生成 | — |
+| **TDengine API Key** | 在[个人设置](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md)的 **API Key** 页签中生成 | — |
 
 4. 保存后，TDengine 卡片名称旁出现**绿色圆点**并提示连接已就绪，卡片右侧显示**启用/禁用开关**。
 

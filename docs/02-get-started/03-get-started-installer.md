@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 
 # 2.3 安装包快速上手
 
-TDengine 下载中心 [TDengine All-in-One](https://taosdata.com/downloads?product=TDengine+All-in-One) 产品页面，提供了安装命令，可以快速完成包含 IDMP 在内的所有模块的安装部署，支持 Windows、Linux 等操作系统，详细过程请阅读[第 14.13 节](../14-administration/40-all-in-one-deploy/index.md)
+TDengine 下载中心 [TDengine All-in-One](https://taosdata.com/downloads?product=TDengine+All-in-One) 产品页面，提供了安装命令，可以快速完成包含 IDMP 在内的所有模块的安装部署，支持 Windows、Linux 等操作系统，详细过程请阅读[第 14.1.4 节](../14-administration/01-deployment-and-installation/04-all-in-one-deploy/index.md)
 
 ## 2.3.1 系统要求
 
@@ -21,7 +21,7 @@ TDengine 下载中心 [TDengine All-in-One](https://taosdata.com/downloads?produ
 - 稳定连接互联网
 - 已正确配置的系统时区。请参考操作系统的用户手册进行设置。
 
-如需了解完整的硬件和操作系统要求，请参见[部署规划](../14-administration/02-planning.md)。
+如需了解完整的硬件和操作系统要求，请参见[部署规划](../14-administration/01-deployment-and-installation/02-planning.md)。
 
 ## 2.3.2 安装 TDengine IDMP
 

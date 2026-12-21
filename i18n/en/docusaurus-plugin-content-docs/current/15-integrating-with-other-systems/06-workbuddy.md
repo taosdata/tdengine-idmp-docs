@@ -29,7 +29,7 @@ The connector accesses IDMP with your personal API key. Get one the same way as 
 4. Click **New API Key**, give it a unique title, and pick **Never expires** or a future **expiration date**.
 5. Copy the full API key.
 
-For key creation, rotation and limits, see [Section 14.8](../14-administration/08-profile-settings.md).
+For key creation, rotation and limits, see [Section 14.2.4](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md).
 
 > Consider issuing a dedicated API key for WorkBuddy so you can revoke it at any time without affecting other clients.
 
@@ -46,7 +46,7 @@ Connectors are installed and managed on WorkBuddy's **Connector** page:
 | **Schema** | Access schema for the TDengine platform (`http` / `https`) | `http` |
 | **TDengine platform host** | IDMP service host | `localhost` |
 | **Port** | IDMP service port (HTTP defaults to `6042`, HTTPS to `6034`) | `6042` |
-| **TDengine API Key** | Generate one on the **API Key** tab in [Profile Settings](../14-administration/08-profile-settings.md) | — |
+| **TDengine API Key** | Generate one on the **API Key** tab in [Profile Settings](../14-administration/02-accounts-and-permissions/04-profile-settings-and-api-key.md) | — |
 
 4. Once saved, a **green dot** appears beside the TDengine card name and the card shows an **enable/disable switch**, indicating the connection is ready.
 
