@@ -150,7 +150,7 @@ The remaining seven sections of this chapter proceed layer by layer from the bot
 
 - 3.1 Elements — fields, creation, editing, deletion, and how element templates reuse the structure of the same type of asset;
 - 3.2 Attributes — attribute data reference types, contextualization fields, child attributes, expression editor, attribute templates, and KPI attributes;
-- 3.3 Object Relationships — element ownership, relationships between elements (relationship types, values, direction, maintainer), system object mounting and functional references, and file references;
+- 3.3 Object Relationships — element ownership, relationships between elements (relationship types, values, direction, and the equivalence of the two sides), system object mounting and functional references, and file references;
 - 3.4 Decision Actions and Governance — the five action types allowed by the industrial ontology and their action templates, element-level authorization, permission boundaries for agents, audit tracing, and process loops (Human in the Loop);
 - 3.5 Information Organization — why the industrial ontology is organized into three models: Asset Model, Graph Model, and Event Model; their positioning and value, static/dynamic differences, and entry points; and how the three work together;
   - 3.5.1 Asset Model — why a tree is the best starting point, the element directory tree, multiple trees and three reference types, and mounting rules for dependent objects;

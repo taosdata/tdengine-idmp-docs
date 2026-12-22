@@ -28,7 +28,7 @@ Click **+** to create a new enumeration set. Fill in the following fields:
 | Field | Description |
 |---|---|
 | **Name** (required) | A unique name. Accepts letters, numbers, underscores, hyphens, and spaces. |
-| **Value Type** | The data type of the raw values. Options: `TinyInt` (default), `SmallInt`, `Int`, `BigInt`, `TinyInt Unsigned`, `SmallInt Unsigned`, `Int Unsigned`, `BigInt Unsigned`, `Float`, `Double`, `Boolean`, `Varchar`, `Nchar`, `Timestamp`. |
+| **Value Type** | The data type of the raw values. Options: `TinyInt` (default), `SmallInt`, `Int`, `BigInt`, `TinyInt Unsigned`, `SmallInt Unsigned`, `Int Unsigned`, `BigInt Unsigned`, `Float`, `Double`, `Boolean`, `Varchar`, `Nchar`, `Timestamp`, `Relationship`. `Relationship` is used to create relationship enumeration sets; see 13.1.6 Relationship Enumeration Sets below. |
 | **Description** | Optional description of the enumeration set. |
 
 Then add one or more enumeration values in the **Value** table by clicking **+** in the table:
@@ -55,3 +55,15 @@ To edit an enumeration set, click its name in the list. To delete it, use the **
 ## 13.1.5 Using Enumeration Sets
 
 After creating an enumeration set, assign it to an attribute by selecting the enumeration set in the attribute's **Enumeration Set** field (available when the attribute's data type is a numeric type). IDMP will then display the mapped label wherever the attribute value appears — in trend charts, tables, state timelines, and events.
+
+## 13.1.6 Relationship Enumeration Sets
+
+An enumeration set whose value type is `Relationship` is called a **relationship enumeration set**. It defines the **relationship types** available in the Element Relationship Graph. In an ordinary enumeration set each value is a "name + number"; in a relationship enumeration set, values are entered as **value pairs**, each describing one kind of relationship:
+
+| Field | Description |
+|---|---|
+| **Relationship Direction** | The direction of the pair: **Directed**, **Bidirectional**, or **Undirected** |
+| **Forward Name / Forward Value** | The name and value of the forward relationship. A bidirectional or undirected pair has only this group, shown in the form as **Name / Value** |
+| **Reverse Name / Reverse Value** | Required only for a **Directed** pair; the reverse of the forward relationship, for example **Controls** and **Controlled By** |
+
+IDMP ships with three relationship enumeration sets — **Process Relationships**, **Control and Redundancy Relationships**, and **Fault Impact and Propagation Relationships** — and you can create your own. In the "Add relationship" dialog of the Element Relationship Graph, a relationship enumeration set is used as the **Relationship Type**; see [3.5.2 Graph Model](../03-data-modeling/05-information-organization/02-graph-model.md).

@@ -29,7 +29,7 @@ These references are edited directly in the element tree, not through attribute 
 
 Business relationships between elements are expressed through **relationship attributes** on elements: set an attribute's value type to object type and select `Element`, and it becomes a relationship attribute that points to another element. A reference is a directed triple:
 
-> `(Element A, Element B, Relationship Type)` — a directed connection with business semantics exists from A to B. The triple gives the two ends of the connection and its type; the specific value, direction, and owner are described by the information carried by this relationship attribute.
+> `(Element A, Element B, Relationship Type)` — a directed connection with business semantics exists from A to B. The triple gives the two ends of the connection and its type; the specific value and direction are described by the relationship value carried by this relationship attribute.
 
 Only when both ends are elements do you need to choose a **relationship type** (see [13.1 Enumeration Sets](../13-libraries/01-enumeration-sets.md)). IDMP provides three preset relationship enumeration sets that you can use directly or extend as needed:
 
@@ -43,27 +43,24 @@ Mutual backup sits under Fault Impact and Propagation Relationships because it a
 
 The idea is consistent with **OPC-UA**'s Reference / ReferenceType system: nodes are interconnected through named ReferenceTypes that express composition, attribute ownership, event triggering, and other relationships. IDMP extends this mechanism to industrial data as a whole.
 
-### 3.3.2.1 Owner and Counterpart
+### 3.3.2.1 The Two Sides of a Relationship Are Equivalent
 
-Every relationship also has two basic properties:
+Every relationship is formed jointly by two elements, and **the two sides are completely equivalent: there is no "maintaining side" or "referenced side"**. When a relationship is created, IDMP stores an "element reference" type attribute on each of the two elements: the attribute on the initiating side stores the selected relationship value, and a paired attribute is generated automatically on the counterpart element to store the reverse value of the pair. For example, after a "Controls" relationship is created from "Clean-water Tank CW-01" to "Outlet Pump House", the attribute `Controls1` appears on "Clean-water Tank CW-01" and the attribute `Controlled By1` appears automatically on "Outlet Pump House"; the two attributes point to each other. The relationship can therefore be seen from either element, and an edit or deletion on either side is reflected on the other.
 
-- **Owner**, the element that stores this relationship attribute, is the subject of the relationship. For example, "Clean-water Tank CW-01" maintains a relationship attribute in its own attributes that points to the "Outlet Pump House";
-- **Counterpart**, the target element that the relationship attribute points to.
-
-"Who maintains the relationship" and "where the arrow points" are two different things; see 3.3.2.2 Relationship Direction.
+Which side the arrow on the graph points to is determined by the relationship value; see 3.3.2.2 Relationship Direction.
 
 ### 3.3.2.2 Relationship Direction
 
-Every relationship has a **direction** property that describes, from the owner's perspective, which side the relationship points to:
+Direction is defined on the relationship value. Values in a relationship enumeration set are defined as "value pairs": a **directed** pair contains a forward value and a reverse value, such as "Controls" and "Controlled By"; a **bidirectional** or **undirected** pair has only one value. The arrow on the graph is determined solely by the relationship value and is independent of which element you view it from. From the perspective of a given element:
 
-| Direction | Meaning |
-| --- | --- |
-| **Outgoing** | From the owner to the counterpart |
-| **Incoming** | From the counterpart to the owner |
-| **Bidirectional** | Bidirectional semantics, for example mutual backup |
-| **Undirected** | No distinction of direction |
+| Direction | Meaning | Arrow on the graph |
+| --- | --- | --- |
+| **Outgoing** | The element holds the forward relationship value | Single arrow, from this element to the other side |
+| **Incoming** | The element holds the reverse relationship value | Single arrow, from the other side to this element |
+| **Bidirectional** | Bidirectional semantics, for example mutual backup | Arrows on both ends |
+| **Undirected** | No explicit direction | No arrow |
 
-Direction is **relative to the owner**. When you view a relationship from element C and C happens to be the counterpart rather than the owner, "Outgoing" and "Incoming" swap from C's perspective. The interface converts this automatically; when modeling, you only need to enter the direction from the owner's perspective.
+Edge labels on the relationship graph always show the name of the forward value, while the relationship name in the right panel is shown from the perspective of the currently selected element: the side that holds the forward value sees the forward name, and the other side sees the reverse name.
 
 ### 3.3.2.3 Relationship Type and Value
 
@@ -71,7 +68,7 @@ Every relationship belongs to a **relationship type** (an enumeration set) and t
 
 TDengine maintains relationship type definitions centrally in enumeration sets; a concrete reference is an instance stored as an object-type attribute on an element. A "relationship" in IDMP is therefore not a separate table but an attribute — which also lets it naturally inherit the permission, template, and search capabilities of attributes.
 
-Relationship attributes are stored on both sides: regardless of the relationship direction, when you create a relationship on the center element, a paired attribute is also generated on the counterpart element. Batch edits are submitted as a whole transaction; if any one fails, the whole batch rolls back, so no single relationship is left without its counterpart.
+Relationship attributes are stored once on each side: regardless of the relationship direction, when you create a relationship on either element, a paired attribute is generated on the other element. Batch edits are submitted as a whole transaction; if any one fails, the whole batch rolls back, so no single relationship is left without its counterpart.
 
 ## 3.3.3 Functional References
 
