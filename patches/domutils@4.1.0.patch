@@ -1,0 +1,24 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index c55fb099d336a6ce734af89296e6e9538ceafb7b..35b3788d212c550568c80df71637e7ebdfb20ff7 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -5,4 +5,5 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";
+ //# sourceMappingURL=index.d.ts.map
+\ No newline at end of file
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..1ae6cfe22a1b4855ba9f2879f8345071c9855524 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -5,4 +5,8 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++// Restore the deprecated domhandler type-guard re-exports that domutils 3.x
++// provided and 4.x dropped: retained consumers (cheerio-select 2.1.0,
++// css-select 4.3.0/5.2.2 default adapter, htmlparser2) still call them.
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";
+ //# sourceMappingURL=index.js.map
