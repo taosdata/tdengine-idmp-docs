@@ -14,8 +14,8 @@ The system computes an anomaly score for each participating series (the raw time
 
 Two scoring modes are involved:
 
-- **Independent scoring:** Each series is modeled and scored on its own, so scores are independent of one another. The built-in algorithms `mad` and `zscore`, as well as deployed models, use this mode.
-- **Relative scoring:** The algorithm fits jointly on all series selected in the current request, so scores are only comparable within that request and may be unstable with few samples. The built-in algorithms `diagnosis_iforest` and `ocsvm` use this mode.
+- **Independent scoring:** Each series is modeled and scored on its own, so scores are independent of one another. Deployed models use this mode.
+- **Relative scoring:** The algorithm fits jointly on all series selected in the current request, so scores are only comparable within that request and may be unstable with few samples. Both built-in algorithms, `diagnosis_iforest` and `ocsvm`, use this mode.
 
 Diagnosis analysis queries the **raw time-series data** of attributes (without downsampling), preventing chart downsampling from flattening anomalies such as spikes and ensuring that scores are based on the complete set of raw observations.
 
@@ -34,9 +34,7 @@ The diagnostic capability is provided by TDgpt and falls into two categories: **
 
 | Algorithm | Scoring Mode | Description |
 |---|---|---|
-| `mad` (Median Absolute Deviation) | Independent | Measures the deviation of each point from the series median; sensitive to spikes and bursts, and computationally efficient (the default algorithm) |
-| `zscore` (Standard Score) | Independent | Measures deviation based on the mean and standard deviation; suitable for metrics that are approximately normally distributed without extreme tails |
-| `diagnosis_iforest` (Isolation Forest) | Relative | An unsupervised ensemble algorithm fitted jointly on the series of the current request; suitable for combined anomaly screening across many metrics |
+| `diagnosis_iforest` (Isolation Forest) | Relative | An unsupervised ensemble algorithm fitted jointly on the series of the current request; suitable for combined anomaly screening across many metrics (the default algorithm) |
 | `ocsvm` (One-Class SVM) | Relative | An unsupervised algorithm fitted jointly on the series of the current request; suitable when the vast majority of samples are normal |
 
 :::note
@@ -44,6 +42,7 @@ The diagnostic capability is provided by TDgpt and falls into two categories: **
 - Built-in algorithms require 5 to 256 selected series; deployed models score each series independently and support 1 to 256 series.
 - Deployed models come from diagnosis-type models deployed on the TDgpt service and appear in the **Deployed Models** group of the algorithm dropdown.
 - Built-in algorithms require TDgpt 3.4.4.2 or later.
+- Diagnosis analyses saved with `mad` or `zscore` in earlier versions still show their historical results after the upgrade, but recalculating them fails — switch to a currently supported algorithm instead.
 
 :::
 
@@ -109,7 +108,7 @@ The **Result in Table** tab lists the rank, attribute name, time range, raw poin
 A water utility centrally monitors the pump vibration velocity of 12 pumping stations, and the operations team wants to quickly identify the station in the worst condition.
 
 1. Open the Analysis Workbench, add the `vibration velocity` attribute of all 12 stations, and set the time range to the past 8 hours (about 28,800 raw points per series).
-2. Click **Diagnosis Analysis**, select the built-in algorithm `mad`, and click **Calculate**.
+2. Click **Diagnosis Analysis**, select the built-in algorithm `diagnosis_iforest`, and click **Calculate**.
 3. Review the **Result in Table** tab:
 
 | Rank | Attribute | Raw Points | Anomaly Score | Conclusion |
