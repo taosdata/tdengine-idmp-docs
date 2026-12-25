@@ -44,7 +44,7 @@ Click the edit (pencil) icon to modify these settings.
 
 The Quality Bit Config defines the global mapping from quality codes to quality categories: using **range rules** (start code - end code → category), it classifies the integer quality codes carried by data into three quality categories — **Good**, **Questionable**, and **Bad** — and specifies a default category for codes that match no rule. Once an element attribute is bound to quality data, the system automatically reads this configuration to evaluate data quality: panels such as trend, bar, scatter, pie, table, stat, and gauge, as well as the attribute list, render data points by quality category, helping users quickly identify untrustworthy data.
 
-Quality codes come from the quality column configured in an attribute's data reference, in the format `connection/database/table/column:quality_column`. The quality column must be of type `INT`. Data ingested via OPC UA or CSV import can also carry quality bits. See [Attributes](../03-data-modeling/02-attributes.md).
+Quality codes come from the quality column configured in an attribute's data reference, in the format `connection/database/table/column:quality_column`. The quality column must be of type `INT`. Data ingested via OPC UA, OPC DA, or CSV import can also carry quality bits. See [Attributes](../03-data-modeling/02-attributes.md).
 
 **Viewing the Configuration**
 
@@ -80,13 +80,37 @@ The following rules are validated on save. Violations highlight the offending ro
 
 **Default Configuration**
 
+The built-in default configuration follows the **OPC UA** quality code convention:
+
 | Range | Category |
 | --- | --- |
 | 0 - 0 | Good |
 | 1 - 1 | Questionable |
 | 2 - 2 | Bad |
 
-The unmatched default category is `Bad`, meaning any unconfigured quality code is treated as bad quality. If your site uses the native quality code system of PI, OPC, or a similar system (for example, `246` for I/O Timeout or `308` for Doubtful), you can add those codes as named range rules as needed.
+The unmatched default category is `Bad`, meaning any unconfigured quality code is treated as bad quality.
+
+:::warning Modify the default configuration when the data source is OPC DA
+OPC DA uses a different quality code system from OPC UA: `0` means Bad, `64` (0x40) means Uncertain, and `192` (0xC0) means Good, with specific substatuses layered on top of these base codes (for example, `24` for communication failure and `216` for local override). If the default configuration is kept, normal OPC DA data (code `192`) matches no range and is therefore judged as bad quality by the default category, while faulty data (code `0`) is judged as good — the rendered quality is the opposite of the actual state.
+
+When the data source is OPC DA, adjust the default configuration to range-based rules before ingesting data:
+
+| Range | Category | Description |
+| --- | --- | --- |
+| 0 - 63 | Bad | OPC DA Bad and its substatuses |
+| 64 - 127 | Questionable | OPC DA Uncertain and its substatuses |
+| 192 - 255 | Good | OPC DA Good and its substatuses |
+
+Notes:
+
+- Before configuring, sample the quality column to verify the codes actually written (check them in the data browser or via SQL queries), and define ranges based on the actual values
+- OPC DA quality codes are 16-bit. Some drivers stack vendor-specific extension bits on top, pushing codes outside the standard ranges above; in such cases, add range rules based on the actual codes
+- Keep the unmatched default category as `Bad`: reserved codes not covered by the ranges above (such as 128 - 191) are treated as bad quality, which follows the conservative principle
+
+The Quality Bit Config is a system-level global configuration with a single set of range rules, so it cannot accommodate multiple quality code systems at the same time. If the system ingests data from sources using different quality code systems — such as OPC UA and OPC DA — the quality codes should be unified at data write time: for example, convert OPC DA codes to the OPC UA convention (0 = Good, 1 = Questionable, 2 = Bad) so that all data is written to TSDB with a single code system, and then configure the quality ranges to match the unified codes. For data transformation on the write side, see [TDengine TSDB Data Processing and Modeling](https://docs.tdengine.com/data-ingest-and-delivery/data-ingestion/processing-and-modeling/).
+:::
+
+If your site uses the native quality code system of PI or a similar system (for example, `246` for I/O Timeout or `308` for Doubtful), you can add those codes as named range rules as needed.
 
 If the System Log is enabled, a confirmation dialog appears when you click save, where you can enter an operation reason. After the save succeeds, the change is recorded in the system log.
 
