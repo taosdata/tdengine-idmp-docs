@@ -19,7 +19,7 @@ The General Information toolbar provides the following action controls.
 |---|---|
 | **Back to List** | Return to the events list |
 | **Ack** | Acknowledge the event |
-| **Add to Group** | Add this event to one or more custom groups for quick access from the left sidebar |
+| **Add to Group** | Add this event to one or more static groups for quick access from the left group tree |
 | **Root Cause Analysis** | Open a root cause analysis view for this event |
 | **Analysis Workbench** |  Add to Analysis Workbench for the event's time range on its associated element |
 | **Resend** | Manually re-dispatch notifications for this event — one resend task is created for each of the event's alert instances; ended events can be resent too, and events that never sent a notification are force-dispatched with content freshly rendered from the currently effective rules; an explicit error is shown when the event has been acknowledged, has been marked invalid, or no resendable content can be produced at all |

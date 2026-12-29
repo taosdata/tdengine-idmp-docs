@@ -81,7 +81,7 @@ The following controls appear in the view mode toolbar for every panel type:
 |---|---|
 | **Back to List** | Return to the Panels tab |
 | **Edit** | Open the panel editor |
-| **Add to Group** | Add this panel to one or more custom groups for quick access |
+| **Add to Group** | Add this panel to one or more static groups for quick access from the group tree |
 | **Time picker** | Select the time range for the chart (e.g., Last 7 Days). Click the dropdown arrow for preset ranges or a custom range. |
 | **Zoom out** | Expand the time range to the next level |
 | **Refresh** | Reload the chart data immediately |
@@ -267,6 +267,6 @@ Hover over an annotation and click the **Delete** icon, then confirm in the conf
 
 **Categories** are free-form text tags assigned to a panel in the General settings. They appear in the Categories filter dropdown on the Panels tab, letting users quickly find panels by function or system area (e.g., Electrical, Mechanical, Quality).
 
-**Groups** organize panels into custom named collections for quick access. Grouped panels are accessible from **Panel Groups** in the left sidebar of the global dashboard view.
+**Groups** let you add panels to static groups or collect them automatically with dynamic group search rules. Groups appear under the **Groups** node in the left navigation of the Explorer, the Dashboard/Panel page, and the Events page. See [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md) for details.
 
 **Convert to Template** saves the panel's configuration as a reusable panel template. Once saved to the template library, the same panel structure can be applied to other elements of the same type without reconfiguration. See [Panel and Dashboard Templates](./07-panel-dashboard-templates.md) for details on template management.

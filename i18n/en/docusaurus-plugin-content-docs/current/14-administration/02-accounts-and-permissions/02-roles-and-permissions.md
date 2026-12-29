@@ -35,7 +35,7 @@ A role can contain multiple permission groups, or only a few. Permission groups 
 
 Users obtain roles from two sources: directly assigned to the user, or inherited through a user group. A user can hold multiple roles and belong to multiple user groups; the effective permissions are the union of all sources. For user group hierarchy and role inheritance rules, see [section 14.2.1.2 User Groups](./01-users-and-user-groups.md).
 
-Role permissions determine which functional operations a user can perform. For element resources, visibility is further limited by the top-level element scope configured for the user under each role. For details, see [section 14.2.2.4 Element-Level Access Control](#14224-element-level-access-control). Resource Security Configuration goes a step beyond functional permissions by determining whether an operation requires a submitted reason or identity verification; see [section 14.3.7 Resource Security Configuration](../03-system-configuration.md#1437-resource-security-configuration).
+Role permissions determine which functional operations a user can perform. For element resources, visibility is further limited by the top-level element scope configured for the user under each role. For details, see [section 14.2.2.4 Element-Level Access Control](#14224-element-level-access-control). Resource Security Configuration goes a step beyond functional permissions by determining whether an operation requires a reason or Password/MFA verification; see [section 14.3.7 Resource Security Configuration](../03-system-configuration.md#1437-resource-security-configuration).
 
 ## 14.2.2.2 Built-in Roles
 

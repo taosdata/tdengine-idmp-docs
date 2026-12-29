@@ -710,29 +710,56 @@ Notes:
 
 ## 14.3.6 User Security Configuration
 
-Click **System Configuration** → **User Security Configuration** to open the User Security page. User security policies are disabled by default; use the **Enable Security Policy** switch to turn them on or off.
+Open **System Configuration → User Security** from the Admin Console. The page groups its settings into **Login authentication**, **Account Protection**, and **Session Security**, with 6 items in total. The status tag at the top right shows how many items are currently on (for example, `4 / 6 turned on`); when the security policy is off, it shows **Security policy is off**. User security policies are off by default.
 
-![Enable User Security Configuration](./images/user-security-01.png)
+![User Security Configuration](./images/user-security.png)
 
-After **Enable Security Policy** is turned on, you can configure account protection, session security, and related settings. Changes take effect immediately when saved. When **Enable Security Policy** is turned off, Failed Login Protection, Password Expiration, Password History Limit, and Only One Active Session do not take effect. **Login MFA** and **Session Lifetime** are controlled independently by their own switch or value and are not affected by the master switch.
+**Enable Security Policy** is the master switch at the top of the page. It controls Failed Login Protection, Password Expiration, Password History Limit, and Only One Active Session. When the master switch is off, the switches and numeric fields for these four items are dimmed, cannot be modified, and do not take effect; the values you entered are retained. Turning the master switch back on switches all four items on, after which you can turn off individual items as needed. **Login MFA** and **Session Lifetime** take effect independently of the master switch and remain editable when the master switch is off.
 
-| Security Setting | Description |
-| --- | --- |
-| **Failed Login Protection** | Set the maximum number of failed login attempts and the lockout duration after exceeding the limit |
-| **Password Expiration** | Set the validity period (in days) for account passwords, and the number of days in advance to warn users before expiration. When enabled, users must change their passwords within the specified time range |
-| **Password History Limit** | Set the number of previous passwords that cannot be reused — the current password must differ from the specified number of previous passwords |
-| **Only One Active Session** | When enabled, a new login for the same account automatically invalidates all other online sessions, ensuring only one active session per account |
-| **Login MFA** | Toggle. When enabled, sign-in requires entering an email verification code on the MFA verification page after the password check passes before the user can enter the system. Verification flow and brute-force rules: see [Section 14.2.5.4](./02-accounts-and-permissions/05-mfa.md) |
-| **Session Lifetime (hours)** | Validity of login tokens (1–8760 hours); once expired, users must sign in again. Applies to all web login sessions; when not configured, the system default is used |
+The settings on the page are as follows:
 
-![User Security Configuration](./images/user-security-02.png)
+| Section | Setting | Description |
+|---|---|---|
+| Login authentication | **Login MFA** | Toggle. When enabled, local password sign-in requires an email verification code after the password check; OAuth/SSO sign-in is not affected by this switch. If active local password or LDAP accounts do not have an email address configured, enabling it prompts an error and the save is rejected. Takes effect from the user's next sign-in |
+| Account Protection | **Failed Login Protection** | Toggle, maximum failed attempts, and lock duration (minutes). Locks the account for the specified number of minutes after the configured number of consecutive failed sign-ins. Both values must be at least 1 |
+| Account Protection | **Password Expiration** | Toggle, expiration days, and warning days. Requires users to change their password at expiration and reminds them in advance according to the warning days. Expiration days must be at least 1; warning days can be 0 but must be less than expiration days |
+| Account Protection | **Password History Limit** | Toggle and history count. A new password cannot repeat any of the last N passwords; the history count must be at least 1 |
+| Session Security | **Only One Active Session** | Toggle. When enabled, a new sign-in to the same account invalidates the account's other online sessions |
+| Session Security | **Session Lifetime** | Numeric field in hours, from 1 to 8760. Users must sign in again after their login session expires. The default value comes from the system login-token lifetime (normally 168 hours, or 7 days) |
+
+Each setting shows its recommended value and current value. Click **Save** at the bottom of the page to apply your changes, or **Cancel** to discard unsaved changes. Changes take effect for all users immediately after saving; Login MFA applies from the user's next sign-in.
 
 ## 14.3.7 Resource Security Configuration
 
-Click **System Configuration** → **Resource Security Configuration** to open the page. At the top of the page, the current counts of operations, resources, and enabled items are shown. You can search by resource or operation name and switch to **Only enabled**. Resource security configuration covers multiple resource types in the current system, including elements, dashboards, real-time analyses, events, templates of various kinds, as well as users, user groups, roles, data connections, notifications, system configuration, backup and restore, and more. The complete list is the one shown on the page.
+Open **System Configuration → Resource Security Configuration** from the Admin Console. Above role and element permissions, this page adds pre-execution security requirements to individual resource operations: whether a reason is required, and whether Password or MFA verification is required. Resource security configuration does not change which operations a user is allowed to perform; it determines what additional confirmation is required when a protected operation is executed.
 
-![View Resource Security Configuration](./images/resource-security-01.png)
+![Resource Security Configuration](./images/resource-security.png)
 
-On the Resource Security Configuration page, click the **Edit** button in the upper-right corner to enter editing mode. Expand a resource group to configure **Require reason** and a **Verification** method for each operation (None, Password, or MFA). Operations marked **Guardian baseline · locked** cannot be modified.
+The main area displays operations in a tree table grouped by resource. Each resource header shows the number of **protected / all operations** for that resource and the number of unprotected delete operations. Expanded operation rows show the operation name, operation type (Create, Update, Delete, or Reveal), and current protection status. The **Reason** column uses the **Require a reason** switch to control whether a reason is required; the **Verification method** column offers **None**, **Password**, and **MFA**. An operation counts as protected if it requires a reason or its verification method is not **None**. **Password** requires re-entering the current account password; **MFA** uses the verification flow described in [14.2.5 Multi-Factor Authentication (MFA)](./02-accounts-and-permissions/05-mfa.md).
 
-![Edit Resource Security Configuration](./images/resource-security-02.png)
+At the top of the page:
+
+- **Type** filters operations by Create, Update, Delete, or Reveal. Multiple types can be selected.
+- The search box searches resource and operation names.
+- The **Unprotected only** checkbox shows only operations that neither require a reason nor have a verification method configured.
+
+The page header shows the current category (Search results when searching) and its statistics: the number of protected operations for the category when not searching, or the number of matched resources when searching. The **Categories** navigation on the right contains **All** and six categories. The number after each category shows its protected / all operation counts; these counts do not change with search or the **Type** filter, and clicking a category only filters the list without changing configuration:
+
+| Category | Main resources (examples) |
+|---|---|
+| **Resource objects** | Elements, documents, dashboards, real-time analyses, events, composite metrics, KPIs, quality analysis, and more |
+| **Templates and knowledge** | Element, event, dashboard, panel, notification rule, and action templates; recipes; categories; enumeration sets; units of measurement; and more |
+| **Connections and integration** | Data connections, asset modeling, table connections, data ingestion, ICF integration, sharing, Excel Add-in, and more |
+| **AI capabilities** | AI connections, MCP, AI scheduled tasks, AI observability, knowledge graphs, and more |
+| **Identity and permissions** | Users, user groups, roles, SSO, LDAP, and more |
+| **System and operations** | System configuration, security configuration, mail configuration, notification templates, system statistics, system logs, backup, restore, import/export, sample data, version control, and more |
+
+The footer shows the resource count and unprotected delete operation count for the current category; these counts are also independent of search and **Type** filters.
+
+In view mode, the inline controls cannot be changed. Users with edit permission can click the **Edit** button in the upper-right corner to adjust the Require a reason switch and Verification method for each operation. Click **Save** at the bottom of the page to submit the changes as one batch, or **Cancel** to discard unsaved changes. The column settings in the upper-right corner can show or hide the **Reason** and **Verification method** columns; the **Resource / Operation** column is always shown.
+
+Operations marked **Guardian baseline · locked** cannot be modified and are always counted as protected. **Reveal** operations can only configure the verification method; their **Reason** column displays **—**.
+
+:::note
+Saving the resource security configuration is itself protected by the guardian baseline: clicking **Save** opens security verification, which requires password verification by default but also lets you switch to multi-factor authentication in the dialog. All changes waiting to be saved require only one identity verification and are written together once verification succeeds.
+:::

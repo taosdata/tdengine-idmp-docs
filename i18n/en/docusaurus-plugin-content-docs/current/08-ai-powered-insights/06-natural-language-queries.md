@@ -68,7 +68,7 @@ The AI Assistant sends the active context together with each question. The conte
 
 Click the close icon on an element tag or the page tag to exclude that part of the context from subsequent questions on the current element or page; closed tags are restored when the selected element or page changes. Closing a manually added element tag removes that element from the context; to use it again, add it back from the tree.
 
-To add another element, hover over an element, a favorite element, or an element in a group in the left tree, and click the **Add to AI Assistant context** button at the left of the row actions. The AI Assistant opens automatically and shows a tag for the element above the input. Click the same button again to remove it. Up to five elements can be added; at most three context tags are displayed above the input at a time, and the remaining elements are still sent with each request. Tags that are not displayed cannot be closed from the input; remove those elements with the tree button.
+To add another element, hover over any element or an element in a group in the left navigation tree, and click the **Add to AI Assistant context** button at the left of the row actions. The AI Assistant opens automatically and shows a tag for the element above the input. Click the same button again to remove it. Up to five elements can be added; at most three context tags are displayed above the input at a time, and the remaining elements are still sent with each request. Tags that are not displayed cannot be closed from the input; remove those elements with the tree button.
 
 Manually added elements persist across page navigation within the current browser session and are cleared when the page is refreshed.
 

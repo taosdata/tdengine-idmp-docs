@@ -51,7 +51,7 @@ The System Log offers four control levels, with auditing and compliance capabili
 | **Level 3** | Change Control      | Change management is on; users must fill in a reason for change before saving modifications to designated objects                                          |
 | **Level 4** | Review & Approval   | On top of Change Control, adds password verification / e-signature, with optional third-party review integration (planned, not yet released) |
 
-On the **Resource Security Configuration** page you can enable change management for each kind of resource object individually; changes take effect immediately after saving.
+On the **Resource Security Configuration** page you can configure, by resource and operation, whether a reason is required; changes take effect after saving.
 
 ## 14.5.2.4 Enabling the System Log
 
@@ -71,9 +71,9 @@ Operations that occurred before the System Log was enabled are not retroactively
 
 Once the System Log is on, open **Admin Console → System Configuration → Resource Security Configuration**.
 
-![Resource Security Configuration page](../images/audit-trail-03.png)
+![Resource Security Configuration page](../images/resource-security.png)
 
-Here a user with the Log Configuration permission can click the edit button to set, for each kind of resource object, whether a reason for change must be submitted. Once this is enabled for a resource type, the corresponding operations on that type of resource must be accompanied by a reason for change.
+Here a user with the appropriate configuration permission can click the edit button and configure, for each resource operation, whether a reason is required. Once enabled, the corresponding operation must be accompanied by a reason.
 
 ### Viewing Logs
 

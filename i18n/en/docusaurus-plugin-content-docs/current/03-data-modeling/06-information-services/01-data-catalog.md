@@ -10,7 +10,7 @@ The first information service is the Data Catalog, which answers "what is in the
 
 This is exactly how IDMP makes data "AI-ready": the AI engine uses the asset tree as an index to retrieve data. When you ask in AI Q&A, "Which pumps at Site A exceeded the vibration threshold last week?", the AI traverses the Data Catalog, identifies the relevant elements, retrieves the correct attributes, and gives an answer backed by evidence. A clearly structured Data Catalog is not just an organizational tool; it is the foundation that makes AI queries accurate, contextual, and actionable.
 
-The Data Catalog provides three complementary ways to locate data: browse the tree, search by criteria, and save frequently used results as groups and filters.
+The Data Catalog provides three complementary ways to locate data: browse the tree, search by criteria, and put frequently used objects into groups or save them as filters.
 
 ## 3.6.1.1 Browsing the Element Tree
 
@@ -24,7 +24,7 @@ The **element tree** in the left sidebar of the Explorer page provides a hierarc
 
 The element tree supports hierarchies of arbitrary depth. Expand only the branches relevant to the current task and collapse the rest to keep the sidebar tidy and easy to use.
 
-Below the element tree, the sidebar also contains four additional sections: **Element Groups**, **Attribute Groups**, **Element Filters**, and **Attribute Filters** — both groups and filters come in element and attribute variants. See [3.6.1.4](#3614-element-groups-and-attribute-groups) for groups and [3.6.1.5](#3615-element-filters-and-attribute-filters) for filters.
+Below the element tree, the sidebar also contains three additional sections: **Groups**, **Element Filters**, and **Attribute Filters**. See [3.6.1.4](#3614-groups-and-quick-access) for groups and [3.6.1.5](#3615-element-filters-and-attribute-filters) for filters.
 
 ![The ⋮ menu of an element node: New Child Element, Sort by Name, Add to AI Assistant context, and more](../../images/03-element-node-menu.png)
 
@@ -87,28 +87,13 @@ Click **Advanced** to expand additional filter fields. For **Element** searches:
 
 For **Attribute** searches, the Advanced panel provides Attribute Name, Attribute Description, Attribute Categories, Attribute Value Type, Maximum Results, Order By, and an **Element Criteria** subsection (Root Path, Name, Description, Categories) that restricts the element scope to which the attributes belong.
 
-## 3.6.1.4 Element Groups and Attribute Groups
+## 3.6.1.4 Groups and Quick Access
 
-You can organize elements or attributes into custom-named **groups** for quick access. An element or attribute can belong to multiple groups at the same time; groups come in two types, **Element Groups** and **Attribute Groups**, with identical operations but independent management.
+An additional **Groups** node appears below the element tree. Groups are quick-access entry points for users: you can manually add elements, attributes, panels, dashboards, real-time analyses, and events to static groups, or create a dynamic group whose search rule collects matching objects automatically. Explorer, the Dashboard/Panel page, and the Events page share the same group tree, so a group created or shared on one page is also visible and can be opened on the other pages.
 
-**Element Groups**
+From the **⋮** menu on an element or attribute row, choose **Add to Group** to add the object to one or more static groups, or create a group directly in the dialog. For creating groups, maintaining members, dynamic rules, and permission sharing, see [11.5 Groups and Quick Access](../../11-collaboration/05-group-and-quick-access.md).
 
-To add an element to a group:
-
-1. In the element tree, hover over an element, click the **⋮** menu, and select **Add to Group**; alternatively, click the **Add to Group** icon in the General tab toolbar.
-2. The group dialog opens and lists all current groups (groups that already contain this element are shown selected).
-3. Select the target groups. To create a new group, enter a name in the input box at the bottom and click **+**.
-4. Click **Confirm** to complete the addition.
-
-To access groups, click **Element Groups** in the left sidebar (below the element tree) to open the group list page. The list shows each group's name and the number of elements it contains. Click a group name to view all elements in that group, or click an element name to navigate directly to that element.
-
-To manage a group, click the **⋮** menu in the group list to **Rename** or **Delete** the group.
-
-**Attribute Groups**
-
-Attribute Groups work the same way as Element Groups, with the entry point on an attribute row: on the **Attributes** tab of an element detail page, hover over an attribute and click the **⋮** menu, then select **Add to Group**; the remaining steps are the same as for Element Groups.
-
-The Attribute Groups list is under **Attribute Groups** in the sidebar and shows the group name and the number of attributes it contains; click a group name to view its attributes, or click an attribute name to open the attribute details.
+Element Filters and Attribute Filters remain in their corresponding nodes in the left navigation. Filters store query conditions that are re-executed on every click; groups store object links or a query rule. See [3.6.1.5](#3615-element-filters-and-attribute-filters) for filter usage.
 
 ## 3.6.1.5 Element Filters and Attribute Filters
 

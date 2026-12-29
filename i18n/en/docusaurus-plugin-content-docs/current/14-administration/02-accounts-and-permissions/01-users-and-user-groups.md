@@ -167,6 +167,8 @@ The dialog shows two panels:
 
 A user can hold multiple roles, each with its own element access configuration. The user's effective element access is the union of all granted top-level nodes across all their roles.
 
+The same role row also provides a **Groups Allowed** column between **Elements Allowed to Access** and **Data Connections Allowed**. Click the column to open the group selector and select one or more groups for the current role. The role then receives View permission on the selected groups and all of their subgroups. This column grants View permission only; to grant Edit or Manage, add a direct grant in the group's permission settings. The group selection is submitted together with the role assignment. For complete information about group permissions and sharing, see [11.5.6 Group Permissions and Sharing](../../11-collaboration/05-group-and-quick-access.md#1156-group-permissions-and-sharing).
+
 For the complete list and purposes of built-in roles, see [section 14.2.2.2 Built-in Roles](./02-roles-and-permissions.md#14222-built-in-roles).
 
 ### 14.2.1.1.7 Password Reset and Change
@@ -214,6 +216,8 @@ In the roles area of the group detail or edit page, you can assign or remove rol
 Users can belong to multiple groups, and their effective permissions are the union of all permission sources.
 
 When the same user gets roles through multiple group paths, the system merges all available permissions.
+
+The user group role table also provides a **Groups Allowed** column. After groups are selected for a role, members of the current user group and its descendant user groups receive View permission on the selected groups and their subgroups through that role. This column grants View permission only. For complete information about group permissions, see [11.5.6 Group Permissions and Sharing](../../11-collaboration/05-group-and-quick-access.md#1156-group-permissions-and-sharing).
 
 ### 14.2.1.2.4 Hierarchy and Deletion Rules
 

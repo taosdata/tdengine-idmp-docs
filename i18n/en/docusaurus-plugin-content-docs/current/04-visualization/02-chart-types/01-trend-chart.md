@@ -37,7 +37,7 @@ The Trend Chart provides a set of chart-specific toolbar buttons in view mode (h
 | Control | Description |
 |---|---|
 | **Edit** | Enter the edit page for the current panel |
-| **Add to Group** | Add the current panel to a custom group for quick access |
+| **Add to Group** | Add the current panel to a static group for quick access from the group tree |
 | **Downsampling** | Enable or disable downsampling |
 | **Multi-Swimlane** | Display each metric in its own horizontal lane instead of sharing a single Y axis |
 | **Window Analysis** | Run a window analysis on the current time-series data. Supported types include sliding, state, event, anomaly detection, session, and count windows |

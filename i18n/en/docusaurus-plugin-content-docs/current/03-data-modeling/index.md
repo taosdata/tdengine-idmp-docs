@@ -157,7 +157,7 @@ The remaining seven sections of this chapter proceed layer by layer from the bot
   - 3.5.2 Graph Model — why a Graph Model is needed, how relationships are defined, how to view, filter, and edit the element relationship graph, and how to handle relationship anomalies;
   - 3.5.3 Event Model — individual events, batch events, Process Recipes, event organization, and event analysis;
 - 3.6 Information Services — the four data services and the division of labor among them;
-  - 3.6.1 Data Catalog — browsing the element tree, search and advanced filtering, element groups and element filters, and locating data from events;
+  - 3.6.1 Data Catalog — browsing the element tree, search and advanced filtering, groups and quick access, element filters and attribute filters, and locating data from events;
   - 3.6.2 Data Contextualization — context from three directions: elements, attributes, and events, and how they make a value readable;
   - 3.6.3 Data Standardization — unified naming, formulas and string builder conversion, units of measurement, templates, categories, and limits;
   - 3.6.4 Data Tasks — where tasks are initiated, how connectors work, how to view execution records, and the boundaries that must be observed;

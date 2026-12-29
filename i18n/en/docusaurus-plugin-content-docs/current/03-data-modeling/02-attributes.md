@@ -286,7 +286,7 @@ The **⋮** menu in the attributes list also provides the following operations:
 | **History Value** | View the historical time-series data for this attribute |
 | **Rebuild** | An operation specific to KPI attributes: rebuild the KPI |
 | **Delete** | Delete the attribute (see [3.2.7](#327-deleting-attributes)) |
-| **Add to Group** | Add this attribute to an attribute group |
+| **Add to Group** | Add this attribute to one or more static groups |
 | **Associated RT Analysis** | When this attribute is an output attribute of one or more real-time analyses, each of them is listed here by name (with a link icon); click one to jump directly to its real-time analysis detail view |
 
 The **Associated RT Analysis** row in the attribute detail view serves the same purpose as the menu item in the table above: it lists every real-time analysis that uses this attribute as an output, and clicking a name jumps to the corresponding real-time analysis detail view. For an element attribute, it lists the real-time analyses on the element; for an attribute template, it lists the RT Analysis Templates in Libraries.

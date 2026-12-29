@@ -118,7 +118,6 @@ Click **View** on a dashboard card to open the dashboard in full view mode.
 |---|---|
 | **Back to List** | Return to the Dashboards tab |
 | **Edit** | Open the dashboard editor |
-| **Favorite** | Mark this dashboard as a favorite for quick access |
 | **Time picker** | Set the time range for all panels in the dashboard |
 | **Refresh** | Reload all panel data |
 | **Auto-refresh** | Set an automatic refresh interval |
@@ -199,12 +198,11 @@ The snapshot captures the view state at the moment the share is created; later c
 
 The **Dashboards** item in the main navigation bar opens the global dashboards list, which shows all dashboards across every element in the system.
 
-The left sidebar of the global view organizes navigation into six sections:
+The left sidebar of the global view organizes navigation into five sections:
 
 - **Dashboards:** The primary list of all dashboards system-wide.
 - **Panels:** A global list of all saved panels across all elements.
-- **Dashboard Groups:** Custom groups containing dashboards you have added.
-- **Panel Groups:** Custom groups containing panels you have added.
+- **Groups:** The group tree shared by all pages, including grouped dashboards, panels, and other objects (see [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md)).
 - **Dashboard Filters:** Saved filter configurations for the dashboards list.
 - **Panel Filters:** Saved filter configurations for the panels list.
 

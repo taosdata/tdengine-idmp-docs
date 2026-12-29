@@ -130,7 +130,7 @@ Events must be added to a workbench before they can be compared. The event list 
 
 ### Adding from the Event List
 
-Click **Events** in the top navigation, or switch to the **Events** tab on an element detail page. For the search, filter, and grouping entry points in the event list, see [6.3.1](../06-events/03-browsing-events.md#631-the-global-events-view); only the analysis-related parts are repeated here.
+Click **Events** in the top navigation, or switch to the **Events** tab on an element detail page. For the event list's search and filter entry points, see [6.3.1](../06-events/03-browsing-events.md#631-the-global-events-view). For groups, see [6.3.4 Groups and Saved Filters](../06-events/03-browsing-events.md#634-groups-and-saved-filters). Only the analysis-related parts are repeated here.
 
 Click the search icon in the toolbar to open the search dialog. You can filter events by name, description, template, severity, acknowledgment status, cause code, creation and update time ranges, maximum number of results, sort order, and element root path.
 
@@ -142,13 +142,13 @@ Once you find the target events, there are three ways to add them to the Analysi
 - Select several events and add them in one batch operation
 - Open an event's detail page and jump to the workbench from there
 
-### Saved Filters and Event Groups
+### Saved Filters and Groups
 
 To reuse a common set of conditions, click **Save As** in the search result toolbar to store them as a named filter. Saved filters appear under **Event Filters** in the left sidebar; click one to run the same query again.
 
-To keep a set of events together over time, use **event groups**: choose **Add to Group** in the event row's ⋮ menu. An event can belong to several groups; a group supports batch acknowledgment, adding to a trend chart, and batch deletion. Deleting a group does not delete the events themselves.
+To keep a set of events together over time, you can add them to groups: choose **Add to Group** in the event row's ⋮ menu to add an event to one or more static groups; you can also create a dynamic group with Event as the object type to collect events automatically by search conditions. Deleting a group does not delete the events themselves.
 
-The difference: a filter stores query conditions and runs again each time you click it, while a group stores specific events and does not change with conditions. For details, see [6.3.4 Event Groups and Saved Filters](../06-events/03-browsing-events.md#634-event-groups-and-saved-filters).
+The difference: a filter stores query conditions and runs again each time you click it, while a static group stores object links and a dynamic group stores a query rule that is re-executed when the group is opened or refreshed. For details, see [6.3.4 Groups and Saved Filters](../06-events/03-browsing-events.md#634-groups-and-saved-filters) and [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md).
 
 ### The Two Add Actions
 

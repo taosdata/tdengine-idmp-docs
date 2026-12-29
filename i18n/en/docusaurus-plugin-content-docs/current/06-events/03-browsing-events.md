@@ -40,10 +40,10 @@ The following filter controls support narrowing the event list by acknowledgment
 
 ### 6.3.1.3 Left Sidebar
 
-The left sidebar provides quick access to event groups and saved event filters.
+In addition to the global event list, the left sidebar provides access to groups and saved event filters.
 
-- **Event Groups:** User-created named groups; any event can be added to one or more groups for quick access (see [Event Groups](#6341-event-groups) below).
-- **Event Filters:** Saved filter configurations (see [Saved Event Filters](#6342-saved-event-filters) below)
+- **Groups:** The group tree shared by all pages. Add events to static groups or collect them automatically with a dynamic rule. See [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md) and [6.3.4.1 Events and Groups](#6341-events-and-groups).
+- **Event Filters:** Saved filter configurations (see [Saved Event Filters](#6342-saved-event-filters) below).
 
 ### 6.3.1.4 Event List Columns
 
@@ -196,32 +196,26 @@ Typical integrations:
 
 Two things to watch: column names must match the language and configuration of the target system, so download the template through the API before filling it in; authentication uses an API key shared with the MCP interface and the CLI. For endpoints and calling conventions, see [Integrating with Other Systems](../15-integrating-with-other-systems/index.md).
 
-## 6.3.4 Event Groups and Saved Filters
+## 6.3.4 Groups and Saved Filters
 
-The left sidebar offers two entries with different purposes: an **Event Group** is a hand-picked collection of events — whatever you put in is what it contains — while a **Saved Filter** stores a set of query conditions that is re-executed on every click.
+The **Groups** node and the **Event Filters** node in the left sidebar serve different purposes: **Groups** are quick-access entry points for team sharing, where events can be added manually to static groups or collected automatically by a dynamic group's search conditions; **Saved Filters** store a set of query conditions that is re-executed on every click.
 
-Note that the **Group** control in the toolbar is a different feature: it groups the list by attribute for display and does not create a collection.
+Note that the **Group** control in the events list toolbar is a different feature: it groups the list by event attribute for display and does not create a collection.
 
-### 6.3.4.1 Event Groups
+### 6.3.4.1 Events and Groups
 
-An event group gathers the events you care about into one place. It can span elements and templates, and is independent of event time and status. A single event may belong to several groups.
-
-**Create a group:** open **Group List** in the left sidebar and click **+** above the list, or open the node's **⋮** menu and choose **New Group**, then enter a name. Names are limited to 50 characters.
+Events can span elements and templates and be added to one or more static groups, regardless of event time and status. Group creation, hierarchy, and permission sharing use the same mechanism as for other objects. For complete operations, see [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md).
 
 **Add events to a group:**
 
-1. In the events list, open the **⋮** menu at the end of the row for the target event.
+1. Open the **⋮** menu on an event row in the events list, on the event detail page, or on an event node in the left tree.
 2. Choose **Add to Group**.
-3. Select one or more groups in the dialog. If the target group does not exist yet, click **+ New Group** to create it inline.
+3. Select one or more static groups in the dialog. If the target group does not exist yet, click **+ New group** to create it inline.
 4. Click **Add**.
 
-**View a group:** click the group name; the right pane shows the events in that group with the same toolbar as the global events view. You can open details, batch-acknowledge, add to a trend chart, batch-delete, and save as a panel.
+Members of a static group are not added or removed automatically, and changes in event status do not change their membership. To collect events automatically when conditions are met, create a dynamic group with **Event** as the object type and configure search conditions; dynamic group results are queried in real time when opened or refreshed.
 
-**Remove an event:** choose **Remove from Group** from the **⋮** menu on the row inside the group. This only removes the membership; the event stays in the system.
-
-**Rename or delete a group:** open the **⋮** menu on the group node and choose **Rename Group** or **Delete Group**. Deleting a group removes the collection only, not the events inside it.
-
-Groups are maintained by hand: new events are not added automatically, and a change in event status does not move an event in or out. To classify events by condition, use saved filters below.
+To remove an event from a group, choose **Remove from group** from the **⋮** menu on the object node or member page row. This removes only the link; the event is not deleted. Deleting a group does not delete its events either. Events in a group are listed uniformly on the member page; click an event name to open its details.
 
 ### 6.3.4.2 Saved Event Filters
 

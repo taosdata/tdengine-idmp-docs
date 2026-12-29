@@ -40,7 +40,7 @@ On the far right is your **avatar menu**. Open it to reach personal settings, sw
 The left panel shows the tree structure for the active module. In the **Explorer**, it contains four sections:
 
 - **Elements** — The asset hierarchy. Click the arrow to expand a node; click the element name to select it. Use the search icon to find elements by name.
-- **Element Groups** — User-created named groups; elements can be added to one or more groups for quick access.
+- **Groups** — The group tree shared by Explorer, the Dashboard/Panel page, and the Events page. Add elements, attributes, panels, dashboards, real-time analyses, and events for quick access and team sharing (see [11.5 Groups and Quick Access](../11-collaboration/05-group-and-quick-access.md)).
 - **Element Filters** — Saved search filters that let you quickly recall a specific set of elements.
 - **Attribute Filters** — Saved search filters that let you quickly recall a specific set of attributes.
 
