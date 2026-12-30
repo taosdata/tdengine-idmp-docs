@@ -156,7 +156,7 @@ Deletion does not physically erase the record: the profile is retained, but the 
 
 ### 14.2.1.1.6 Controlling Element Access per Role Assignment
 
-When assigning a role to a user, you can also restrict which elements that user can access under that role. This is done through the **Resource Configuration** dialog, opened by clicking the **Elements Allowed to Access** column for a role row.
+When assigning a role to a user, you can also restrict which elements that user can access under that role. This is done through the **Resource Configuration** dialog, opened by clicking the **Elements Allowed** column for a role row.
 
 The dialog shows two panels:
 

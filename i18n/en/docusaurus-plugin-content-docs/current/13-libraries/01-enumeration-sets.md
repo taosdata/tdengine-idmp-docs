@@ -56,6 +56,8 @@ To edit an enumeration set, click its name in the list. To delete it, use the **
 
 After creating an enumeration set, assign it to an attribute by selecting the enumeration set in the attribute's **Enumeration Set** field (available when the attribute's data type is a numeric type). IDMP will then display the mapped label wherever the attribute value appears — in trend charts, tables, state timelines, and events.
 
+In addition to assigning an enumeration set to an attribute, an expression can reference an enumeration value by its member name with `enumSet['SetName']|enum['MemberName']`, which is resolved to the underlying value on save. See [Section 3.2.10.8](../03-data-modeling/02-attributes.md#32108-referencing-enumeration-set-values) for the available locations and restrictions.
+
 ## 13.1.6 Relationship Enumeration Sets
 
 An enumeration set whose value type is `Relationship` is called a **relationship enumeration set**. It defines the **relationship types** available in the Element Relationship Graph. In an ordinary enumeration set each value is a "name + number"; in a relationship enumeration set, values are entered as **value pairs**, each describing one kind of relationship:

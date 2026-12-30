@@ -73,7 +73,7 @@ Because elements are organized in a tree hierarchy, element access is controlled
 
 Elements that a user cannot access are completely invisible in the asset tree — they do not appear even as collapsed nodes. Attributes, analyses, events, panels, and dashboards linked to inaccessible elements are equally hidden, ensuring strong data isolation between teams, sites, or business units.
 
-When assigning a role to a user, open the **Resource Configuration** dialog from the **Elements Allowed to Access** column and select the top-level element nodes the user can access under that role. For details, see [section 14.2.1.1.6 Controlling Element Access per Role Assignment](./01-users-and-user-groups.md#142116-controlling-element-access-per-role-assignment).
+When assigning a role to a user, open the **Resource Configuration** dialog from the **Elements Allowed** column and select the top-level element nodes the user can access under that role. For details, see [section 14.2.1.1.6 Controlling Element Access per Role Assignment](./01-users-and-user-groups.md#142116-controlling-element-access-per-role-assignment).
 
 ## 14.2.2.5 Roles and Permissions of AI Agents
 

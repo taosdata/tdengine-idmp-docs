@@ -78,6 +78,8 @@ Expressions throughout the analysis (output attribute expressions, trigger pre-f
 When a KPI sub-attribute that has finished building is referenced, the computation follows the KPI data in real time; when a building-state or derived monthly/quarterly KPI sub-attribute is referenced, the stream reads the tag snapshot value (not the precise derived aggregate) — for precise derived aggregation values, use a KPI panel or query the sub-attribute directly. When an expression references a KPI sub-attribute, the UI shows a data-access semantics hint next to the expression. When a **formula-type child attribute** is referenced, its formula is inlined into the generated SQL (same behavior as panels) — no materialized column is required.
 :::
 
+The output attribute expressions, the output timestamp expression, and the output source filter can also reference members of an [enumeration set](../13-libraries/01-enumeration-sets.md) by name, written as `enumSet['SetName']|enum['MemberName']` and resolved to the underlying value on save. See [Section 3.2.10.8](../03-data-modeling/02-attributes.md#32108-referencing-enumeration-set-values) for the available locations and restrictions.
+
 ## 7.4.5 Stream Pseudo Columns
 
 Stream pseudo columns are only effective during stream computation. They are not evaluated during expression evaluation and return empty values. Both the output attribute expressions and the output timestamp expression may reference them; at save time they are validated against the trigger type and trigger timing, and referencing an unavailable pseudo column returns a 400 error:

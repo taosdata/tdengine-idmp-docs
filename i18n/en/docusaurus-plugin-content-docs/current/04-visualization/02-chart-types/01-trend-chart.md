@@ -223,6 +223,8 @@ When query results contain too many data points, downsampling reduces the render
 | **Max Data Points** | Maximum number of data points retained after downsampling |
 | **Aggregation Function** | Aggregation method used when downsampling (e.g., AVG, MAX, MIN) |
 
+Besides the single-point aggregations (AVG / FIRST / LAST / MAX / MIN / SUM / COUNT), **M4** (`SAMPLE_M4`) is also supported: each metric attribute is split into its own SQL, each window keeps the first, maximum, and minimum sample points with their real acquisition timestamps, and the sampling window is 3x the single-point one so the curve's extreme features are not smoothed away; for attributes with quality bits configured, each window keeps at least one non-good record. M4 requires TDengine 3.5.0.0 or later — the option is disabled on older connections, and panels already set to M4 fall back to AVG downsampling.
+
 ### Scheduled Report
 
 Scheduled Reports automatically generate and push panel snapshots at a preset interval:

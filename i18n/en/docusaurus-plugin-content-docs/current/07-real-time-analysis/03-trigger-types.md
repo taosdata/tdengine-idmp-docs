@@ -185,6 +185,7 @@ Each row contains the following fields:
 | --- | --- |
 | **Trigger Name** | The row's identifier name. In the multi-row case, it is used as the suffix when generating child event names; see [6.2.5 Naming of Child Events](../06-events/02-child-events.md#625-naming-of-child-events). |
 | **Expression** (required) | The condition expression. A positive result counts as a match. |
+| **Trigger Reason** (optional) | The trigger reason shown for an event (or child event) produced when this row matches, displayed in the **Trigger Reason** field of the event detail; when left blank, the rendered expression is shown instead. Maximum 512 characters. |
 | **Sub-expression** | Checking this converts the row into a group: the original expression automatically becomes the first child condition, and the group can keep adding and nesting child conditions without depth limit; the group itself holds no expression or fields — only leaf conditions are evaluated. Version requirements are described below under "Nested Sub-expressions". |
 | **Duration** | The "True For" value — the minimum duration the expression must remain true to count as a match. Used to filter out momentary noise. |
 | **Severity Level** | The severity of the event (or child event) produced by a match on this row. |

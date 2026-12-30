@@ -359,6 +359,8 @@ A **Filter** field at the top lets you search by name. Click an attribute or par
 
 **Stream pseudo column nodes** — In the Formula Editor for **Real-Time Analysis** output attributes (and the output timestamp expression), the attribute tree additionally displays a **Stream Pseudo Columns** category above **Substitution Parameters** (13 entries in total, including `_twstart`/`_twend`/`_twduration`/`_twrownum`). The list is filtered automatically by trigger type and trigger timing, and entries are inserted in the same way as attributes. For details, see [Section 7.4.5](../07-real-time-analysis/04-calculation.md#745-stream-pseudo-columns).
 
+**Enumeration set nodes** — In the Formula Editor for Formula attributes and the calculated columns of a KPI report, as well as for the output attributes (including the output timestamp expression), the output source filter, the start/stop conditions of an event window, and the state expressions of a state window in an analysis, the tree additionally shows an **Enumeration Set** category after **Substitution Parameters**, listing all [enumeration sets](../13-libraries/01-enumeration-sets.md) in the current workspace. Click a member node to insert a reference of the form `enumSet['SetName']|enum['MemberName']`. Sub-values are nested under their parent member, and nodes whose member name contains a dot (`.`) are shown grayed out and cannot be inserted. See [Section 3.2.10.8](#32108-referencing-enumeration-set-values) for the syntax and restrictions.
+
 **Child attribute and KPI nodes** — Attributes that carry child attributes can be expanded in the tree: regular child attributes (both general and data-reference child attributes) appear as leaves under their parent attribute node, while a KPI attribute acts purely as a group node that expands to show its sub-attributes. Clicking a child attribute node inserts a reference of the form `${attributes['ParentName']|childAttributes['ChildName']}`. Two restrictions apply:
 
 - **KPI attributes cannot be referenced directly** — a KPI attribute holds no value itself; you must expand it and select one of its sub-attributes.
@@ -397,6 +399,35 @@ The **Evaluate** button has a duration dropdown on its right, with options of 5 
 When you save the attribute, the system validates the expression again before saving. If you have previously run a manual evaluation, validation reuses the duration you last selected (an evaluation with no time limit also remains unrestricted). If you have never manually evaluated the expression, validation defaults to a time window of the most recent 1 hour to avoid an unbounded scan of the data table. Error messages from evaluation or validation are displayed in the **Evaluate Result** area.
 
 Click **Save** in the dialog to apply the expression, or **Cancel** to discard changes.
+
+### 3.2.10.8 Referencing Enumeration Set Values
+
+When an attribute is bound to an [enumeration set](../13-libraries/01-enumeration-sets.md), an expression can reference an enumeration value by its member name instead of writing the underlying value. The reference is written as `enumSet['SetName']|enum['MemberName']` and is resolved to the member's underlying value when the expression is saved.
+
+Take an enumeration set `DeviceState` whose members `Stopped`, `Running`, and `Fault` have the underlying values `0`, `1`, and `2`:
+
+- `enumSet['DeviceState']|enum['Running']` resolves to `1`. The default form takes the underlying value.
+- Append `.value` to take the underlying value explicitly (the same result as the default form), or `.label` to take the member's display name as a string.
+- Reference a sub-value as `ParentName.MemberName`, for example `enumSet['DeviceState']|enum['Abnormal.Overload']`.
+
+For example, the following start condition of an event window opens the window when the attribute `state` enters the running state:
+
+```text
+${attributes['state']} = enumSet['DeviceState']|enum['Running']
+```
+
+On save, the reference is replaced with the underlying value, which is equivalent to `${attributes['state']} = 1`. Compared with writing a numeric or string literal, referencing by member name lets typos be caught at save time: if the enumeration set does not exist, the member does not exist, or the field after the member is invalid, IDMP reports an error and rejects the save. With a string literal, TDengine TSDB compares an unrecognizable string as `0`, so the mistake goes unnoticed.
+
+Enumeration set references can be used in Formula attribute expressions; the output attribute expressions, output timestamp expression, and output source filter of an analysis; the start/stop conditions of an event window; the state expressions of a state window; and the calculated columns of a KPI report. The calculated columns of a KPI report are evaluated as numbers, so only the default form and `.value` of a member with a numeric or `Boolean` underlying value are supported there; `.label` and references to members with a string underlying value yield no number in calculated columns, and the cells of that column are left blank. They are not supported in the following locations, where saving fails with an error: the trigger pre-filter, the event filter, the output result filter, the conditions of action rules, advanced SQL, and panel expressions, filter conditions, and window expressions.
+
+:::note Notes on enumeration set references
+
+- After the underlying value of a member is changed, saved expressions keep using the old value until they are saved again.
+- `.label` is intended for output. When `.label` is compared with a numeric attribute, TDengine TSDB also evaluates it as `0`, and the result is not what is expected.
+- After an enumeration set or member is renamed or deleted, expressions that reference it fail the next time they are resolved.
+- `enumset` and `enum` are reserved words and can no longer be used as column names in expressions.
+
+:::
 
 ## 3.2.11 Attribute Templates {#attribute-templates}
 
