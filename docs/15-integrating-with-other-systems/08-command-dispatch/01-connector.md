@@ -41,10 +41,10 @@ Connector SDK 以版本化套件形式提供，套件内包含运行库源码、
 shasum -a 256 -c SHA256SUMS
 
 # 解压套件
-tar -xzf icf-sdk-0.1.3-macos-arm64.tar.gz
+tar -xzf icf-sdk-1.0.1-macos-arm64.tar.gz
 
 # 进入套件目录，并用套件内的清单再次核对文件
-cd icf-sdk-0.1.3-macos-arm64
+cd icf-sdk-1.0.1-macos-arm64
 shasum -a 256 -c SHA256SUMS
 
 # 将套件的 bin 目录置于 PATH 最前，确认工具可用
@@ -52,7 +52,7 @@ export PATH="$PWD/bin:$PATH"
 icf --version
 ```
 
-`icf --version` 会同时打印 SDK 版本与控制协议版本，例如 `icf 0.1.2; SDK 0.1.3; control protocol 1.0`。`export` 只对当前终端会话有效，新终端需要重新设置；也可以直接用 `bin/icf` 调用。
+`icf --version` 会同时打印 SDK 版本与控制协议版本，例如 `icf 1.0.1; SDK 1.0.1; control protocol 1.0`。`export` 只对当前终端会话有效，新终端需要重新设置；也可以直接用 `bin/icf` 调用。
 
 | 子命令 | 用途 |
 |---|---|
@@ -416,10 +416,12 @@ ICF 扫描一个固定的本机目录，称为连接器根目录。
 │   ├── bin/my-connector
 │   ├── config/connector.toml
 │   └── docs/README.md
-└── opcua-connector-0.2.16-linux-x86_64/
+└── opcua-connector-1.0.1-linux-x86_64/
     ├── manifest.json
     └── ...
 ```
+
+注：opcua 1.0.1 安装包不再附带 `config/` 目录，连接配置由实例配置下发；通用可选 `config/` 规则仍适用于只读配置的 Connector。
 
 扫描只处理根目录下的直接子目录，规则如下。
 

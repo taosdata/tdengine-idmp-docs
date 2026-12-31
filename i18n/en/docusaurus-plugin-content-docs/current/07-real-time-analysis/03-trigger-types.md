@@ -24,10 +24,12 @@ Fires on a fixed sliding time interval based on event time — the timestamps of
 
 | Parameter | Description |
 |---|---|
-| **Sliding** | The interval between two consecutive calculations; it decides how often results refresh. With a window duration set, every trigger recomputes the most recent window. |
-| **Interval** (optional) | How much data each calculation covers; once set, an aggregation window is created. Leave it empty to skip windowing — each slide then triggers a single row-wise calculation on the latest data (the form described in [7.3.9 Sliding Trigger](#739-sliding-trigger)). Example: window duration 1h with sliding duration 5m computes a 1-hour average every 5 minutes. |
+| **Sliding** | The time between two consecutive calculations — how often the results refresh. With a window duration set, every trigger recomputes the most recent window. Example: leave the window duration empty and set a 1h sliding duration with a 5m offset — triggers fire hourly at :05 from 1:05 onward, and each trigger computes only the data that arrived between the two trigger points: 1:05 computes data arriving 0:05–1:05, 2:05 computes 1:05–2:05. |
+| **Interval** (optional) | How much data each calculation looks back over; once set, it forms an aggregation window of fixed width. Example: a 1h window duration with a 5m sliding duration recomputes the average over the last hour every 5 minutes; another example: window duration 3d with a 1h sliding duration and a 1d offset recomputes the latest 3-day window every hour, with the window bounds shifted one day later — the window covers day 2 0:00 to day 5 0:00 (without the offset it would be day 1 0:00 to day 4 0:00); see the worked example below for concrete trigger times and window ranges. Leave it empty for no window — each trigger then processes only the data that arrived between the two trigger points, row by row (the form described in [7.3.9 Sliding Trigger](#739-sliding-trigger)). |
 
 Both durations accept offsets for aligning the trigger moment or window bounds to business times such as shift changes. The offsets are mutually exclusive with the durations: once a window duration is set, the sliding offset is disabled; once a sliding offset is set, the window duration is disabled.
+
+**Worked example.** With window duration 3d, sliding duration 1h, and a 1d offset, the window covers day 2 0:00 to day 5 0:00 (without the offset it would be day 1 0:00 to day 4 0:00). Every hourly trigger between day 2 0:00 and day 4 23:00 (e.g. 14:00 on day 3) recomputes the data already arrived within day 2 0:00 – day 5 0:00, rolling forward as new data arrives; at day 5 0:00 that window closes and the latest window switches to day 5 0:00 – day 8 0:00, which subsequent hourly triggers recompute.
 
 ### 7.3.1.3 Examples
 

@@ -58,6 +58,10 @@ The Actions section defines actions that run automatically when the RT analysis 
 
 Click **Save** to create the RT analysis. If **Enable analysis upon creation** was checked, the RT analysis starts running immediately and appears in the list with **Running** status.
 
+:::tip
+Before saving, click **Trial Run** in the form to validate calculation results and event rules against real data — without saving anything or affecting production. See [7.9 Trial Run](./09-trial-run.md).
+:::
+
 Click **Discard** to cancel. If there are unsaved changes, a confirmation dialog will appear.
 
 :::tip

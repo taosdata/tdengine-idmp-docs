@@ -47,6 +47,7 @@ IDMP 提供图形化配置界面，实际计算由 TDengine TSDB-Enterprise 流�
 - **[AI 辅助分析](./06-ai-analysis.md)** — 使用内置 AI 从自然语言创建实时分析
 - **[分析模板](./07-analysis-templates.md)** — 在元素模板中定义可复用的实时分析规则
 - **[配置动作](./08-actions.md)** — 在实时分析中引用动作模板，条件满足时自动执行动作（含指令任务）
+- **[试算](./09-trial-run.md)** — 保存前用真实数据验证分析配置的计算结果与事件规则
 
 import DocCardList from '@theme/DocCardList';
 

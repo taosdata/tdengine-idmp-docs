@@ -48,6 +48,7 @@ Every analysis belongs to exactly one element and is configured on that element'
 - **[AI-Assisted Analysis](./06-ai-analysis.md)** — Using the built-in AI to create analyses from natural language
 - **[RT Analysis Templates](./07-analysis-templates.md)** — Defining reusable RT analysis rules in element templates
 - **[Configuring Actions](./08-actions.md)** — Referencing action templates in an RT analysis to run actions automatically when conditions are met (including Command Action)
+- **[Trial Run](./09-trial-run.md)** — Validate analysis configurations against real data before saving
 
 import DocCardList from '@theme/DocCardList';
 

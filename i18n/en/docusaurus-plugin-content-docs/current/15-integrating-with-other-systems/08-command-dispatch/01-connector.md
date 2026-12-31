@@ -41,10 +41,10 @@ The Connector SDK is delivered as a versioned suite that contains the runtime so
 shasum -a 256 -c SHA256SUMS
 
 # Unpack the suite
-tar -xzf icf-sdk-0.1.3-macos-arm64.tar.gz
+tar -xzf icf-sdk-1.0.1-macos-arm64.tar.gz
 
 # Enter the suite and verify its files against the inner manifest
-cd icf-sdk-0.1.3-macos-arm64
+cd icf-sdk-1.0.1-macos-arm64
 shasum -a 256 -c SHA256SUMS
 
 # Put the suite's bin directory first on PATH and check the tool
@@ -52,7 +52,7 @@ export PATH="$PWD/bin:$PATH"
 icf --version
 ```
 
-`icf --version` prints the SDK version and the control protocol version, for example `icf 0.1.2; SDK 0.1.3; control protocol 1.0`. The `export` applies only to the current terminal session; new terminals need to set it again, or you can call `bin/icf` directly.
+`icf --version` prints the SDK version and the control protocol version, for example `icf 1.0.1; SDK 1.0.1; control protocol 1.0`. The `export` applies only to the current terminal session; new terminals need to set it again, or you can call `bin/icf` directly.
 
 | Subcommand | Purpose |
 |---|---|
@@ -417,10 +417,12 @@ ICF scans one fixed local directory, called the Connector root directory.
 │   ├── bin/my-connector
 │   ├── config/connector.toml
 │   └── docs/README.md
-└── opcua-connector-0.2.16-linux-x86_64/
+└── opcua-connector-1.0.1-linux-x86_64/
     ├── manifest.json
     └── ...
 ```
+
+Note: The opcua 1.0.1 package in this example no longer bundles a `config/` directory, because its connection configuration is delivered per instance. The general optional `config/` rules above still apply to Connectors that use read-only configuration files.
 
 Scanning only processes direct subdirectories of the root, as follows.
 

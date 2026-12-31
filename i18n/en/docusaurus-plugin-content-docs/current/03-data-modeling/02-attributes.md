@@ -93,7 +93,7 @@ log(current) * voltage + 10
 The special substitution parameter `TIME` is available; it is replaced with the current local time in milliseconds. You can click **Evaluate** in the expression editor to test and validate the formula before saving. For complete instructions on the Expression Editor, see [Section 3.2.10](#3210-expression-editor).
 
 :::note
-Formula attributes can only reference attributes of the same element. To use a value from another element, add a new attribute to the current element that points to the same data source.
+A formula can reference attributes of the same element. To use a child element's attribute, reference it directly in the expression editor — the system creates the hidden reference attribute for you (see [Section 3.2.10.5](#32105-referencing-child-element-attributes)). Intermediate results used repeatedly in the expression can also be defined as variables (see [Section 3.2.10.6](#32106-variables)).
 :::
 
 :::warning Use FILL_FORWARD when referenced attributes are not timestamp-aligned
@@ -110,7 +110,7 @@ Similar to Formula, but the output is a string. The input can be any attribute o
 - `SUBSTR(str, start, length)` — extract a substring
 - `CAST(value AS varchar)` — convert a non-string value to a string
 
-In addition to `TIME`, String Builder supports other substitution parameters, such as the current element name, current attribute name, and template name.
+In addition to `TIME`, String Builder supports other substitution parameters, such as the current element name, current attribute name, and template name. String Builder expressions likewise support referencing child element attributes, using variables, and viewing trends in place (see Sections 3.2.10.5 through 3.2.10.7).
 
 Example expression:
 
@@ -325,7 +325,7 @@ Child attributes are managed in the **Child Attributes** collapsible panel of th
 
 ## 3.2.10 Expression Editor
 
-The Expression Editor is a shared UI component used wherever expressions are configured in IDMP — including Formula and String Builder attribute definitions, analysis output attributes, and analysis trigger conditions (pre-filter and event window expressions). It opens as a dialog when you click an expression input field.
+The Expression Editor is a shared UI component used wherever expressions are configured in IDMP — including Formula and String Builder attribute definitions, panel attribute and window expressions, and real-time analysis output attributes and trigger conditions (pre-filter, event window expressions, and others). It opens as a dialog when you click an expression input field.
 
 ### 3.2.10.1 Where Expressions Are Used
 
@@ -337,6 +337,8 @@ The Expression Editor is a shared UI component used wherever expressions are con
 | **Real-Time Analysis** — Output Attributes, Expression column | Computes a result to write to an element or event attribute each time the analysis triggers |
 | **Real-Time Analysis** — Trigger conditions, Pre-filter | Filters data rows before the trigger condition is evaluated |
 | **Real-Time Analysis** — Event Window trigger, Start/Stop conditions | Defines when the event window opens and closes |
+
+All four entry points share three capabilities: **referencing child element attributes** ([Section 3.2.10.5](#32105-referencing-child-element-attributes)), **variables** ([Section 3.2.10.6](#32106-variables)), and **viewing trends in place** ([Section 3.2.10.7](#32107-viewing-trends)). Of these, referencing child element attributes is available for formulas, String Builder, and real-time analysis; panels do not support it yet.
 
 ### 3.2.10.2 Expression Editor Layout
 
@@ -355,7 +357,7 @@ The dialog has three panels:
 | **Regular Attributes** | Any other attributes that do not belong to the above types. |
 | **Substitution Parameters** | System-level substitution values shown as an expandable node, such as `TIME` (current local time in milliseconds), current element name, attribute name, and template name |
 
-A **Filter** field at the top lets you search by name. Click an attribute or parameter to insert it at the cursor position in the expression.
+A **Filter** field at the top lets you search by name. Click an attribute or parameter to insert it at the cursor position in the expression. The left panel may also show a **Child Elements** group (for referencing child element attributes, see [Section 3.2.10.5](#32105-referencing-child-element-attributes)) and a **Variables** group (see [Section 3.2.10.6](#32106-variables)).
 
 **Stream pseudo column nodes** — In the Formula Editor for **Real-Time Analysis** output attributes (and the output timestamp expression), the attribute tree additionally displays a **Stream Pseudo Columns** category above **Substitution Parameters** (13 entries in total, including `_twstart`/`_twend`/`_twduration`/`_twrownum`). The list is filtered automatically by trigger type and trigger timing, and entries are inserted in the same way as attributes. For details, see [Section 7.4.5](../07-real-time-analysis/04-calculation.md#745-stream-pseudo-columns).
 
@@ -371,10 +373,12 @@ A **Filter** field at the top lets you search by name. Click an attribute or par
 **Expression editor (center)** — A code editor for writing expressions. The operator shortcut bar at the top provides one-click insertion of common operators:
 
 ```text
-+  -  *  /  =  <  >  >=  <=  !=  <>  &  |
++  -  *  /  =  <  >  >=  <=  !=  <>  AND  OR
 ```
 
 **Function panel (right)** — Browse and insert functions by category. In addition to the built-in function categories, the panel also includes a **User Defined Functions** category. A **Filter** field lets you search by function name. Click a function name to insert it at the cursor position in the expression.
+
+**Action bar (top)** — The bar at the top of the dialog is right-aligned: **Trend** and **Full Screen** icon buttons, plus text buttons such as **Evaluate**, **New Variable**, and **Save as Variable**. The buttons visible differ slightly by entry point; clicking **Trend** switches to the trend page inside the same dialog (see [Section 3.2.10.7](#32107-viewing-trends)).
 
 ### 3.2.10.3 Function Categories
 
@@ -399,6 +403,51 @@ The **Evaluate** button has a duration dropdown on its right, with options of 5 
 When you save the attribute, the system validates the expression again before saving. If you have previously run a manual evaluation, validation reuses the duration you last selected (an evaluation with no time limit also remains unrestricted). If you have never manually evaluated the expression, validation defaults to a time window of the most recent 1 hour to avoid an unbounded scan of the data table. Error messages from evaluation or validation are displayed in the **Evaluate Result** area.
 
 Click **Save** in the dialog to apply the expression, or **Cancel** to discard changes.
+
+### 3.2.10.5 Referencing Child Element Attributes
+
+Sometimes an expression needs data from another element. For example, a workshop element has Pump 1 and Pump 2 underneath it, and you want a formula on the workshop that computes Pump 1's outlet pressure minus the workshop inlet pressure — Pump 1's attributes are not in the workshop's own attribute list.
+
+Here is how it works now. In the expression editor's left panel, type a keyword in the search box: the current element's own attributes filter immediately, and matching attributes from child elements appear shortly under the **Child Elements** group (matched by name, business identifier, or description, shown as full paths like "Element name|Attribute name"; click **Load more** to page through long result lists). If you prefer browsing, expand the **Child Elements** group and drill down level by level. Click an available attribute and its reference is inserted at the cursor.
+
+The reference first appears gray, then returns to normal color a moment later — during that time the system is automatically creating a hidden reference attribute on the current element, named "Child name_Attribute name" (a numeric suffix is added if the name already exists), pointing at the child element attribute you clicked. When a formula or analysis reads the current element's data, it reaches the child element's data through this hidden attribute.
+
+Each child element attribute gets exactly one hidden attribute: clicking it again later in expressions or variables reuses it, marked **Referenced**. After an edit is saved, if nothing in the formula or analysis references it anymore, the hidden attribute is deleted automatically, so they do not pile up. The **Include child elements** checkbox to the right of the Attributes title is on by default; uncheck it to search only the current element's own attributes. To narrow results by value type, category, and similar criteria, click the advanced search icon next to the search box, set conditions in the search drawer, and click **Search**.
+
+:::note
+
+- Formula attributes, String Builder attributes, and real-time analysis expressions support referencing child element attributes; panels do not yet.
+- The element template that the owning element is created from must have **Allow extension** enabled, otherwise creating the hidden reference attribute fails.
+- A real-time analysis that references child element attributes cannot be saved as an analysis template.
+
+:::
+
+### 3.2.10.6 Variables
+
+A variable gives a name to an expression. When the same intermediate result appears in several expressions, define it once as a variable and reference it everywhere — expressions stay readable, and later adjustments only need one change.
+
+Using "temperature rise" as an example:
+
+- Click **New Variable** under the **Variables** group in the left panel and fill in a name and a value — the value is itself an expression, such as `${attributes['OilTemp']} - ${attributes['AmbientTemp']}`. After saving, `${var['TemperatureRise']}` is inserted at the cursor.
+- You can also select a piece of text in the expression first and click **Save as Variable** in the action bar: the selection becomes the new variable's value, and the selection is replaced by `${var['VariableName']}`.
+- Variable values are always numeric.
+
+Variables are shared within the same **edit unit** — the group of expression fields that share one set of variables: the start and stop conditions of an event window live in the same dialog, so a variable defined once works in both; all output attribute rows of an analysis share one set; a formula attribute's variables belong to that formula alone. Variables are saved together with the analysis, panel, or attribute — the next time you open it, the **Variables** group in the left panel still shows them, and you can view, rename, delete, or keep referencing them. Renaming updates every expression that references the variable; before deleting, the system warns if anything still references it.
+
+:::note Where variables are supported
+
+- Data reference expressions of Formula attributes and String Builder attributes
+- Real-time analysis: output attribute row expressions, event window start/stop conditions (including nested layers), state window state key expressions
+- Panels: attribute expressions, and the expressions of state windows, event windows, and anomaly detection windows
+
+Pre-filters, event filters, action rule conditions, and Advanced SQL do not support variables yet.
+:::
+
+### 3.2.10.7 Viewing Trends
+
+Before writing an expression you often want to see what the attribute curves look like. Click the **Trend** icon in the top action bar and the same dialog switches to the trend page: pick attributes and view their historical curves right there, without leaving the dialog and re-picking attributes on the trend page. When you are done, click Back to return to the expression editor with everything you wrote intact.
+
+The embedded trend page is a slimmed-down version for checking expressions: it leaves out entries like "Save as panel" and focuses on the data. All four entry points — formulas, String Builder, real-time analysis, and panels — support viewing trends this way.
 
 ### 3.2.10.8 Referencing Enumeration Set Values
 
